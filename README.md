@@ -22,7 +22,7 @@ Publicada con GitHub Pages desde la rama `main`.
 
 ### Ejemplos aplicados (hasta el paso 12)
 
-Misión: 10 kg al despegue (con motor), 1000 m de apogeo, fuselaje de 150 mm, propelente KNSB.
+Misión: 10 kg al despegue (con motor), 1000 m de apogeo AGL, fuselaje de **100 mm (10 cm)**, propelente KNSB.
 
 | Archivo | Qué contiene |
 |---|---|
@@ -49,6 +49,8 @@ python3 scripts/md_a_html.py ejemplos/ejemplo_1_bates_acero304.md ejemplos/ejemp
 ```
 
 ## Resumen de resultados
+
+> **Configuración anterior de 150 mm.** El paso 1 ya incorpora el nuevo diámetro. Los resultados, scripts y animaciones siguientes aún no se han revisado para 100 mm.
 
 Común: impulso de diseño 2172 N·s (clase K), empuje de 1600 N (salida del riel a 30 m/s), 2.129 kg de propelente, 1217 cm³.
 
