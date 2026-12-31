@@ -1,6 +1,6 @@
 """Comprueba las cuentas escritas en ejemplos/00_mision_comun.md.
 
-Alcance: paso 1, propelente y paso 2.
+Alcance: paso 1, propelente, paso 2 y paso 3.
 
 Qué hace
 --------
@@ -80,6 +80,21 @@ def comprobar(nombre, texto, patron, calculado, unidad=""):
                  f"escrito {valor:g}, cuenta {calculado:.5g} {unidad}")
 
 
+def filas(texto, patron, nombre):
+    """Filas de una tabla como (primer número, texto de la fila)."""
+    encontradas = [(a_numero(m.group(1))[0], m.group(0))
+                   for m in re.finditer(patron.replace("NUM", NUM), texto, flags=re.M)]
+    if not encontradas:
+        informar("NO ESTÁ", nombre, "no se leyó ninguna fila")
+    return encontradas
+
+
+def exigir(nombre, valor, minimo, unidad=""):
+    """Comprueba que un valor cumpla un requisito mínimo."""
+    informar("OK" if valor >= minimo else "ERROR", nombre,
+             f"{valor:.5g} frente a {minimo:.5g} {unidad}")
+
+
 def comparar_codigo(nombre, documento, codigo, pendiente=""):
     """Compara un dato del documento con el de scripts/comun.py."""
     if math.isclose(documento, codigo, rel_tol=1e-3):
@@ -90,7 +105,8 @@ def comparar_codigo(nombre, documento, codigo, pendiente=""):
 
 
 def revisar(texto):
-    p1, prop, p2 = (seccion(texto, t) for t in ("Paso 1 —", "Propelente —", "Paso 2 —"))
+    p1, prop, p2, p3 = (seccion(texto, t) for t in
+                         ("Paso 1 —", "Propelente —", "Paso 2 —", "Paso 3 —"))
     g, g0 = comun.G, comun.G0
 
     print("\n--- Paso 1: requisitos ---")
@@ -158,6 +174,60 @@ def revisar(texto):
     comprobar("Cociente de velocidades", p2, r"va NUM veces más rápido", round(v_b(0)) / v_pelota)
     comprobar("Cociente de alturas", p2, r"\$28\^2 = NUM\$", (round(v_b(0)) / v_pelota)**2)
 
+    print("\n--- Paso 3: impulso a mano ---")
+    # El documento usa v_b redondeada (140 m/s) y así se rehace la cuenta
+    vb = round(v_b(0))
+    peso = m0 * g
+    v_riel = leer(p1, r"\| \$v_\{riel\}\$ \| NUM m/s o más", "velocidad de salida del riel")
+    empuje = leer(p3, r"se elige \$F_\{riel\}\$ = \*\*NUM N\*\*", "empuje elegido")
+    l_ef = leer(p3, r"Se toma \$L_\{ef\}\$ = NUM m", "recorrido guiado")
+
+    def empuje_min(recorrido):
+        return m0 * (v_riel**2 / (2 * recorrido) + g)
+
+    def impulso(f, masa=m0):
+        return masa * vb / (1 - masa * g / f)
+
+    for l_fila, texto_fila in filas(p3, r"^\| (?:\*\*)?NUM m(?: \([^)]*\))?(?:\*\*)? \| (?:\*\*)?[^|]* N(?:\*\*)? \|",
+                                    "Tabla de empuje mínimo en el riel"):
+        comprobar(f"Empuje mínimo con L_ef = {l_fila:g} m", texto_fila, r"\| (?:\*\*)?NUM N(?:\*\*)? \|$",
+                  empuje_min(l_fila), "N")
+    v_salida = math.sqrt(2 * l_ef * (empuje / m0 - g))
+    comprobar("Salida del riel: valor en la raíz", p3, r"\\right\)\} = \\sqrt\{NUM\}", v_salida**2, "m²/s²")
+    comprobar("Velocidad de salida del riel", p3, r"\\sqrt\{961\} \\approx NUM\\ \\text\{m/s\}", v_salida, "m/s")
+    comprobar("Tiempo en el riel", p3, r"6\.4/31\.0 \\approx NUM\$ s", 2 * l_ef / v_salida, "s")
+    comprobar("Empuje/peso con el empuje elegido", p3, r"\(\$F/W \\approx NUM\$\)", empuje / peso)
+    exigir("Empuje elegido ≥ mínimo del riel", empuje, empuje_min(l_ef), "N")
+    exigir("Velocidad de salida ≥ criterio de LASC", v_salida, v_riel, "m/s")
+    exigir("Empuje/peso ≥ mínimo de LASC", empuje / peso, fw)
+
+    i_mano = impulso(empuje)
+    comprobar("m0·v_b", p3, r"\\frac\{NUM\}\{0\.939\}", m0 * vb, "N·s")
+    comprobar("Fracción que sostiene el peso", p3, r"\{1 - NUM\} = \\frac", peso / empuje)
+    comprobar("Impulso a mano", p3, r"\{0\.939\} \\approx NUM\\ \\text\{N·s\}", i_mano, "N·s")
+    comprobar("Tiempo de combustión a mano", p3, r"\\frac\{1491\}\{1600\} \\approx NUM\\ \\text\{s\}", i_mano / empuje, "s")
+    for f, texto_fila in filas(p3, r"^\| NUM N \| [^|]* N·s \| [^|]* s \| [^|]* N·s \|", "Tabla de impulso según el empuje"):
+        comprobar(f"Impulso con {f:g} N", texto_fila, r"N \| NUM N·s \|", impulso(f), "N·s")
+        comprobar(f"Tiempo con {f:g} N", texto_fila, r"N·s \| NUM s \|", impulso(f) / f, "s")
+        comprobar(f"Pérdida por gravedad con {f:g} N", texto_fila, r" s \| NUM N·s \|", peso * impulso(f) / f, "N·s")
+
+    m_prop = i_mano / (isp * comun.G0)
+    m_media = m0 - m_prop / 2
+    i_media = impulso(empuje, m_media)
+    comprobar("Propelente estimado a mano", p3, r"104 \\times 9\.80665\} = NUM\\ \\text\{kg\}", m_prop, "kg")
+    comprobar("Masa al apagado", p3, r"10 − 1\.46 = NUM kg", m0 - m_prop, "kg")
+    comprobar("Masa media", p3, r"\(10 \+ 8\.54\)/2 = NUM kg", m_media, "kg")
+    comprobar("Impulso con la masa media", p3, r"9\.81/1600\)\$ = NUM N·s", i_media, "N·s")
+    comprobar("Bajada del impulso por la masa", p3, r"el impulso cae un NUM %", 100 * (1 - i_media / i_mano), "%")
+    comprobar("Resultado con masa media", p3, r"\*\*NUM y [\d.]+ N·s\*\*", i_media, "N·s")
+    comprobar("Resultado con masa constante", p3, r"\*\*[\d.]+ y NUM N·s\*\*", i_mano, "N·s")
+    # Masa que baja a ritmo constante: se itera hasta que el impulso da v_b
+    ve, i_var = isp * comun.G0, i_media
+    for _ in range(100):
+        i_var = ve * m0 * (1 - math.exp(-(vb + g * i_var / empuje) / ve))
+    comprobar("Impulso con masa que baja poco a poco", p3, r"se cumple con \$I\$ = NUM N·s", i_var, "N·s")
+    comprobar("Tiempo en el resultado", p3, r"\$t_b \\approx\$ \*\*NUM s\*\*", i_mano / empuje, "s")
+
     print("\n--- Datos del documento y del código ---")
     comparar_codigo("Masa al despegue [kg]", m0, comun.M0)
     comparar_codigo("Apogeo [m]", h_ap, comun.H_AP)
@@ -166,6 +236,7 @@ def revisar(texto):
     comparar_codigo("Densidad estimada [kg/m³]", rho_p, comun.RHO_P)
     comparar_codigo("Diámetro [m]", d, comun.D_COHETE,
                     "Se cambia al recalcular desde el paso 4.")
+    comparar_codigo("Empuje elegido [N]", empuje, comun.F_MEDIO)
 
 
 if __name__ == "__main__":

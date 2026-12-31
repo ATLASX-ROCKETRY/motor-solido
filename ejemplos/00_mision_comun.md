@@ -539,7 +539,7 @@ $g(0)$ no es lo mismo que $g_0$ = 9.80665 m/s², el valor estándar que se usa p
 
 **Pregunta:** ¿qué impulso total debe entregar el motor para llevar 10 kg hasta 140 m/s, sabiendo que mientras empuja la gravedad tira hacia abajo?
 
-**Viene de:** $v_b$ = 140 m/s (paso 2); $m_0$ = 10 kg, riel de 4 m y salida a 30 m/s (paso 1).
+**Viene de:** $v_b$ = 140 m/s, estimación de referencia sin aire (paso 2); $m_0$ = 10 kg, riel de 4 m y salida a 30 m/s (paso 1).
 
 <table>
 <tr><th width="60%">Resolución</th><th width="40%">Suposición y análisis</th></tr>
@@ -574,17 +574,19 @@ $g(0)$ no es lo mismo que $g_0$ = 9.80665 m/s², el valor estándar que se usa p
 
 **Qué es el impulso y de dónde sale la integral**
 
-La 2ª ley de Newton, escrita en su forma general, dice que una fuerza cambia la cantidad de movimiento $p = m\,v$:
+Imagina un carrito de mercado quieto. Puedes darle un empujón fuerte y corto, o empujarlo suave durante más tiempo, y dejarlo a la misma velocidad. Importan las dos cosas: **cuánta fuerza** y **cuánto tiempo**. El impulso las reúne.
 
-$$F = \frac{dp}{dt}$$
+La 2ª ley de Newton, en su forma general, dice que la **fuerza neta** (la suma de todas las fuerzas) cambia la cantidad de movimiento $p = m\,v$ [10]:
+
+$$F_{neta} = \frac{dp}{dt}$$
 
 Si se multiplican ambos lados por un intervalo de tiempo muy pequeño $dt$:
 
-$$dp = F\,dt$$
+$$dp = F_{neta}\,dt$$
 
-Esto se lee así: **durante un instante $dt$, una fuerza $F$ cambia la cantidad de movimiento en $F\,dt$.**
+Esto se lee así: **durante un instante $dt$, la fuerza neta cambia la cantidad de movimiento en $F_{neta}\,dt$.**
 
-El empuje de un motor no es constante: sube al encender, se mantiene y baja al final. Para saber el efecto total se suman todos esos pequeños aportes $F\,dt$, desde el encendido ($t$ = 0) hasta el apagado ($t = t_b$). Esa suma es una integral, y su resultado se llama **impulso**:
+El empuje $F(t)$ del motor es una de esas fuerzas, y puede cambiar en cada instante. Para saber su efecto total se suman todos sus pequeños aportes $F\,dt$, desde el encendido ($t$ = 0) hasta el apagado ($t = t_b$). Esa suma es una integral, y su resultado es el **impulso del motor**:
 
 $$I = \int_0^{t_b} F(t)\,dt$$
 
@@ -598,7 +600,16 @@ $$I = 1000 \times 1 + 600 \times 1 = 1600\ \text{N·s}$$
 </td>
 <td valign="top">
 
-*Definición exacta: no hay suposiciones.*
+**¿Impulso y cantidad de movimiento son lo mismo?**
+
+No, aunque tienen las mismas unidades:
+
+- **Cantidad de movimiento:** cómo se mueve el cohete en un instante.
+- **Impulso:** lo que una fuerza acumula durante un tiempo.
+
+El impulso de la fuerza **neta** es igual al cambio de cantidad de movimiento [10]. El impulso del motor es solo una parte: el peso también actúa, y se descuenta más abajo.
+
+*Son definiciones: no hay suposiciones.*
 
 </td>
 </tr>
@@ -607,7 +618,7 @@ $$I = 1000 \times 1 + 600 \times 1 = 1600\ \text{N·s}$$
 
 **Empuje medio: qué es y por qué $t_b = I/\bar F$**
 
-El **empuje medio** $\bar F$ es el empuje **constante** que, actuando durante el mismo tiempo $t_b$, daría el mismo impulso que el empuje real.
+El **empuje medio** $\bar F$ es el empuje **constante** que, actuando durante el mismo tiempo $t_b$, daría el mismo impulso que el empuje real [11]. En la gráfica, es la altura de un rectángulo con la misma área y la misma duración que la curva de empuje.
 
 En el ejemplo anterior, el motor da 1600 N·s en 2 s. Un motor que empujara **siempre** 800 N durante 2 s daría lo mismo: $800 \times 2 = 1600$ N·s. Entonces su empuje medio es 800 N:
 
@@ -624,7 +635,11 @@ Es la misma idea que un viaje en carro: para recorrer 160 km a una velocidad med
 </td>
 <td valign="top">
 
-*Definición exacta: no hay suposiciones.*
+**¿Tener el mismo empuje medio es comportarse igual?**
+
+No. Dos carros pueden recorrer lo mismo en el mismo tiempo, uno a velocidad constante y otro frenando y acelerando. Con los motores pasa igual: el promedio conserva el impulso, pero **no la forma de la curva**. Por eso el empuje en el riel puede ser distinto del empuje medio (ver S3.4).
+
+*Es una definición: no hay suposiciones.*
 
 </td>
 </tr>
@@ -633,7 +648,9 @@ Es la misma idea que un viaje en carro: para recorrer 160 km a una velocidad med
 
 **Idea física: el impulso contra la gravedad**
 
-Mientras el motor funciona, sobre el cohete actúan dos fuerzas: el empuje $F(t)$ hacia arriba y el peso $m_0 g$ hacia abajo. La fuerza neta es la que cambia la cantidad de movimiento:
+Si sostienes una mochila en el aire, haces fuerza y aun así no se mueve: tu fuerza solo compensa su peso. Al cohete le pasa algo parecido. Una parte del empuje compensa el peso y solo el resto lo acelera.
+
+En este modelo actúan dos fuerzas: el empuje $F(t)$ hacia arriba y el peso $m_0 g$ hacia abajo. La fuerza neta es la que cambia la cantidad de movimiento:
 
 $$F(t) - m_0\,g = \frac{d(m_0\,v)}{dt}$$
 
@@ -645,26 +662,37 @@ La primera integral es el impulso $I$. La segunda es sencilla porque el peso es 
 
 $$\underbrace{I}_{\text{impulso del motor}} - \underbrace{m_0\,g\,t_b}_{\text{lo que quita la gravedad}} = \underbrace{m_0\,v_b}_{\text{cantidad de movimiento final}}$$
 
-- $I$: todo lo que empuja el motor.
-- $m_0 g t_b$: **pérdida por gravedad**. Mientras quema, parte del empuje solo sirve para sostener el peso del cohete. Cuanto más dura la combustión, más impulso se gasta en eso.
-- $m_0 v_b$: lo que realmente queda como movimiento: el cohete sale a $v_b$.
+- $I$: impulso del motor.
+- $m_0 g t_b$: impulso del peso, llamado **pérdida por gravedad**. Cuanto más dura la combustión, más crece. No es energía que desaparece: es impulso que se resta porque el peso tira hacia abajo.
+- $m_0 v_b$: lo que queda como movimiento al apagarse el motor.
 
 </td>
 <td valign="top">
 
-**S3.1 · La masa se toma constante (10 kg)**
+**S3.1 · Masa constante (10 kg)**
 
-Mientras el motor quema, el propelente sale por la tobera y **el cohete se aliviana**. Para poder hacer la integral a mano se supone que la masa vale siempre $m_0$ = 10 kg.
+- **Qué se supone:** la masa vale siempre $m_0$ = 10 kg.
+- **Por qué se acepta:** permite hacer la integral a mano. Se usan 10 kg porque es el máximo al despegue.
+- **Qué pasa si no se cumple:** al quemar, el propelente sale por la tobera y **el cohete se aliviana**. Acelerarlo cuesta menos, así que este supuesto, por sí solo, **sobrestima** el impulso. Cuánto, se calcula en S3.5.
 
-- **Efecto:** con 10 kg todo el tiempo, el cohete parece más pesado de lo que es en promedio. La ecuación pide **más impulso del necesario**: sobrestima.
-- **Cuánto:** se calcula al final de este paso (S3.5).
+**S3.2 · Lo que se hereda del paso 2**
 
-**S3.2 · Hereda dos supuestos del paso 2**
+- **Qué se supone:** vuelo vertical, gravedad constante, sin aire y $h_b \approx 0$.
+- **Por qué se acepta:** es el mismo modelo con el que se calculó $v_b$ = 140 m/s.
+- **Qué pasa si no se cumple:** cada supuesto cambia el resultado a su manera:
 
-Este paso usa $v_b$ = 140 m/s, que se calculó sin aire y con $h_b \approx 0$.
+| Supuesto | Efecto por sí solo |
+|---|---|
+| Sin aire | Subestima el impulso |
+| $h_b \approx 0$ | Sobrestima el impulso |
 
-- **Sin aire:** falta la fuerza que frena al cohete. La ecuación pide **menos impulso del real**: subestima.
-- **$h_b \approx 0$:** la velocidad de 140 m/s es algo mayor que la realmente necesaria. La ecuación pide **más impulso**: sobrestima.
+Como empujan en sentidos opuestos, aquí no se puede decir si el total queda por encima o por debajo del real. Lo resuelve el paso 4.
+
+**S3.6 · Arranque inmediato**
+
+- **Qué se supone:** el cohete empieza a moverse en el mismo instante en que enciende el motor.
+- **Por qué se acepta:** con un empuje de muchas veces el peso, la espera es muy corta.
+- **Qué pasa si no se cumple:** el impulso gastado antes de moverse no acelera al cohete, y haría falta algo más.
 
 </td>
 </tr>
@@ -688,16 +716,16 @@ $$\boxed{I = \frac{m_0\,v_b}{1 - \dfrac{m_0\,g}{\bar F}}}$$
 - $m_0 g/\bar F$: fracción del empuje que se gasta en sostener el peso. Es el inverso de la relación empuje/peso.
 - $1 - m_0 g/\bar F$: fracción del empuje que **sí acelera** al cohete.
 
-**Lectura física:** si el empuje apenas iguala al peso ($\bar F \to m_0 g$), el denominador tiende a cero y el impulso necesario a infinito. Un motor así gasta todo en sostener el cohete y nunca lo acelera.
+**Lectura física, dentro de este modelo:** si el empuje apenas iguala al peso ($\bar F \to m_0 g$), el denominador tiende a cero y el impulso necesario a infinito. Un motor así solo sostendría el cohete.
 
 </td>
 <td valign="top">
 
-**S3.3 · Para qué sirve este cálculo a mano**
+**S3.3 · Para qué sirve este cálculo a mano (nota, no es un supuesto)**
 
 Da un **orden de magnitud** con cuentas sencillas.
 
-- Sirve de referencia: cualquier cálculo más detallado que se haga después tiene que dar un valor parecido. Si no, hay un error.
+- Sirve de referencia para el paso 4. Si otro cálculo da distinto, hay que poder **explicar la diferencia**: puede ser un error o un efecto que aquí no se incluyó, como el aire.
 - Muestra la física del problema: el impulso tiene una parte que acelera y otra que se pierde contra la gravedad.
 
 </td>
@@ -709,7 +737,7 @@ Da un **orden de magnitud** con cuentas sencillas.
 
 Mientras el cohete está en el riel, el riel lo guía. Al salir, lo estabilizan las **aletas**, y las aletas solo funcionan si el aire pasa con suficiente velocidad. Por eso se exige una velocidad mínima al salir del riel.
 
-**Cuándo se considera que sale del riel.** Según LASC, en el instante en que se suelta la última guía (*rail button*) que está **delante del centro de gravedad**. Como esa guía va a cierta altura sobre la cola del cohete, el recorrido guiado $L_{ef}$ es menor que el largo del riel.
+**Cuándo se considera que sale del riel.** LASC lo define como el primer instante en que el cohete queda **libre para girar** (FLT 4.3.4) [1]. Con guías comunes (*rail buttons*), eso pasa al soltarse la última que está **delante del centro de gravedad**. Como esa guía va a cierta altura sobre la cola del cohete, el recorrido guiado $L_{ef}$ es menor que el largo del riel.
 
 Con aceleración constante $a$ a lo largo del recorrido (cinemática):
 
@@ -751,14 +779,15 @@ Suponiendo empuje constante, el empuje medio es el mismo: $\bar F = F_{riel}$ = 
 Son dos supuestos ligados.
 
 - **Recorrido guiado de 3.2 m:** depende de dónde quede el centro de gravedad y de dónde se ponga la guía delantera, que todavía no están definidos. Si la guía va más arriba, el recorrido es menor y hace falta más empuje (ver la tabla).
-- **Lo que exige LASC es el empuje en el riel**, durante los primeros ≈0.2 s. Un motor con un empuje inicial alto podría cumplir con un empuje medio menor. Aquí, al suponer empuje constante, ambos coinciden.
+- **LASC no fija un empuje en el riel.** Pide dos cosas distintas: salir a 30 m/s o más (FLT 4.3.4) y un empuje/peso de 5 a 1 o más (PRS 5.1.4). Los 1600 N salen de **nuestro cálculo** para cumplir la primera.
+- **Lo que importa es el empuje de los primeros ≈0.2 s.** Un motor con un empuje inicial alto podría cumplir con un empuje medio menor. Aquí, al suponer empuje constante, ambos coinciden.
 - **El empuje real no se elige libremente:** sale de la geometría del grano y de la presión, que todavía no están diseñadas. El motor final tendrá que cumplir $F_{riel} \ge F_{riel,min}$.
 
-> Consecuencia: en la sustitución numérica de este paso, el impulso sale 1491 N·s y el tiempo $t_b = 1491/1600 = 0.93$ s, es decir, menos de 1 s. La salida a 30 m/s obliga a un motor de **empuje alto y combustión corta**.
+> Consecuencia: en la sustitución numérica de este paso, el impulso sale 1491 N·s y el tiempo $t_b = 1491/1600 = 0.93$ s, es decir, menos de 1 s. Con estos supuestos, salir a 30 m/s lleva a un motor de **empuje alto y combustión corta**.
 
 **Cuánto cambia el impulso según el empuje**
 
-Se repite la fórmula del despeje con tres empujes. **Por qué estos valores:** 1200 N es casi el mínimo si se aprovechara todo el riel; 1600 N es el elegido; 2400 N es un motor 50 % más fuerte. Cada fila se calcula así (ejemplo con 1200 N):
+Se repite la fórmula del despeje con tres empujes. **Por qué estos valores:** 1200 N es un caso de comparación que **no cumple** la salida a 30 m/s, porque aun usando los 4 m del riel hacen falta 1223 N; 1600 N es el elegido; 2400 N es un motor 50 % más fuerte. Cada fila se calcula así (ejemplo con 1200 N):
 
 - $I = 1400 / (1 - 98.1/1200) = 1400 / 0.918 = 1525$ N·s
 - $t_b = I/\bar F = 1525/1200 = 1.27$ s
@@ -774,7 +803,7 @@ Pasar de 1200 a 2400 N reduce el impulso necesario en:
 
 $$\frac{1525 - 1460}{1525} = \frac{65}{1525} = 0.043 \approx 4\ \%$$
 
-**Por qué pasa:** el impulso que se gasta en sostener el peso es $m_0 g\,t_b$. Un motor más fuerte entrega su impulso **en menos tiempo**: con 2400 N quema 0.61 s en vez de 1.27 s, así que pasa menos tiempo "peleando" contra la gravedad y pierde 60 N·s en vez de 125 N·s. La parte útil, $m_0 v_b$ = 1400 N·s, es la misma en los tres casos.
+**Por qué pasa:** el impulso que se gasta en sostener el peso es $m_0 g\,t_b$. Un motor más fuerte entrega su impulso **en menos tiempo**: con 2400 N quema 0.61 s en vez de 1.27 s, así que la gravedad actúa durante menos tiempo y se pierden 60 N·s en vez de 125 N·s. La parte útil, $m_0 v_b$ = 1400 N·s, es la misma en los tres casos.
 
 </td>
 </tr>
@@ -794,11 +823,15 @@ Unidades: kg·m/s = N·s, porque 1 N = 1 kg·m/s².
 
 **S3.5 · Corrección por la masa que disminuye**
 
-El resultado de 1491 N·s supone que el cohete pesa 10 kg todo el tiempo (S3.1). Con ese mismo resultado se puede estimar cuánto se aliviana.
+- **Qué se supone:** la masa baja a ritmo constante, y se usa el promedio entre la inicial y la final.
+- **Por qué se acepta:** con empuje constante, el propelente se gasta a ritmo casi constante.
+- **Qué pasa si no se cumple:** como en un tanque que se vacía a saltos, el promedio de los extremos ya no sería el promedio real.
+
+El resultado de 1491 N·s supone una masa de 10 kg todo el tiempo (S3.1). Con ese mismo resultado se puede estimar cuánto se aliviana.
 
 **1. Propelente quemado.** Como $I_{sp} = F/(\dot m\, g_0)$, integrando en el tiempo queda $I = m_p\,I_{sp}\,g_0$. Entonces:
 
-$$m_p \approx \frac{1491}{104 \times 9.81} = 1.46\ \text{kg}$$
+$$m_p \approx \frac{1491}{104 \times 9.80665} = 1.46\ \text{kg}$$
 
 **2. Masa media.** El cohete pasa de 10 kg a 10 − 1.46 = 8.54 kg. La masa media es (10 + 8.54)/2 = 9.27 kg.
 
@@ -806,17 +839,45 @@ $$m_p \approx \frac{1491}{104 \times 9.81} = 1.46\ \text{kg}$$
 
 > $I = 9.27 \times 140 \,/\, (1 - 9.27 \times 9.81/1600)$ = 1376 N·s
 
-**Por qué baja:** con 10 kg se suponía un cohete más pesado que el real. Hacía falta más impulso para acelerarlo y también más para sostener su peso. Con la masa media, las dos partes bajan y el impulso cae un 8 %.
+**Por qué baja:** con 10 kg se suponía un cohete con más masa que la real. Hacía falta más impulso para acelerarlo y también más para sostener su peso. Con la masa media, las dos partes bajan y el impulso cae un 8 %.
 
-Por eso el resultado de este paso se da como un **rango**: 1491 N·s con masa constante y 1376 N·s con masa media.
+**¿Es buena la masa media?** Se repite la cuenta con la masa bajando poco a poco. Integrando la 2ª ley con empuje constante [12]:
+
+$$v_b = I_{sp}\,g_0 \ln\frac{m_0}{m_0 - m_p} - g\,t_b$$
+
+> Con $m_p = I/(I_{sp}\,g_0)$ y $t_b = I/1600$, la ecuación se cumple con $I$ = 1382 N·s. La masa media daba 1376: la diferencia es menor al 1 %.
+
+Los 1491 y 1376 N·s son **dos estimaciones de referencia**, no los límites entre los que está el valor real: a las dos les falta el aire.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**Referencias bibliográficas**
+
+- [10] Ling, S. J., Sanny, J. y Moebs, W. (2016). [University Physics, Volume 1, sección 9.2](https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions). OpenStax. Impulso, cantidad de movimiento y fuerza media.
+- [11] NASA Glenn Research Center. [Specific Impulse](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/). Impulso total, empuje medio e impulso específico.
+- [12] Ling, S. J., Sanny, J. y Moebs, W. (2016). [University Physics, Volume 1, sección 9.7](https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion). OpenStax. Movimiento de un cohete que pierde masa.
+
+Las reglas de LASC son las de [1], en el paso 1.
+
+</td>
+<td valign="top">
+
+**Qué falta confirmar**
+
+- **Recorrido guiado de 3.2 m:** falta definir el centro de gravedad y las guías.
+- **Empuje de 1600 N:** falta el diseño del grano y la presión.
+- **$I_{sp}$ = 104 s:** valor provisional (ver Propelente).
 
 </td>
 </tr>
 </table>
 
-> **Resultado del paso 3:** $I \approx$ **1376 a 1491 N·s** (unos 1400 N·s), con $\bar F$ = 1600 N y $t_b \approx$ **0.9 s**. Es un orden de magnitud: no incluye el aire.
+> **Resultado del paso 3:** $I \approx$ **1376 y 1491 N·s**, dos estimaciones de referencia (unos 1400 N·s), con $\bar F$ = 1600 N y $t_b \approx$ **0.9 s**. Es un orden de magnitud: no incluye el aire.
 >
-> **Con este resultado →** sabemos en qué rango está el impulso. El paso 4 agrega lo que aquí se simplificó (aire, masa que disminuye continuamente, altura ganada al quemar) para obtener el **valor de diseño**, y usa este rango para comprobar que el cálculo es coherente.
+> **Con este resultado →** conocemos el orden de magnitud del impulso. El paso 4 agrega lo que aquí se simplificó (aire, masa que disminuye continuamente, altura ganada al quemar) y compara su resultado con estas dos estimaciones para explicar las diferencias.
 
 ---
 
@@ -824,7 +885,7 @@ Por eso el resultado de este paso se da como un **rango**: 1491 N·s con masa co
 
 **Pregunta:** ¿qué impulso lleva al cohete **exactamente** a 1000 m, teniendo en cuenta el aire, la masa que disminuye y la altura ganada durante la combustión?
 
-**Viene de:** $m_0$ y $D_{cohete}$ (paso 1), $\bar F$ = 1600 N y el rango de 1376 a 1491 N·s (paso 3), $I_{sp}$ = 104 s (propelente).
+**Viene de:** $m_0$ y $D_{cohete}$ (paso 1), $\bar F$ = 1600 N y las estimaciones de 1376 y 1491 N·s (paso 3), $I_{sp}$ = 104 s (propelente).
 
 **Valores simulados en este paso.** Las ecuaciones de este paso no se pueden resolver a mano, así que se resuelven con un programa de computador.
 
@@ -1475,7 +1536,7 @@ El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por
 | 1 · Requisitos | $m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre del paso 2), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg | todos |
 | Propelente | $I_{sp}$ = 104 s, $\rho_p$ = 1749 kg/m³ | 4, 5, 7 |
 | 2 · Velocidad | $v_b \approx$ 140 m/s (estimación de referencia) | 3 |
-| 3 · Impulso a mano | $\bar F$ = 1600 N; $I \approx$ 1376–1491 N·s (orden de magnitud) | 4 |
+| 3 · Impulso a mano | $\bar F$ = 1600 N; $I \approx$ 1376 y 1491 N·s (estimaciones de referencia) | 4 |
 | 4 · Impulso simulado | $I_{req}$ = 1810 N·s | 5 |
 | 5 · Margen | $I_{dis}$ = 2172 N·s, $m_p$ = 2.129 kg | 6, 7 |
 | 6 · Masa | $\zeta_{min}$ = 0.422 (estructura ≤ 2.92 kg) | cada ejemplo |
