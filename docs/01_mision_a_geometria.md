@@ -13,12 +13,17 @@ longitudes del grano BATES. Se detiene **antes** del volumen de control de la c�
 
 ## Paso 1 — Requisitos de la misión
 
+🟩 = criterio de la edición de LASC tomada como referencia. Véanse las [definiciones y fuentes del paso 1](../ejemplos/00_mision_comun.md#paso-1--requisitos-de-la-misión).
+
 | Símbolo | Significado |
 |---|---|
-| 🟦 $m_0$ | masa total al despegue (incluye el motor cargado) |
-| 🟦 $h_{ap}$ | apogeo objetivo |
-| 🟦 $D_{cohete}$ | diámetro del fuselaje |
-| 🟦 $(F/W)_{min}$ | relación empuje/peso mínima para salir estable del riel |
+| 🟦 $m_0$ | masa objetivo al despegue, con motor cargado y carga útil |
+| 🟦 $h_{ap}$ | apogeo objetivo respecto a la plataforma (AGL) |
+| 🟦 $D_{cohete}$ | diámetro exterior nominal del fuselaje |
+| 🟩 $(F/W)_{min}$ | relación mínima entre empuje reglamentario y peso inicial (PRS 5.1.4) |
+| 🟩 $L_{riel}$ | longitud nominal del riel (FLT 4.4.1), distinta del recorrido efectivo |
+| 🟩 $v_{riel}$ | velocidad al perder el guiado según FLT 4.3.4 |
+| $A_{ref}$ | área de referencia para una sección circular, $\pi D_{cohete}^2/4$ |
 
 ## Paso 2 — Velocidad necesaria (cota inferior, sin aire)
 

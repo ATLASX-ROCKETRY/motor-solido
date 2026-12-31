@@ -24,87 +24,127 @@ Al final de cada paso se indica el **resultado** y qué permite calcular en el *
 
 ## Paso 1 — Requisitos de la misión
 
-**Pregunta:** ¿qué tiene que cumplir el cohete? Todo lo demás se deriva de estos números.
+**Pregunta:** ¿qué decidió el equipo y qué exige la competencia?
+
+**Cambio de configuración.** El equipo fijó el diámetro exterior nominal en **10 cm (100 mm)**. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración.
 
 <table>
 <tr><th width="60%">Resolución</th><th width="40%">Suposición y análisis</th></tr>
 <tr>
 <td valign="top">
 
-**Variables**
+**Variables de la misión**
 
-| Símbolo | Nombre | Valor | Origen |
+| Símbolo | Magnitud | Valor | Origen |
 |---|---|---|---|
-| $m_0$ | Masa total al despegue, **incluye el motor cargado** | 10 kg | Equipo |
-| $h_{ap}$ | Apogeo objetivo: altura máxima que debe alcanzar | 1000 m | Equipo |
-| $D_{cohete}$ | Diámetro exterior del fuselaje | 150 mm | Equipo |
-| $(F/W)_{min}$ | Relación empuje/peso mínima al despegue | 5 | Regla práctica |
-| $L_{riel}$ | Largo del riel de lanzamiento | 4 m | LASC, regla FLT 4.4.1 |
-| $v_{riel,min}$ | Velocidad mínima al salir del riel | 30 m/s | LASC, regla FLT 4.3.4 |
+| $m_0$ | Masa total al despegue | 10 kg | Equipo |
+| $h_{ap}$ | Apogeo objetivo | 1000 m AGL | Equipo |
+| $D_{cohete}$ | Diámetro exterior nominal del fuselaje | 100 mm | Equipo |
+
+**¿Desde dónde medimos la altura?** Tomamos como cero la elevación de la plataforma. Si $z$ es la coordenada vertical en un mismo sistema de referencia,
+
+$$h_{ap}=\max_t z(t)-z_{\mathrm{plataforma}}.$$
+
+AGL significa altura sobre el terreno. Aquí la referencia es la plataforma [1].
 
 </td>
 <td valign="top">
 
-**S1.1 · Requisitos fijos**
+**S1.1 · Qué está fijado y qué falta confirmar**
 
-Estos valores no se calculan: los fija el equipo o la competencia.
-
-- **Equipo:** $m_0$, $h_{ap}$ y $D_{cohete}$. Si cambian, se rehace toda la cadena.
-- **LASC, riel:** para apogeos de 1500 m o menos, la competencia entrega un riel de **4 m** de aluminio con sección de 40 × 40 mm (reglas FLT 4.4.1 y 4.4.3).
-- **LASC, velocidad de salida:** sin análisis detallado, el cohete debe salir del riel a **30 m/s** o más (regla FLT 4.3.4). Con simulación o vuelos de prueba se puede justificar un valor menor, pero nunca por debajo de 15 m/s.
-
-> Se adopta 30 m/s, el valor que LASC acepta sin análisis adicional.
+- **Masa.** Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. Los tratamos como objetivo preliminar. Falta que el equipo confirme si también son un límite máximo. No hay un pesaje asociado a esta cifra.
+- **Apogeo.** Para una masa constante en gravedad uniforme, $\Delta U_g=mg\Delta h$ describe el cambio de energía potencial gravitatoria. El apogeo por sí solo no determina el balance energético del vuelo.
+- **Diámetro.** El equipo sustituyó 150 mm por 100 mm. Se trata de la medida exterior nominal del fuselaje. La tolerancia y el diámetro medido quedan pendientes.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**Qué implica cada requisito**
+**Requisitos de referencia de LASC [1]**
 
-- $m_0$ = 10 kg **con el motor incluido**: el motor compite por masa con el resto del cohete. Un motor más pesado deja menos masa para fuselaje, recuperación y aviónica.
-- $h_{ap}$ = 1000 m: fija la energía que hay que darle al cohete.
-- $D_{cohete}$ = 150 mm: fija el **área frontal** y, con ella, el arrastre. También limita el diámetro máximo del motor.
-- $L_{riel}$ = 4 m: es la distancia disponible para que el cohete gane velocidad antes de quedar libre.
+| Símbolo | Criterio | Referencia |
+|---|---|---|
+| $(F/W)_{\min}$ | Relación mínima de 5 a 1 | PRS 5.1.4 |
+| $L_{riel}$ | Longitud nominal de 4 m para la categoría considerada | FLT 4.4.1 |
+| $v_{riel}$ | 30 m/s o más como criterio generalmente aceptado | FLT 4.3.4 |
 
-**Relación empuje/peso mínima**
+**¿Qué significa la relación empuje/peso?** El peso inicial es $W_0=m_0g$. Para distinguir el criterio reglamentario del comportamiento en cada instante, llamamos $F_{\mathrm{reg}}$ al mayor entre el empuje inicial y el empuje medio, según PRS 5.1.4.
 
-$$\bar F \ge (F/W)_{min}\; m_0\, g = 5 \times 10 \times 9.81 = 490\ \text{N}$$
+$$R_{\mathrm{reg}}=\frac{F_{\mathrm{reg}}}{W_0},\qquad [R_{\mathrm{reg}}]=\frac{\mathrm{N}}{\mathrm{N}}=1.$$
 
-- $\bar F$: empuje medio del motor.
-- $m_0 g$: peso del cohete al despegue, 98.1 N.
-- $F/W$: cuántas veces el empuje supera al peso. Con $F/W$ = 1 el cohete flota; con 5 acelera a $(5-1)\,g = 4g$.
+La relación es adimensional. Usar solo el empuje medio no reproduce la definición completa.
 
 </td>
 <td valign="top">
 
-**S1.2 · La regla de $F/W \ge 5$**
+**S1.2 · Qué comprueba cada regla**
 
-Es una regla práctica de cohetería amateur, no una ley física. Lo que realmente importa es que el cohete **salga del riel con velocidad suficiente** para que las aletas lo estabilicen.
+**Empuje y peso.** La relación mínima es obligatoria en la edición citada. No demuestra por sí sola la estabilidad. El promedio durante un intervalo y el empuje en un instante son magnitudes distintas. Tampoco se puede deducir la aceleración instantánea a partir del cociente reglamentario. En mecánica newtoniana, para masa constante, una fuerza neta nula implica velocidad constante, que puede ser distinta de cero [3].
 
-- Ese criterio usa el largo del riel (4 m) y la velocidad mínima de LASC (30 m/s).
-- Se aplica en el paso 3, cuando se elige el empuje, y resulta más exigente que $F/W \ge 5$.
+**Riel.** Para la categoría de propulsión sólida con apogeo objetivo de hasta 1500 m, FLT 4.4.1 identifica la base prevista. La sección de 40 × 40 mm se describe en FLT 4.4. La regla FLT 4.4.3 trata de las guías de sujeción. La longitud nominal del riel y el recorrido efectivo de guiado son conceptos distintos.
 
-**S1.3 · Por qué el diámetro de 150 mm importa**
+**Salida.** FLT 4.3.4 define la salida por el primer instante de libertad de giro. El criterio general no garantiza la estabilidad. La alternativa exige un análisis detallado que demuestre estabilidad y una velocidad estrictamente superior a 15 m/s. El valor de 15 m/s queda excluido.
 
-El aire frena al cohete en proporción al área que empuja de frente: $A = \pi D^2/4$.
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-**Por qué se comparan estos dos valores:** 100 mm es un fuselaje más delgado, típico de cohetes de este tamaño. Compararlo con 150 mm muestra cuánto arrastre extra trae la decisión del equipo.
+**Área frontal de referencia**
 
-| Diámetro | Área frontal |
-|---|---|
-| 100 mm | 0.0079 m² (79 cm²) |
-| **150 mm** | **0.0177 m² (177 cm²)** |
+Para la sección circular del fuselaje, vista a lo largo de su eje,
 
-> 177 / 79 = 2.25: a la misma velocidad, un cohete de 150 mm tiene 2.25 veces más arrastre que uno de 100 mm.
+$$D_{cohete}=10\,\mathrm{cm}=100\,\mathrm{mm}=0.100\,\mathrm{m}.$$
+
+$$A_{ref}=\pi r^2=\frac{\pi D_{cohete}^2}{4}.$$
+
+$$A_{ref}=25\pi\,\mathrm{cm^2}\approx78.54\,\mathrm{cm^2}\approx0.007854\,\mathrm{m^2}.$$
+
+**Comprobación.** El área tiene dimensiones de longitud al cuadrado. En la comparación histórica, la razón de áreas es $(150/100)^2=2.25$. Dividir los valores redondeados da $177/79\approx2.24$. La diferencia proviene del redondeo.
+
+</td>
+<td valign="top">
+
+**S1.3 · ¿Qué nos dice el área sobre el arrastre?**
+
+Usamos la sección circular del fuselaje como área de referencia. Esta convención debe acompañar al coeficiente $C_D$ [2].
+
+$$F_D=\frac12\rho v_{rel}^2 C_D A_{ref}.$$
+
+- $\rho$ es la densidad del aire y $v_{rel}$ es la rapidez respecto al aire.
+- $C_D$ es adimensional y depende de la geometría, la orientación y el régimen de flujo.
+- El producto tiene unidades de $\mathrm{kg\,m/s^2}=\mathrm{N}$.
+
+La razón de áreas solo coincide con la razón de fuerzas de arrastre si también coinciden la densidad, la rapidez relativa y el coeficiente referido a la misma convención de área. Mantener únicamente la velocidad no basta.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**Referencias bibliográficas**
+
+- [1] Latin American Space Challenge (2026). [Rocket Challenge Standards Manual](https://drive.google.com/file/d/1DaXG9qtbM-zhMkzatPvX9gXicT2ZWJ1p/view), ed. 7, rev. 1, 22 de marzo. Definiciones de AGL, FLT 4.3.4, FLT 4.4 y PRS 5.1.4.
+- [2] NASA Glenn Research Center. [The Drag Equation](https://www1.grc.nasa.gov/wp-content/uploads/drag-equation.slide_.pdf). Área de referencia y coeficiente de arrastre.
+- [3] Ling, S. J., Sanny, J. y Moebs, W. (2016). [University Physics, Volume 1](https://openstax.org/details/books/university-physics-volume-1). OpenStax, caps. 5 y 8. Leyes de Newton y energía potencial.
+
+</td>
+<td valign="top">
+
+**Alcance de la verificación**
+
+La edición se identificó en el [portal oficial de LASC](https://www.lasc.space/documentation). Las cláusulas se consultaron en una [copia de lectura de la misma edición](https://www.scribd.com/document/1029432842/Rocket-Challenge-Standards-Manual-E07-R01). Queda pendiente cotejarlas con el PDF oficial y confirmar la edición aplicable a la inscripción de ATLAS X.
+
+Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.
 
 </td>
 </tr>
 </table>
 
-> **Resultado del paso 1:** $m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D_{cohete}$ = 150 mm, riel de 4 m, salida del riel a 30 m/s o más.
+> **Resultado del paso 1:** masa objetivo de 10 kg, apogeo de 1000 m AGL y diámetro exterior nominal de **100 mm (10 cm)**.
 >
-> **Con este resultado →** sabemos **qué** hay que lograr. Antes de calcular cuánto impulso hace falta, se fija **con qué** propelente se va a lograr, porque su $I_{sp}$ entra en los cálculos siguientes.
+> **Con este resultado →** queda definida la configuración de referencia. Los cálculos de la versión de 150 mm quedan pendientes de revisión.
 
 ---
 
@@ -783,7 +823,7 @@ Donde sí influye mucho es en la masa de propelente, $m_p = I/(I_{sp}\,g_0)$.
 $$F_D = \tfrac{1}{2}\,\rho(h)\,v^2 \cdot C_d \cdot A_{ref}$$
 
 - $\tfrac{1}{2}\rho v^2$: **presión dinámica**, la "presión" del aire que choca contra el cohete. Crece con el cuadrado de la velocidad.
-- $A_{ref}$: área frontal, $\pi D_{cohete}^2/4 = \pi (0.15)^2/4$ = 0.0177 m².
+- **Configuración anterior de 150 mm.** $A_{ref}$: área frontal, $\pi D_{cohete}^2/4 = \pi (0.15)^2/4$ = 0.0177 m².
 - $C_d$: qué tan aerodinámica es la forma: cono, aletas, acabado superficial.
 
 En el código se escribe $v\,|v|$ en lugar de $v^2$ para que el arrastre cambie de sentido si el cohete baja.
@@ -1153,7 +1193,7 @@ La parte que depende del material de la carcasa ($\zeta$ supuesto y margen final
 
 **S6.1 · Masas estimadas, no medidas**
 
-Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).
+**Estimaciones de la configuración anterior.** Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).
 
 - **Ejemplo de cómo se estimó:** el tubo de fibra de vidrio con 1.5 mm de pared pesa ≈1.33 kg/m.
 - **Qué falta:** no incluye carga útil. Se reemplazan por masas reales cuando el equipo de estructuras defina materiales.
@@ -1292,7 +1332,7 @@ El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por
 
 | Paso | Resultado | Pasa a |
 |---|---|---|
-| 1 · Requisitos | $m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D$ = 150 mm, riel de 4 m, salida a 30 m/s | todos |
+| 1 · Requisitos | $m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm), riel de 4 m, salida a 30 m/s | todos |
 | Propelente | $I_{sp}$ = 104 s, $\rho_p$ = 1749 kg/m³ | 4, 5, 7 |
 | 2 · Velocidad | $v_b \approx$ 140 m/s (cota inferior) | 3 |
 | 3 · Impulso a mano | $\bar F$ = 1600 N; $I \approx$ 1376–1491 N·s (orden de magnitud) | 4 |
