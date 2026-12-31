@@ -178,7 +178,7 @@ exigen la masa, el apogeo y el arrastre. Se calculan una vez y los usan los tres
 ejemplos.</p>
 <p>Valores simulados del paso 4: <code>python3 scripts/paso4_simulacion.py</code> (ver el recuadro del paso 4).</p>
 </header>
-<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#paso-1">Paso 1 (requisitos)</a><i>→</i><a href="#propelente">Propelente</a><i>→</i><a href="#paso-2">Paso 2 (velocidad)</a><i>→</i><a href="#paso-3">Paso 3 (impulso a mano)</a><i>→</i><a href="#paso-4">Paso 4 (impulso simulado)</a><i>→</i><a href="#paso-5">Paso 5 (margen y propelente)</a><i>→</i><a href="#resumen-de-estimaciones">Resumen de estimaciones</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto de masa común)</a><i>→</i><a href="#paso-7">Paso 7 (volumen de propelente)</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="paso-1"><div class="paso-cab"><div class="eyebrow">Paso 1</div><h2>Requisitos de la misión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué decidió el equipo y qué exige la competencia?</p><div class="aclara"><p><strong>Cambio de configuración.</strong> El equipo fijó el diámetro exterior nominal en <strong>10 cm (100 mm)</strong>. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración, salvo la estimación de arrastre de S2.1.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables de la misión</strong></p>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#paso-1">Paso 1 (requisitos)</a><i>→</i><a href="#propelente">Propelente</a><i>→</i><a href="#paso-2">Paso 2 (velocidad)</a><i>→</i><a href="#paso-3">Paso 3 (impulso a mano)</a><i>→</i><a href="#paso-4">Paso 4 (impulso simulado)</a><i>→</i><a href="#paso-5">Paso 5 (margen y propelente)</a><i>→</i><a href="#resumen-de-estimaciones">Resumen de estimaciones</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto de masa común)</a><i>→</i><a href="#paso-7">Paso 7 (volumen de propelente)</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="paso-1"><div class="paso-cab"><div class="eyebrow">Paso 1</div><h2>Requisitos de la misión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué decidió el equipo y qué exige la competencia?</p><div class="aclara"><p><strong>Cambio de configuración.</strong> El equipo fijó el diámetro exterior nominal en <strong>10 cm (100 mm)</strong>. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración, salvo la estimación de arrastre del paso 2.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables de la misión</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -466,7 +466,20 @@ ejemplos.</p>
 </tr>
 </tbody>
 </table></div>
-<p>No hay todavía mediciones propias del equipo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>valores provisionales $I_{sp}$ = 104 s, $\rho_p \approx$ 1749 kg/m³ y $r \approx$ 7.76 mm/s a 2.5 MPa.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>ya tenemos datos de entrada para un cálculo preliminar. Habrá que repetirlo cuando se midan los valores propios. El paso 2 empieza a responder <strong>cuánto impulso</strong> necesita la misión, comenzando por la velocidad.</p></div></div></article><article class="paso" id="paso-2"><div class="paso-cab"><div class="eyebrow">Paso 2</div><h2>Velocidad necesaria al apagarse el motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿a qué velocidad debe ir el cohete en el instante en que se apaga el motor para que, subiendo solo por inercia, llegue a 1000 m?</p><p class="viene"><strong>Viene del paso 1:</strong> el apogeo $h_{ap} = 1000$ m.</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+<p>No hay todavía mediciones propias del equipo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>valores provisionales $I_{sp}$ = 104 s, $\rho_p \approx$ 1749 kg/m³ y $r \approx$ 7.76 mm/s a 2.5 MPa.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>ya tenemos datos de entrada para un cálculo preliminar. Habrá que repetirlo cuando se midan los valores propios. El paso 2 empieza a responder <strong>cuánto impulso</strong> necesita la misión, comenzando por la velocidad.</p></div></div></article><article class="paso" id="paso-2"><div class="paso-cab"><div class="eyebrow">Paso 2</div><h2>Velocidad necesaria al apagarse el motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿a qué velocidad debe ir el cohete cuando se apaga el motor para seguir subiendo, ya sin empuje, hasta 1000 m?</p><p class="viene"><strong>Viene del paso 1:</strong> el apogeo $h_{ap} = 1000$ m.</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>La idea física</strong></p>
+<p>Imagina que lanzas una pelota hacia arriba. Cuando sale de tu mano ya nadie la empuja, pero sigue subiendo porque tiene velocidad. La gravedad la frena poco a poco, hasta que se detiene un instante en el punto más alto y empieza a caer.</p>
+<p>Al cohete le pasa lo mismo cuando se apaga el motor. Mientras sube ocurren dos cosas a la vez:</p>
+<ul>
+<li>Pierde energía de movimiento, porque va cada vez más lento.</li>
+<li>Gana energía de altura, porque está cada vez más arriba.</li>
+</ul>
+<p>Si nada más interviene, lo que pierde de una lo gana de la otra. Con esa igualdad se puede calcular la velocidad que necesita.</p></div><div class="nota"><p><strong>S2.1 · Sin aire</strong></p>
+<ul>
+<li><strong>Qué se supone:</strong> el aire no frena al cohete.</li>
+<li><strong>Por qué se acepta:</strong> permite entender primero la relación entre velocidad y altura con una sola ecuación. El aire se incluye en el paso 4.</li>
+<li><strong>Qué pasa si no se cumple:</strong> el aire convierte parte de la energía mecánica (movimiento más altura) en calor. La energía total se conserva, pero al cohete le queda menos para subir [6]. A igual altura de apagado, tendría que apagarse <strong>más rápido</strong> que lo calculado aquí.</li>
+</ul>
+<p>Al final de este paso se estima si el aire se puede despreciar.</p></div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -502,35 +515,59 @@ ejemplos.</p>
 <td>kg</td>
 </tr>
 </tbody>
-</table></div></div><div class="nota sin"><p class="vacia"><em>Fila de definiciones: no hay suposiciones.</em></p></div></div><div class="fila"><div class="res"><p><strong>Idea física: conservación de la energía</strong></p>
-<p>Después del apagado, la única fuerza sobre el cohete es su peso. El peso es una fuerza <strong>conservativa</strong>: la energía que el cohete pierde en velocidad la gana en altura, sin pérdidas. Igualamos la energía en el apagado con la energía en el apogeo:</p>
+</table></div></div><div class="nota sin"><p class="vacia"><em>Fila de definiciones: no hay suposiciones.</em></p></div></div><div class="fila"><div class="res"><p><strong>De la idea a la ecuación</strong></p>
+<p>La energía de movimiento se llama <strong>cinética</strong> y la de altura, <strong>potencial</strong>. Se comparan dos instantes, el apagado y el apogeo, y se iguala la suma de las dos energías:</p>
 <p>$$\underbrace{\tfrac{1}{2}\,m\,v_b^2}_{\text{cinética}} + \underbrace{m\,g\,h_b}_{\text{potencial}} = \underbrace{m\,g\,h_{ap}}_{\text{en el apogeo}}$$</p>
 <ul>
-<li>$\tfrac{1}{2} m v_b^2$: energía de movimiento en el apagado. Crece con el cuadrado de la velocidad: ir al doble de rápido da cuatro veces más energía.</li>
-<li>$m g h_b$: energía por la altura ya ganada durante la combustión.</li>
-<li>$m g h_{ap}$: energía en el apogeo. Allí la velocidad es cero, así que toda la energía es de altura.</li>
+<li>$\tfrac{1}{2} m v_b^2$: energía cinética en el apagado. Crece con el cuadrado de la velocidad: ir al doble de rápido da cuatro veces más energía.</li>
+<li>$m g h_b$: energía potencial por la altura ya ganada durante la combustión.</li>
+<li>$m g h_{ap}$: energía en el apogeo. Allí el cohete se detiene un instante, así que toda la energía es de altura.</li>
 </ul>
-<p>La masa $m$ aparece en los tres términos y se cancela. Despejando:</p>
-<p>$$v_b = \sqrt{2\,g\,(h_{ap} - h_b)}$$</p></div><div class="nota"><p><strong>S2.1 · Sin aire</strong></p>
-<p>Para que la energía se conserve, el peso tiene que ser la única fuerza. Por eso se supone que no hay aire.</p>
+<p><strong>Despeje, paso a paso</strong></p>
+<ol>
+<li>La masa $m$ está en los tres términos. Se divide todo entre $m$:</li>
+</ol>
+<p>$$\tfrac{1}{2}\,v_b^2 + g\,h_b = g\,h_{ap}$$</p>
+<ol start="2">
+<li>Se resta $g\,h_b$ en ambos lados:</li>
+</ol>
+<p>$$\tfrac{1}{2}\,v_b^2 = g\,(h_{ap} - h_b)$$</p>
+<ol start="3">
+<li>Se multiplica por 2 y se saca la raíz cuadrada:</li>
+</ol>
+<p>$$v_b = \sqrt{2\,g\,(h_{ap} - h_b)}$$</p>
+<p>Lo que cuenta es $h_{ap} - h_b$: la altura que <strong>falta</strong> por subir cuando se apaga el motor.</p></div><div class="nota"><p><strong>S2.2 · Masa constante después del apagado</strong></p>
 <ul>
-<li><strong>Efecto:</strong> con aire, parte de la energía se pierde al frenar contra el aire. El cohete real debe apagarse <strong>más rápido</strong> que lo calculado: este resultado es una <strong>cota inferior</strong>.</li>
-<li><strong>¿Se puede despreciar el aire?</strong> Estimación rápida del arrastre a 140 m/s, con un coeficiente típico $C_d \approx 0.5$, aire a nivel del mar (1.225 kg/m³) y el área del paso 1:</li>
+<li><strong>Qué se supone:</strong> desde el apagado hasta el apogeo, el cohete no pierde masa.</li>
+<li><strong>Por qué se acepta:</strong> el propelente ya se quemó y nada se separa del cohete antes del apogeo.</li>
+<li><strong>Qué pasa si no se cumple:</strong> la masa no sería la misma en los dos instantes y no se podría cancelar.</li>
 </ul>
-<p>$$F_D \approx \tfrac12 \rho v^2 C_d A = \tfrac12 (1.225)(140)^2(0.5)(0.00785) \approx 47\ \text{N}$$</p>
-<blockquote>
-<p>47 N es casi la mitad del peso del cohete (98 N): el aire <strong>no</strong> se puede despreciar.</p>
-</blockquote>
-<p><strong>S2.2 · La masa se cancela</strong></p>
-<p>Sin aire, un cohete de 1 kg y uno de 100 kg necesitan la misma velocidad. Con aire ya no: el arrastre es una fuerza, y frena más a un cohete liviano que a uno pesado.</p></div></div><div class="fila"><div class="res"><p><strong>Sustitución numérica</strong></p>
+<p>Al cancelarse, sin aire un cohete de 1 kg y uno de 100 kg necesitan la misma velocidad. Con aire ya no: con la misma forma y velocidad, el arrastre frena más al liviano.</p>
+<p><strong>S2.5 · Vuelo vertical</strong></p>
+<ul>
+<li><strong>Qué se supone:</strong> el cohete sube recto.</li>
+<li><strong>Por qué se acepta:</strong> es el caso más simple y basta con una sola altura para describirlo.</li>
+<li><strong>Qué pasa si no se cumple:</strong> en el apogeo solo se anula la velocidad vertical [7]. Si el cohete va inclinado, conserva velocidad horizontal, y esa energía no se convierte en altura. Necesitaría apagarse más rápido.</li>
+</ul>
+<p><strong>S2.6 · Apagado instantáneo</strong></p>
+<ul>
+<li><strong>Qué se supone:</strong> el motor deja de empujar de golpe.</li>
+<li><strong>Por qué se acepta:</strong> todavía no se conoce la curva de empuje.</li>
+<li><strong>Qué pasa si no se cumple:</strong> un motor real pierde empuje poco a poco. Ese empuje final también aporta energía, que esta ecuación no cuenta.</li>
+</ul></div></div><div class="fila"><div class="res"><p><strong>Sustitución numérica</strong></p>
 <p>Con $h_b \approx 0$ (ver S2.3):</p>
 <p>$$v_b = \sqrt{2 \times 9.81 \times 1000} = \sqrt{19\,620} \approx 140\ \text{m/s}$$</p>
-<p>Unidades: $\sqrt{(\text{m/s}^2)\cdot\text{m}} = \sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$. La ecuación es dimensionalmente coherente.</p></div><div class="nota"><p><strong>S2.3 · Apagado a ras del suelo ($h_b \approx 0$)</strong></p>
-<p>La altura que gana el cohete mientras quema depende del motor, que todavía no conocemos. Por eso se toma como cero.</p>
+<p>Unidades: $\sqrt{(\text{m/s}^2)\cdot\text{m}} = \sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$. La ecuación es dimensionalmente coherente.</p>
+<p><strong>Para imaginarlo:</strong> 140 m/s son unos 504 km/h.</p>
+<p><strong>La misma ecuación con la pelota.</strong> Si sale de la mano a 5 m/s, la altura que gana es</p>
+<p>$$h = \frac{v^2}{2\,g} = \frac{5^2}{2 \times 9.81} \approx 1.27\ \text{m}$$</p>
+<p>El cohete va 28 veces más rápido que la pelota y sube unas $28^2 = 784$ veces más. La altura crece con el <strong>cuadrado</strong> de la velocidad.</p></div><div class="nota"><p><strong>S2.3 · Apagado a ras del suelo ($h_b \approx 0$)</strong></p>
 <ul>
-<li><strong>Efecto:</strong> en realidad el cohete sube mientras quema, así que necesita <strong>menos</strong> velocidad. Este supuesto <strong>sobrestima</strong> $v_b$.</li>
-<li><strong>Sensibilidad:</strong> para ver cuánto importa este supuesto, se repite el cálculo con otros valores de $h_b$ en la misma fórmula $v_b = \sqrt{2g(h_{ap} - h_b)}$. Por ejemplo, con $h_b$ = 100 m:</li>
+<li><strong>Qué se supone:</strong> el motor se apaga cuando el cohete casi no ha subido.</li>
+<li><strong>Por qué se acepta:</strong> la altura que gana mientras quema depende del motor, que todavía no se conoce.</li>
+<li><strong>Qué pasa si no se cumple:</strong> en realidad el cohete sube mientras quema, así que le falta menos altura y necesita <strong>menos</strong> velocidad. Este supuesto <strong>sobrestima</strong> $v_b$.</li>
 </ul>
+<p><strong>¿Cuánto importa?</strong> Se repite el cálculo con otra altura de apagado, por ejemplo $h_b$ = 100 m:</p>
 <p>$$v_b = \sqrt{2 \times 9.81 \times (1000 - 100)} = \sqrt{17\,658} \approx 133\ \text{m/s}$$</p>
 <div class="tabla"><table>
 <thead>
@@ -554,17 +591,58 @@ ejemplos.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Por qué 100 y 200 m:</strong> si el motor quema entre 1 y 3 s y el cohete va en promedio a la mitad de 140 m/s (unos 70 m/s), sube entre 70 y 210 m. Esos valores cubren ese rango.</p>
-<p>Los supuestos S2.1 y S2.3 empujan el resultado en sentidos opuestos.</p>
-<p><strong>S2.4 · Gravedad constante</strong></p>
-<p>La ecuación de energía usa $m\,g\,h$ para la energía potencial. Esa forma solo es válida si $g$ es igual en todas las alturas del vuelo.</p>
-<ul>
-<li><strong>Para qué se revisa:</strong> si $g$ cambiara apreciablemente entre el suelo y 1000 m, habría que usar una fórmula más complicada. Se comprueba para poder seguir usando la simple con confianza.</li>
-<li><strong>Cómo se comprueba:</strong> la gravedad disminuye con la distancia al centro de la Tierra: $g(h) = g_0\,[R/(R+h)]^2$, con $R$ = 6371 km.</li>
-</ul>
+<p><strong>Por qué 100 y 200 m:</strong> son escenarios supuestos. Si el motor quemara entre 1 y 3 s y el cohete fuera en promedio a la mitad de 140 m/s (unos 70 m/s), subiría entre 70 y 210 m.</p></div></div><div class="fila"><div class="res"><p><strong>¿Qué tan cerca está del vuelo real?</strong></p>
+<p>Los 140 m/s no son un mínimo ni un máximo garantizado. Son una <strong>estimación de referencia</strong>, porque dos simplificaciones empujan en sentidos opuestos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Simplificación</th>
+<th>En la realidad</th>
+<th>Efecto sobre los 140 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin aire (S2.1)</td>
+<td>El aire frena</td>
+<td>Haría falta más velocidad</td>
+</tr>
+<tr>
+<td>Apagado a ras del suelo (S2.3)</td>
+<td>Ya ha subido algo</td>
+<td>Haría falta menos velocidad</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con lo calculado hasta aquí no se sabe cuál pesa más. Lo resuelve la simulación del paso 4.</p>
+<p><strong>¿Se puede despreciar el aire?</strong> Se estima el arrastre a 140 m/s, con $C_d \approx 0.5$ (supuesto), aire a nivel del mar (1.225 kg/m³) y el área del paso 1:</p>
+<p>$$F_D \approx \tfrac12 \rho v^2 C_d A = \tfrac12 (1.225)(140)^2(0.5)(0.00785) \approx 47\ \text{N}$$</p>
 <blockquote>
-<p>A 1000 m, $g$ = 0.9997 $g_0$: cambia 0.03 %. Es despreciable, así que el supuesto es válido.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$v_b \approx$ <strong>140 m/s</strong> (cota inferior, sin aire).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>ya sabemos qué velocidad hay que alcanzar. El paso 3 usa $v_b$ para calcular <strong>cuánto impulso</strong> necesita el motor para darle esa velocidad a 10 kg mientras vence la gravedad.</p></div></div></article><article class="paso" id="paso-3"><div class="paso-cab"><div class="eyebrow">Paso 3</div><h2>Impulso estimado a mano</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué impulso total debe entregar el motor para llevar 10 kg hasta 140 m/s, sabiendo que mientras empuja la gravedad tira hacia abajo?</p><p class="viene"><strong>Viene de:</strong> $v_b$ = 140 m/s (paso 2); $m_0$ = 10 kg, riel de 4 m y salida a 30 m/s (paso 1).</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+<p>47 N es casi la mitad del peso del cohete al despegue (98 N): el aire <strong>no</strong> se puede despreciar.</p>
+</blockquote>
+<p>Es el arrastre en un solo instante, el del apagado. Después disminuye, porque el cohete va cada vez más lento. Para saber cuánta altura quita en total hay que seguir todo el vuelo, y eso se hace en el paso 4.</p></div><div class="nota"><p><strong>S2.4 · Gravedad constante</strong></p>
+<ul>
+<li><strong>Qué se supone:</strong> $g$ vale lo mismo en todo el vuelo. La energía potencial $m\,g\,h$ solo es válida en ese caso.</li>
+<li><strong>Por qué se acepta:</strong> 1000 m es muy poco comparado con el radio de la Tierra, $R$ = 6371 km [9].</li>
+<li><strong>Qué pasa si no se cumple:</strong> habría que usar una fórmula de energía potencial más general.</li>
+</ul>
+<p><strong>Cómo se comprueba.</strong> La gravedad disminuye con el cuadrado de la distancia al centro de la Tierra [8]. Si $g(0)$ es la gravedad en el suelo:</p>
+<p>$$g(h) = g(0)\left(\frac{R}{R+h}\right)^2$$</p>
+<blockquote>
+<p>A 1000 m, $g$ = 0.9997 $g(0)$: cambia 0.03 %. Es despreciable, así que el supuesto es válido.</p>
+</blockquote>
+<p>$g(0)$ no es lo mismo que $g_0$ = 9.80665 m/s², el valor estándar que se usa para definir $I_{sp}$.</p></div></div><div class="fila"><div class="res"><p><strong>Referencias bibliográficas</strong></p>
+<ul>
+<li>[6] Ling, S. J., Sanny, J. y Moebs, W. (2016). <a href="https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy">University Physics, Volume 1, sección 8.3</a>. OpenStax. Conservación de la energía mecánica y fuerzas no conservativas.</li>
+<li>[7] Ling, S. J., Sanny, J. y Moebs, W. (2016). <a href="https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion">University Physics, Volume 1, sección 4.3</a>. OpenStax. Altura máxima y componentes de la velocidad.</li>
+<li>[8] NASA Glenn Research Center. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation/">Weight Equation</a>. Gravedad y distancia al centro de la Tierra.</li>
+<li>[9] NASA. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">Earth Fact Sheet</a>. Radio medio de la Tierra.</li>
+</ul></div><div class="nota"><p><strong>Qué falta confirmar</strong></p>
+<ul>
+<li><strong>$C_d \approx 0.5$</strong> es un supuesto. No hay un valor medido ni simulado para la forma de ATLAS X.</li>
+<li><strong>$h_b$</strong> depende del motor. Se calcula en el paso 4.</li>
+<li><strong>La masa</strong> no cambia $v_b$ en este modelo. Los 98 N corresponden a los 10 kg máximos del paso 1.</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$v_b \approx$ <strong>140 m/s</strong> (estimación de referencia, sin aire y con apagado a ras del suelo).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>ya sabemos aproximadamente qué velocidad hay que alcanzar. El paso 3 usa $v_b$ para calcular <strong>cuánto impulso</strong> necesita el motor para darle esa velocidad a 10 kg mientras vence la gravedad.</p></div></div></article><article class="paso" id="paso-3"><div class="paso-cab"><div class="eyebrow">Paso 3</div><h2>Impulso estimado a mano</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué impulso total debe entregar el motor para llevar 10 kg hasta 140 m/s, sabiendo que mientras empuja la gravedad tira hacia abajo?</p><p class="viene"><strong>Viene de:</strong> $v_b$ = 140 m/s (paso 2); $m_0$ = 10 kg, riel de 4 m y salida a 30 m/s (paso 1).</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1353,8 +1431,8 @@ ejemplos.</p>
 <tr>
 <td>140 m/s</td>
 <td>Paso 2</td>
-<td>Velocidad de apagado sin aire</td>
-<td>Cota inferior</td>
+<td>Velocidad de apagado sin aire y con $h_b \approx 0$</td>
+<td>Estimación de referencia</td>
 </tr>
 <tr>
 <td>181 m/s</td>
@@ -1624,7 +1702,7 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>1 · Requisitos</td>
-<td>$m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg</td>
+<td>$m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre del paso 2), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg</td>
 <td>todos</td>
 </tr>
 <tr>
@@ -1634,7 +1712,7 @@ ejemplos.</p>
 </tr>
 <tr>
 <td>2 · Velocidad</td>
-<td>$v_b \approx$ 140 m/s (cota inferior)</td>
+<td>$v_b \approx$ 140 m/s (estimación de referencia)</td>
 <td>3</td>
 </tr>
 <tr>

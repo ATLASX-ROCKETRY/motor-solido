@@ -142,13 +142,21 @@ def revisar(texto):
     comprobar("v_b en la cuenta con h_b = 100 m", p2,
               r"\(1000 - 100\)\} = \\sqrt\{[^}]*\} \\approx NUM\\ \\text\{m/s\}", v_b(100), "m/s")
     comprobar("v_b en el resultado", p2, r"\$v_b \\approx\$ \*\*NUM m/s", v_b(0), "m/s")
-    for h_b, _ in re.findall(rf"^\| {NUM} m \| {NUM} m/s \|", p2, flags=re.M):
+    alturas = re.findall(rf"^\| {NUM} m \| {NUM} m/s \|", p2, flags=re.M)
+    if not alturas:
+        informar("NO ESTÁ", "Tabla de v_b según h_b", "no se leyó ninguna fila")
+    for h_b, _ in alturas:
         comprobar(f"v_b con h_b = {h_b} m", p2, rf"\| {h_b} m \| NUM m/s", v_b(a_numero(h_b)[0]), "m/s")
     # Con v redondeada a 140 m/s, como en el documento
     comprobar("Arrastre estimado", p2, r"\\approx NUM\\ \\text\{N\}\$\$",
               0.5 * comun.RHO0 * round(v_b(0))**2 * comun.CD * area, "N")
     comprobar("Área usada en el arrastre", p2, r"\(0\.5\)\(NUM\)", area, "m²")
-    comprobar("g a la altura del apogeo", p2, r"\$g\$ = NUM \$g_0\$", (R_TIERRA / (R_TIERRA + h_ap))**2, "g0")
+    comprobar("g a la altura del apogeo", p2, r"\$g\$ = NUM \$g(?:_0|\(0\))\$", (R_TIERRA / (R_TIERRA + h_ap))**2, "g(0)")
+    comprobar("v_b en km/h", p2, r"m/s son unos NUM km/h", round(v_b(0)) * 3.6, "km/h")
+    v_pelota = leer(p2, r"sale de la mano a NUM m/s", "velocidad de la pelota")
+    comprobar("Altura de la pelota", p2, r"9\.81\} \\approx NUM\\ \\text\{m\}", v_pelota**2 / (2 * g), "m")
+    comprobar("Cociente de velocidades", p2, r"va NUM veces más rápido", round(v_b(0)) / v_pelota)
+    comprobar("Cociente de alturas", p2, r"\$28\^2 = NUM\$", (round(v_b(0)) / v_pelota)**2)
 
     print("\n--- Datos del documento y del código ---")
     comparar_codigo("Masa al despegue [kg]", m0, comun.M0)

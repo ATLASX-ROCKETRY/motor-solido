@@ -26,7 +26,7 @@ longitudes del grano BATES. Se detiene **antes** del volumen de control de la c�
 | 🟩 $m_{cu,min}$ | carga útil mínima según apogeo y tipo de propulsión (RKT 1.1.2) |
 | $A_{ref}$ | área de referencia para una sección circular, $\pi D_{cohete}^2/4$ |
 
-## Paso 2 — Velocidad necesaria (cota inferior, sin aire)
+## Paso 2 — Velocidad necesaria (estimación, sin aire)
 
 La energía cinética en el apagado se convierte en altura:
 

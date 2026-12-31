@@ -26,7 +26,7 @@ Al final de cada paso se indica el **resultado** y qué permite calcular en el *
 
 **Pregunta:** ¿qué decidió el equipo y qué exige la competencia?
 
-**Cambio de configuración.** El equipo fijó el diámetro exterior nominal en **10 cm (100 mm)**. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración, salvo la estimación de arrastre de S2.1.
+**Cambio de configuración.** El equipo fijó el diámetro exterior nominal en **10 cm (100 mm)**. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración, salvo la estimación de arrastre del paso 2.
 
 <table>
 <tr><th width="60%">Resolución</th><th width="40%">Suposición y análisis</th></tr>
@@ -316,12 +316,39 @@ No hay todavía mediciones propias del equipo.
 
 ## Paso 2 — Velocidad necesaria al apagarse el motor
 
-**Pregunta:** ¿a qué velocidad debe ir el cohete en el instante en que se apaga el motor para que, subiendo solo por inercia, llegue a 1000 m?
+**Pregunta:** ¿a qué velocidad debe ir el cohete cuando se apaga el motor para seguir subiendo, ya sin empuje, hasta 1000 m?
 
 **Viene del paso 1:** el apogeo $h_{ap} = 1000$ m.
 
 <table>
 <tr><th width="60%">Resolución</th><th width="40%">Suposición y análisis</th></tr>
+<tr>
+<td valign="top">
+
+**La idea física**
+
+Imagina que lanzas una pelota hacia arriba. Cuando sale de tu mano ya nadie la empuja, pero sigue subiendo porque tiene velocidad. La gravedad la frena poco a poco, hasta que se detiene un instante en el punto más alto y empieza a caer.
+
+Al cohete le pasa lo mismo cuando se apaga el motor. Mientras sube ocurren dos cosas a la vez:
+
+- Pierde energía de movimiento, porque va cada vez más lento.
+- Gana energía de altura, porque está cada vez más arriba.
+
+Si nada más interviene, lo que pierde de una lo gana de la otra. Con esa igualdad se puede calcular la velocidad que necesita.
+
+</td>
+<td valign="top">
+
+**S2.1 · Sin aire**
+
+- **Qué se supone:** el aire no frena al cohete.
+- **Por qué se acepta:** permite entender primero la relación entre velocidad y altura con una sola ecuación. El aire se incluye en el paso 4.
+- **Qué pasa si no se cumple:** el aire convierte parte de la energía mecánica (movimiento más altura) en calor. La energía total se conserva, pero al cohete le queda menos para subir [6]. A igual altura de apagado, tendría que apagarse **más rápido** que lo calculado aquí.
+
+Al final de este paso se estima si el aire se puede despreciar.
+
+</td>
+</tr>
 <tr>
 <td valign="top">
 
@@ -345,37 +372,54 @@ No hay todavía mediciones propias del equipo.
 <tr>
 <td valign="top">
 
-**Idea física: conservación de la energía**
+**De la idea a la ecuación**
 
-Después del apagado, la única fuerza sobre el cohete es su peso. El peso es una fuerza **conservativa**: la energía que el cohete pierde en velocidad la gana en altura, sin pérdidas. Igualamos la energía en el apagado con la energía en el apogeo:
+La energía de movimiento se llama **cinética** y la de altura, **potencial**. Se comparan dos instantes, el apagado y el apogeo, y se iguala la suma de las dos energías:
 
 $$\underbrace{\tfrac{1}{2}\,m\,v_b^2}_{\text{cinética}} + \underbrace{m\,g\,h_b}_{\text{potencial}} = \underbrace{m\,g\,h_{ap}}_{\text{en el apogeo}}$$
 
-- $\tfrac{1}{2} m v_b^2$: energía de movimiento en el apagado. Crece con el cuadrado de la velocidad: ir al doble de rápido da cuatro veces más energía.
-- $m g h_b$: energía por la altura ya ganada durante la combustión.
-- $m g h_{ap}$: energía en el apogeo. Allí la velocidad es cero, así que toda la energía es de altura.
+- $\tfrac{1}{2} m v_b^2$: energía cinética en el apagado. Crece con el cuadrado de la velocidad: ir al doble de rápido da cuatro veces más energía.
+- $m g h_b$: energía potencial por la altura ya ganada durante la combustión.
+- $m g h_{ap}$: energía en el apogeo. Allí el cohete se detiene un instante, así que toda la energía es de altura.
 
-La masa $m$ aparece en los tres términos y se cancela. Despejando:
+**Despeje, paso a paso**
+
+1. La masa $m$ está en los tres términos. Se divide todo entre $m$:
+
+$$\tfrac{1}{2}\,v_b^2 + g\,h_b = g\,h_{ap}$$
+
+2. Se resta $g\,h_b$ en ambos lados:
+
+$$\tfrac{1}{2}\,v_b^2 = g\,(h_{ap} - h_b)$$
+
+3. Se multiplica por 2 y se saca la raíz cuadrada:
 
 $$v_b = \sqrt{2\,g\,(h_{ap} - h_b)}$$
+
+Lo que cuenta es $h_{ap} - h_b$: la altura que **falta** por subir cuando se apaga el motor.
 
 </td>
 <td valign="top">
 
-**S2.1 · Sin aire**
+**S2.2 · Masa constante después del apagado**
 
-Para que la energía se conserve, el peso tiene que ser la única fuerza. Por eso se supone que no hay aire.
+- **Qué se supone:** desde el apagado hasta el apogeo, el cohete no pierde masa.
+- **Por qué se acepta:** el propelente ya se quemó y nada se separa del cohete antes del apogeo.
+- **Qué pasa si no se cumple:** la masa no sería la misma en los dos instantes y no se podría cancelar.
 
-- **Efecto:** con aire, parte de la energía se pierde al frenar contra el aire. El cohete real debe apagarse **más rápido** que lo calculado: este resultado es una **cota inferior**.
-- **¿Se puede despreciar el aire?** Estimación rápida del arrastre a 140 m/s, con un coeficiente típico $C_d \approx 0.5$, aire a nivel del mar (1.225 kg/m³) y el área del paso 1:
+Al cancelarse, sin aire un cohete de 1 kg y uno de 100 kg necesitan la misma velocidad. Con aire ya no: con la misma forma y velocidad, el arrastre frena más al liviano.
 
-$$F_D \approx \tfrac12 \rho v^2 C_d A = \tfrac12 (1.225)(140)^2(0.5)(0.00785) \approx 47\ \text{N}$$
+**S2.5 · Vuelo vertical**
 
-> 47 N es casi la mitad del peso del cohete (98 N): el aire **no** se puede despreciar.
+- **Qué se supone:** el cohete sube recto.
+- **Por qué se acepta:** es el caso más simple y basta con una sola altura para describirlo.
+- **Qué pasa si no se cumple:** en el apogeo solo se anula la velocidad vertical [7]. Si el cohete va inclinado, conserva velocidad horizontal, y esa energía no se convierte en altura. Necesitaría apagarse más rápido.
 
-**S2.2 · La masa se cancela**
+**S2.6 · Apagado instantáneo**
 
-Sin aire, un cohete de 1 kg y uno de 100 kg necesitan la misma velocidad. Con aire ya no: el arrastre es una fuerza, y frena más a un cohete liviano que a uno pesado.
+- **Qué se supone:** el motor deja de empujar de golpe.
+- **Por qué se acepta:** todavía no se conoce la curva de empuje.
+- **Qué pasa si no se cumple:** un motor real pierde empuje poco a poco. Ese empuje final también aporta energía, que esta ecuación no cuenta.
 
 </td>
 </tr>
@@ -390,15 +434,24 @@ $$v_b = \sqrt{2 \times 9.81 \times 1000} = \sqrt{19\,620} \approx 140\ \text{m/s
 
 Unidades: $\sqrt{(\text{m/s}^2)\cdot\text{m}} = \sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$. La ecuación es dimensionalmente coherente.
 
+**Para imaginarlo:** 140 m/s son unos 504 km/h.
+
+**La misma ecuación con la pelota.** Si sale de la mano a 5 m/s, la altura que gana es
+
+$$h = \frac{v^2}{2\,g} = \frac{5^2}{2 \times 9.81} \approx 1.27\ \text{m}$$
+
+El cohete va 28 veces más rápido que la pelota y sube unas $28^2 = 784$ veces más. La altura crece con el **cuadrado** de la velocidad.
+
 </td>
 <td valign="top">
 
 **S2.3 · Apagado a ras del suelo ($h_b \approx 0$)**
 
-La altura que gana el cohete mientras quema depende del motor, que todavía no conocemos. Por eso se toma como cero.
+- **Qué se supone:** el motor se apaga cuando el cohete casi no ha subido.
+- **Por qué se acepta:** la altura que gana mientras quema depende del motor, que todavía no se conoce.
+- **Qué pasa si no se cumple:** en realidad el cohete sube mientras quema, así que le falta menos altura y necesita **menos** velocidad. Este supuesto **sobrestima** $v_b$.
 
-- **Efecto:** en realidad el cohete sube mientras quema, así que necesita **menos** velocidad. Este supuesto **sobrestima** $v_b$.
-- **Sensibilidad:** para ver cuánto importa este supuesto, se repite el cálculo con otros valores de $h_b$ en la misma fórmula $v_b = \sqrt{2g(h_{ap} - h_b)}$. Por ejemplo, con $h_b$ = 100 m:
+**¿Cuánto importa?** Se repite el cálculo con otra altura de apagado, por ejemplo $h_b$ = 100 m:
 
 $$v_b = \sqrt{2 \times 9.81 \times (1000 - 100)} = \sqrt{17\,658} \approx 133\ \text{m/s}$$
 
@@ -408,26 +461,77 @@ $$v_b = \sqrt{2 \times 9.81 \times (1000 - 100)} = \sqrt{17\,658} \approx 133\ \
 | 100 m | 133 m/s |
 | 200 m | 125 m/s |
 
-**Por qué 100 y 200 m:** si el motor quema entre 1 y 3 s y el cohete va en promedio a la mitad de 140 m/s (unos 70 m/s), sube entre 70 y 210 m. Esos valores cubren ese rango.
+**Por qué 100 y 200 m:** son escenarios supuestos. Si el motor quemara entre 1 y 3 s y el cohete fuera en promedio a la mitad de 140 m/s (unos 70 m/s), subiría entre 70 y 210 m.
 
-Los supuestos S2.1 y S2.3 empujan el resultado en sentidos opuestos.
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**¿Qué tan cerca está del vuelo real?**
+
+Los 140 m/s no son un mínimo ni un máximo garantizado. Son una **estimación de referencia**, porque dos simplificaciones empujan en sentidos opuestos:
+
+| Simplificación | En la realidad | Efecto sobre los 140 m/s |
+|---|---|---|
+| Sin aire (S2.1) | El aire frena | Haría falta más velocidad |
+| Apagado a ras del suelo (S2.3) | Ya ha subido algo | Haría falta menos velocidad |
+
+Con lo calculado hasta aquí no se sabe cuál pesa más. Lo resuelve la simulación del paso 4.
+
+**¿Se puede despreciar el aire?** Se estima el arrastre a 140 m/s, con $C_d \approx 0.5$ (supuesto), aire a nivel del mar (1.225 kg/m³) y el área del paso 1:
+
+$$F_D \approx \tfrac12 \rho v^2 C_d A = \tfrac12 (1.225)(140)^2(0.5)(0.00785) \approx 47\ \text{N}$$
+
+> 47 N es casi la mitad del peso del cohete al despegue (98 N): el aire **no** se puede despreciar.
+
+Es el arrastre en un solo instante, el del apagado. Después disminuye, porque el cohete va cada vez más lento. Para saber cuánta altura quita en total hay que seguir todo el vuelo, y eso se hace en el paso 4.
+
+</td>
+<td valign="top">
 
 **S2.4 · Gravedad constante**
 
-La ecuación de energía usa $m\,g\,h$ para la energía potencial. Esa forma solo es válida si $g$ es igual en todas las alturas del vuelo.
+- **Qué se supone:** $g$ vale lo mismo en todo el vuelo. La energía potencial $m\,g\,h$ solo es válida en ese caso.
+- **Por qué se acepta:** 1000 m es muy poco comparado con el radio de la Tierra, $R$ = 6371 km [9].
+- **Qué pasa si no se cumple:** habría que usar una fórmula de energía potencial más general.
 
-- **Para qué se revisa:** si $g$ cambiara apreciablemente entre el suelo y 1000 m, habría que usar una fórmula más complicada. Se comprueba para poder seguir usando la simple con confianza.
-- **Cómo se comprueba:** la gravedad disminuye con la distancia al centro de la Tierra: $g(h) = g_0\,[R/(R+h)]^2$, con $R$ = 6371 km.
+**Cómo se comprueba.** La gravedad disminuye con el cuadrado de la distancia al centro de la Tierra [8]. Si $g(0)$ es la gravedad en el suelo:
 
-> A 1000 m, $g$ = 0.9997 $g_0$: cambia 0.03 %. Es despreciable, así que el supuesto es válido.
+$$g(h) = g(0)\left(\frac{R}{R+h}\right)^2$$
+
+> A 1000 m, $g$ = 0.9997 $g(0)$: cambia 0.03 %. Es despreciable, así que el supuesto es válido.
+
+$g(0)$ no es lo mismo que $g_0$ = 9.80665 m/s², el valor estándar que se usa para definir $I_{sp}$.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**Referencias bibliográficas**
+
+- [6] Ling, S. J., Sanny, J. y Moebs, W. (2016). [University Physics, Volume 1, sección 8.3](https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy). OpenStax. Conservación de la energía mecánica y fuerzas no conservativas.
+- [7] Ling, S. J., Sanny, J. y Moebs, W. (2016). [University Physics, Volume 1, sección 4.3](https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion). OpenStax. Altura máxima y componentes de la velocidad.
+- [8] NASA Glenn Research Center. [Weight Equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation/). Gravedad y distancia al centro de la Tierra.
+- [9] NASA. [Earth Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html). Radio medio de la Tierra.
+
+</td>
+<td valign="top">
+
+**Qué falta confirmar**
+
+- **$C_d \approx 0.5$** es un supuesto. No hay un valor medido ni simulado para la forma de ATLAS X.
+- **$h_b$** depende del motor. Se calcula en el paso 4.
+- **La masa** no cambia $v_b$ en este modelo. Los 98 N corresponden a los 10 kg máximos del paso 1.
 
 </td>
 </tr>
 </table>
 
-> **Resultado del paso 2:** $v_b \approx$ **140 m/s** (cota inferior, sin aire).
+> **Resultado del paso 2:** $v_b \approx$ **140 m/s** (estimación de referencia, sin aire y con apagado a ras del suelo).
 >
-> **Con este resultado →** ya sabemos qué velocidad hay que alcanzar. El paso 3 usa $v_b$ para calcular **cuánto impulso** necesita el motor para darle esa velocidad a 10 kg mientras vence la gravedad.
+> **Con este resultado →** ya sabemos aproximadamente qué velocidad hay que alcanzar. El paso 3 usa $v_b$ para calcular **cuánto impulso** necesita el motor para darle esa velocidad a 10 kg mientras vence la gravedad.
 
 ---
 
@@ -1158,7 +1262,7 @@ Pasos 1 a 5. Hasta aquí aparecieron varias cifras de impulso, empuje, tiempo y 
 
 | Valor | Dónde | Qué es | Uso |
 |---|---|---|---|
-| 140 m/s | Paso 2 | Velocidad de apagado sin aire | Cota inferior |
+| 140 m/s | Paso 2 | Velocidad de apagado sin aire y con $h_b \approx 0$ | Estimación de referencia |
 | 181 m/s | Paso 4 (simulado, caso 1) | Velocidad máxima con aire | Resultado del vuelo |
 | 31 m/s | Paso 3 | Salida del riel con 1600 N | Cumple LASC (≥ 30 m/s) |
 
@@ -1368,9 +1472,9 @@ El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por
 
 | Paso | Resultado | Pasa a |
 |---|---|---|
-| 1 · Requisitos | $m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg | todos |
+| 1 · Requisitos | $m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre del paso 2), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg | todos |
 | Propelente | $I_{sp}$ = 104 s, $\rho_p$ = 1749 kg/m³ | 4, 5, 7 |
-| 2 · Velocidad | $v_b \approx$ 140 m/s (cota inferior) | 3 |
+| 2 · Velocidad | $v_b \approx$ 140 m/s (estimación de referencia) | 3 |
 | 3 · Impulso a mano | $\bar F$ = 1600 N; $I \approx$ 1376–1491 N·s (orden de magnitud) | 4 |
 | 4 · Impulso simulado | $I_{req}$ = 1810 N·s | 5 |
 | 5 · Margen | $I_{dis}$ = 2172 N·s, $m_p$ = 2.129 kg | 6, 7 |
