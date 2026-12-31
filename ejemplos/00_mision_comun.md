@@ -37,7 +37,7 @@ Al final de cada paso se indica el **resultado** y qué permite calcular en el *
 
 | Símbolo | Magnitud | Valor | Origen |
 |---|---|---|---|
-| $m_0$ | Masa total al despegue | 10 kg | Equipo |
+| $m_0$ | Masa total máxima al despegue, con motor y carga útil | 10 kg | Equipo |
 | $h_{ap}$ | Apogeo objetivo | 1000 m AGL | Equipo |
 | $D_{cohete}$ | Diámetro exterior nominal del fuselaje | 100 mm | Equipo |
 
@@ -52,7 +52,7 @@ AGL significa altura sobre el terreno. Aquí la referencia es la plataforma [1].
 
 **S1.1 · Qué está fijado y qué falta confirmar**
 
-- **Masa.** Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. Los tratamos como objetivo preliminar. Falta que el equipo confirme si también son un límite máximo. No hay un pesaje asociado a esta cifra. De esos 10 kg, al menos 0.8 kg deben ser carga útil (RKT 1.1.2).
+- **Masa.** Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. El equipo confirmó que son un límite máximo, no un objetivo. Los cálculos usan 10 kg, el caso más pesado permitido. No hay un pesaje asociado a esta cifra. De esos 10 kg, al menos 0.8 kg deben ser carga útil (RKT 1.1.2).
 - **Apogeo.** Para una masa constante en gravedad uniforme, $\Delta U_g=mg\Delta h$ describe el cambio de energía potencial gravitatoria. El apogeo por sí solo no determina el balance energético del vuelo.
 - **Diámetro.** El equipo sustituyó 150 mm por 100 mm. Se trata de la medida exterior nominal del fuselaje. También limita el diámetro máximo del motor, que debe caber dentro del fuselaje. La tolerancia y el diámetro medido quedan pendientes.
 
@@ -141,7 +141,7 @@ La razón de áreas solo coincide con la razón de fuerzas de arrastre si tambi�
 
 **Alcance de la verificación**
 
-La edición se identificó en el [portal oficial de LASC](https://www.lasc.space/documentation). Las cláusulas citadas se cotejaron con el PDF oficial enlazado en ese portal. Queda pendiente confirmar la edición aplicable a la inscripción de ATLAS X.
+La edición se identificó en el [portal oficial de LASC](https://www.lasc.space/documentation). Las cláusulas citadas se cotejaron con el PDF oficial enlazado en ese portal. El equipo confirmó que la inscripción de ATLAS X se rige por la edición 7.
 
 Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.
 
@@ -149,7 +149,7 @@ Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] do
 </tr>
 </table>
 
-> **Resultado del paso 1:** masa objetivo de 10 kg, apogeo de 1000 m AGL y diámetro exterior nominal de **100 mm (10 cm)**. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N) y carga útil de 800 g o más. Riel de 4 m, con salida a 30 m/s o más.
+> **Resultado del paso 1:** masa máxima de 10 kg con motor y carga útil, apogeo de 1000 m AGL y diámetro exterior nominal de **100 mm (10 cm)**. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N) y carga útil de 800 g o más. Riel de 4 m, con salida a 30 m/s o más.
 >
 > **Con este resultado →** queda definida la configuración de referencia. Los cálculos de la versión de 150 mm quedan pendientes de revisión.
 
@@ -1203,7 +1203,7 @@ La parte que depende del material de la carcasa ($\zeta$ supuesto y margen final
 **Estimaciones de la configuración anterior.** Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).
 
 - **Ejemplo de cómo se estimó:** el tubo de fibra de vidrio con 1.5 mm de pared pesa ≈1.33 kg/m.
-- **Qué falta:** no incluye carga útil. LASC exige al menos 0.8 kg (paso 1), que faltan por sumar a $m_{resto}$. Las demás masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.
+- **Qué falta:** la carga útil forma parte de los 10 kg (paso 1), pero esta tabla no la desglosa. Falta sumar al menos 0.8 kg a $m_{resto}$. Las demás masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.
 
 </td>
 </tr>
@@ -1339,7 +1339,7 @@ El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por
 
 | Paso | Resultado | Pasa a |
 |---|---|---|
-| 1 · Requisitos | $m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg | todos |
+| 1 · Requisitos | $m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg | todos |
 | Propelente | $I_{sp}$ = 104 s, $\rho_p$ = 1749 kg/m³ | 4, 5, 7 |
 | 2 · Velocidad | $v_b \approx$ 140 m/s (cota inferior) | 3 |
 | 3 · Impulso a mano | $\bar F$ = 1600 N; $I \approx$ 1376–1491 N·s (orden de magnitud) | 4 |

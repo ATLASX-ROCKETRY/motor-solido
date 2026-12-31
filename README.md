@@ -22,7 +22,7 @@ Publicada con GitHub Pages desde la rama `main`.
 
 ### Ejemplos aplicados (hasta el paso 12)
 
-Misión: 10 kg al despegue (con motor), 1000 m de apogeo AGL, fuselaje de **100 mm (10 cm)**, propelente KNSB.
+Misión: 10 kg como máximo al despegue (con motor y carga útil), 1000 m de apogeo AGL, fuselaje de **100 mm (10 cm)**, propelente KNSB.
 
 | Archivo | Qué contiene |
 |---|---|

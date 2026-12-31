@@ -191,7 +191,7 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>$m_0$</td>
-<td>Masa total al despegue</td>
+<td>Masa total máxima al despegue, con motor y carga útil</td>
 <td>10 kg</td>
 <td>Equipo</td>
 </tr>
@@ -213,7 +213,7 @@ ejemplos.</p>
 <p>$$h_{ap}=\max_t z(t)-z_{\mathrm{plataforma}}.$$</p>
 <p>AGL significa altura sobre el terreno. Aquí la referencia es la plataforma [1].</p></div><div class="nota"><p><strong>S1.1 · Qué está fijado y qué falta confirmar</strong></p>
 <ul>
-<li><strong>Masa.</strong> Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. Los tratamos como objetivo preliminar. Falta que el equipo confirme si también son un límite máximo. No hay un pesaje asociado a esta cifra. De esos 10 kg, al menos 0.8 kg deben ser carga útil (RKT 1.1.2).</li>
+<li><strong>Masa.</strong> Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. El equipo confirmó que son un límite máximo, no un objetivo. Los cálculos usan 10 kg, el caso más pesado permitido. No hay un pesaje asociado a esta cifra. De esos 10 kg, al menos 0.8 kg deben ser carga útil (RKT 1.1.2).</li>
 <li><strong>Apogeo.</strong> Para una masa constante en gravedad uniforme, $\Delta U_g=mg\Delta h$ describe el cambio de energía potencial gravitatoria. El apogeo por sí solo no determina el balance energético del vuelo.</li>
 <li><strong>Diámetro.</strong> El equipo sustituyó 150 mm por 100 mm. Se trata de la medida exterior nominal del fuselaje. También limita el diámetro máximo del motor, que debe caber dentro del fuselaje. La tolerancia y el diámetro medido quedan pendientes.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Requisitos de referencia de LASC [1]</strong></p>
@@ -275,8 +275,8 @@ ejemplos.</p>
 <li>[2] NASA Glenn Research Center. <a href="https://www1.grc.nasa.gov/wp-content/uploads/drag-equation.slide_.pdf">The Drag Equation</a>. Área de referencia y coeficiente de arrastre.</li>
 <li>[3] Ling, S. J., Sanny, J. y Moebs, W. (2016). <a href="https://openstax.org/details/books/university-physics-volume-1">University Physics, Volume 1</a>. OpenStax, caps. 5 y 8. Leyes de Newton y energía potencial.</li>
 </ul></div><div class="nota"><p><strong>Alcance de la verificación</strong></p>
-<p>La edición se identificó en el <a href="https://www.lasc.space/documentation">portal oficial de LASC</a>. Las cláusulas citadas se cotejaron con el PDF oficial enlazado en ese portal. Queda pendiente confirmar la edición aplicable a la inscripción de ATLAS X.</p>
-<p>Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>masa objetivo de 10 kg, apogeo de 1000 m AGL y diámetro exterior nominal de <strong>100 mm (10 cm)</strong>. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N) y carga útil de 800 g o más. Riel de 4 m, con salida a 30 m/s o más.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda definida la configuración de referencia. Los cálculos de la versión de 150 mm quedan pendientes de revisión.</p></div></div></article><article class="paso" id="propelente"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>Propelente — KNSB (65 % KNO₃ / 35 % sorbitol)</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué propiedades del propelente entran en la cadena de cálculo, y de dónde salen?</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+<p>La edición se identificó en el <a href="https://www.lasc.space/documentation">portal oficial de LASC</a>. Las cláusulas citadas se cotejaron con el PDF oficial enlazado en ese portal. El equipo confirmó que la inscripción de ATLAS X se rige por la edición 7.</p>
+<p>Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>masa máxima de 10 kg con motor y carga útil, apogeo de 1000 m AGL y diámetro exterior nominal de <strong>100 mm (10 cm)</strong>. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N) y carga útil de 800 g o más. Riel de 4 m, con salida a 30 m/s o más.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda definida la configuración de referencia. Los cálculos de la versión de 150 mm quedan pendientes de revisión.</p></div></div></article><article class="paso" id="propelente"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>Propelente — KNSB (65 % KNO₃ / 35 % sorbitol)</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué propiedades del propelente entran en la cadena de cálculo, y de dónde salen?</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1457,7 +1457,7 @@ ejemplos.</p>
 <p><strong>Estimaciones de la configuración anterior.</strong> Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).</p>
 <ul>
 <li><strong>Ejemplo de cómo se estimó:</strong> el tubo de fibra de vidrio con 1.5 mm de pared pesa ≈1.33 kg/m.</li>
-<li><strong>Qué falta:</strong> no incluye carga útil. LASC exige al menos 0.8 kg (paso 1), que faltan por sumar a $m_{resto}$. Las demás masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.</li>
+<li><strong>Qué falta:</strong> la carga útil forma parte de los 10 kg (paso 1), pero esta tabla no la desglosa. Falta sumar al menos 0.8 kg a $m_{resto}$. Las demás masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Verificación del paracaídas</strong></p>
 <p>En el descenso, a velocidad constante, el arrastre del paracaídas iguala al peso:</p>
 <p>$$\tfrac{1}{2}\,\rho_0\, v_{desc}^2\, C_{D,par}\, A_{par} = m_{desc}\, g \;\Longrightarrow\; A_{par} = \frac{2\, m_{desc}\, g}{\rho_0\, C_{D,par}\, v_{desc}^2}$$</p>
@@ -1579,7 +1579,7 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>1 · Requisitos</td>
-<td>$m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg</td>
+<td>$m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg</td>
 <td>todos</td>
 </tr>
 <tr>

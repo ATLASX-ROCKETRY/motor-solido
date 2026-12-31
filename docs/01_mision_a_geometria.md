@@ -17,7 +17,7 @@ longitudes del grano BATES. Se detiene **antes** del volumen de control de la c�
 
 | Símbolo | Significado |
 |---|---|
-| 🟦 $m_0$ | masa objetivo al despegue, con motor cargado y carga útil |
+| 🟦 $m_0$ | masa máxima al despegue, con motor cargado y carga útil |
 | 🟦 $h_{ap}$ | apogeo objetivo respecto a la plataforma (AGL) |
 | 🟦 $D_{cohete}$ | diámetro exterior nominal del fuselaje |
 | 🟩 $(F/W)_{min}$ | relación mínima entre empuje reglamentario y peso inicial (PRS 5.1.4) |
