@@ -23,6 +23,7 @@ longitudes del grano BATES. Se detiene **antes** del volumen de control de la c�
 | 🟩 $(F/W)_{min}$ | relación mínima entre empuje reglamentario y peso inicial (PRS 5.1.4) |
 | 🟩 $L_{riel}$ | longitud nominal del riel (FLT 4.4.1), distinta del recorrido efectivo |
 | 🟩 $v_{riel}$ | velocidad al perder el guiado según FLT 4.3.4 |
+| 🟩 $m_{cu,min}$ | carga útil mínima según apogeo y tipo de propulsión (RKT 1.1.2) |
 | $A_{ref}$ | área de referencia para una sección circular, $\pi D_{cohete}^2/4$ |
 
 ## Paso 2 — Velocidad necesaria (cota inferior, sin aire)
@@ -71,7 +72,9 @@ $$A_{ref} = \frac{\pi}{4}D_{cohete}^2 \qquad \rho(h) = \rho_0\,e^{-h/H}$$
 
 **Restricción de empuje:**
 
-$$\bar F \ge (F/W)_{min}\,m_0\,g$$
+$$F_{reg} = \max(F_{inicial},\,\bar F) \ge (F/W)_{min}\,m_0\,g$$
+
+- $F_{reg}$: empuje reglamentario, el mayor entre el inicial y el medio (PRS 5.1.4)
 
 ## Paso 5 — Margen y masa de propelente
 
