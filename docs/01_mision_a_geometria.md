@@ -105,7 +105,7 @@ Si el presupuesto no cierra: reducir $m_{resto}$, mejorar $\zeta$ o revisar la m
 
 $$V_p = \frac{m_p}{\rho_p}$$
 
-- 🟨 $\rho_p$: densidad real del grano colado
+- 🟨 $\rho_p$: densidad estimada del grano colado
 
 ## Paso 8 — Geometría de un segmento BATES
 

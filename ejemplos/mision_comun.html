@@ -291,19 +291,19 @@ ejemplos.</p>
 <td>$I_{sp}$</td>
 <td>Impulso específico</td>
 <td>104 s</td>
-<td>Modelo termoquímico previo</td>
+<td>Modelo termoquímico previo, <strong>provisional</strong></td>
 </tr>
 <tr>
 <td>$\rho_{ideal}$</td>
 <td>Densidad teórica: mezcla sin burbujas</td>
 <td>1841 kg/m³</td>
-<td>Cálculo teórico</td>
+<td>R. Nakka [4]</td>
 </tr>
 <tr>
 <td>$\rho_p$</td>
-<td>Densidad real del grano colado</td>
+<td>Densidad estimada del grano colado</td>
 <td>1749 kg/m³</td>
-<td>95 % del ideal</td>
+<td>Supuesto: 95 % del ideal</td>
 </tr>
 <tr>
 <td>$r$</td>
@@ -315,7 +315,7 @@ ejemplos.</p>
 <td>$a$, $n$</td>
 <td>Coeficiente y exponente de presión de la ley de Vieille</td>
 <td>tabla</td>
-<td>R. Nakka</td>
+<td>R. Nakka [5]</td>
 </tr>
 <tr>
 <td>$P$</td>
@@ -331,38 +331,40 @@ ejemplos.</p>
 <li>$\dot m$: kg de propelente quemados por segundo.</li>
 <li>$g_0$ = 9.80665 m/s²: gravedad estándar. Se usa por definición, para que $I_{sp}$ quede en segundos.</li>
 </ul>
-<p>Es la "eficiencia" del propelente: a mayor $I_{sp}$, menos masa para el mismo impulso.</p></div><div class="nota"><p><strong>SP.1 · $I_{sp}$ = 104 s</strong></p>
+<p>Mide el impulso que entrega cada unidad de peso de propelente: a mayor $I_{sp}$, menos masa para el mismo impulso. No es una eficiencia energética, que no tiene unidades.</p></div><div class="nota"><p><strong>SP.1 · $I_{sp}$ = 104 s</strong></p>
 <p>Sale del modelo termoquímico del motor de 38 mm de los apuntes, que trabajaba a baja presión y con una tobera pequeña.</p>
 <ul>
-<li><strong>Por qué se acepta:</strong> es un valor bajo, así que si el motor real rinde más, sobra propelente. Es el lado seguro para llegar al apogeo.</li>
+<li><strong>Estado:</strong> provisional. Los apuntes y las condiciones de ese cálculo no están en el repositorio.</li>
+<li><strong>Referencia:</strong> Nakka da 151.5 s como valor ideal para KNSB 65/35 [4]. No es comparable directamente, porque un motor real rinde menos que el ideal.</li>
+<li><strong>Qué implica un valor bajo:</strong> si el motor real rinde más, sobra propelente para llegar al apogeo. A cambio, el motor calculado pesa más, y eso cuenta en contra del máximo de 10 kg. Por eso no se puede llamar "lado seguro" para todo el diseño.</li>
 <li><strong>Qué significa en números:</strong> cada kg de propelente entrega $I_{sp}\,g_0$ de impulso.</li>
-<li><strong>Por qué estos tres valores:</strong> 104 s es el valor de trabajo. 95 s representa un motor que rinde ≈10 % menos que el modelo; 120 s, uno con mejor tobera que rinde ≈15 % más. Así se ve el rango razonable.</li>
+<li><strong>Por qué estos tres valores:</strong> 104 s es el valor de trabajo. 95 s representa un motor que rinde ≈10 % menos que el modelo; 120 s, uno con mejor tobera que rinde ≈15 % más. Son escenarios supuestos para ver la sensibilidad, no un rango medido.</li>
 </ul>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>$I_{sp}$</th>
-<th>Impulso por kg</th>
+<th>Impulso por unidad de masa</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>95 s</td>
-<td>932 N·s</td>
+<td>932 N·s/kg</td>
 </tr>
 <tr>
 <td><strong>104 s</strong></td>
-<td><strong>1020 N·s</strong></td>
+<td><strong>1020 N·s/kg</strong></td>
 </tr>
 <tr>
 <td>120 s</td>
-<td>1177 N·s</td>
+<td>1177 N·s/kg</td>
 </tr>
 </tbody>
 </table></div></div></div><div class="fila"><div class="res"><p><strong>Densidad</strong></p>
-<p>$$\rho_p = 0.95\,\rho_{ideal} = 0.95 \times 1841 = 1749\ \text{kg/m}^3$$</p>
+<p>$$\rho_p = 0.95\,\rho_{ideal} = 0.95 \times 1841 \approx 1749\ \text{kg/m}^3$$</p>
 <p>Al colar el propelente fundido quedan burbujas de aire atrapadas. Por eso el grano real es menos denso que la mezcla teórica.</p></div><div class="nota"><p><strong>SP.2 · Densidad del 95 %</strong></p>
-<p>El 95 % es un valor supuesto. La densidad real depende de cómo se cuele el propelente: temperatura, uso de vacío, vibración.</p>
+<p>El 95 % es un valor supuesto. Nakka da 1820 kg/m³ como valor medido típico, cerca del 99 % del ideal [4]. Se mantiene el 95 % hasta medir granos propios. La densidad real depende de cómo se cuele el propelente: temperatura, uso de vacío, vibración.</p>
 <ul>
 <li><strong>Cómo obtener el valor real:</strong> pesar y medir granos de prueba.</li>
 <li><strong>Efecto si es menor:</strong> con 90 % ($\rho_p$ = 1657 kg/m³), la misma masa ocupa un 5.6 % más de volumen y el motor resulta más largo.</li>
@@ -377,14 +379,14 @@ ejemplos.</p>
 <thead>
 <tr>
 <th>P [MPa]</th>
-<th>a [mm/s·MPaⁿ]</th>
+<th>a [mm/(s·MPaⁿ)]</th>
 <th>n</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0.10–0.81</td>
-<td>10.708</td>
+<td>10.71</td>
 <td>0.625</td>
 </tr>
 <tr>
@@ -411,18 +413,60 @@ ejemplos.</p>
 </table></div>
 <p><strong>Ejemplo de uso</strong> a 2.5 MPa (dentro del tramo resaltado):</p>
 <p>$$r = 7.852 \times 2.5^{-0.013} = 7.852 \times 0.988 = 7.76\ \text{mm/s}$$</p></div><div class="nota"><p><strong>SP.3 · De dónde salen estos valores</strong></p>
-<p>La tabla reproduce los coeficientes publicados por <strong>Richard Nakka</strong> para KNSB, obtenidos con mediciones experimentales ("Values of a and n for various pressure regimes, KNSB", sitio nakka-rocketry.net, página de <em>burn rate</em>).</p>
+<p>La tabla reproduce los coeficientes publicados por <strong>Richard Nakka</strong> para KNSB 65/35 en su tabla 2, "Values of a and n for various pressure regimes, KNSB" [5]. Los obtuvo quemando varillas de propelente a presión controlada.</p>
 <ul>
-<li><strong>Pendiente de verificar:</strong> los valores los escribí de memoria. Desde esta sesión no pude abrir esa página. Hay que cotejarlos antes de usarlos.</li>
+<li><strong>Verificado:</strong> los cinco tramos se cotejaron con la tabla original y coinciden. En esa tabla la presión es <strong>absoluta</strong>.</li>
 <li><strong>El cálculo de 7.76 mm/s</strong> es propio: es aplicar la fórmula con los valores del tramo.</li>
 </ul>
 <p><strong>SP.4 · La "meseta" y por qué conviene</strong></p>
-<p>En el tramo de 1.5 a 3.8 MPa el exponente es $n \approx 0$, así que $P^n \approx 1$: la velocidad casi <strong>no depende de la presión</strong>. A eso se le llama meseta.</p>
+<p>En el tramo de 1.5 a 3.8 MPa el exponente es $n \approx 0$, así que la velocidad casi <strong>no depende de la presión</strong>: con estos coeficientes baja de 7.81 a 7.72 mm/s, cerca de un 1 %. En este documento se le llama meseta.</p>
 <ul>
-<li><strong>Ventaja:</strong> si la presión sube por algún motivo, la combustión no se acelera. El motor es más estable.</li>
+<li><strong>Ventaja:</strong> dentro del tramo, un cambio de presión casi no cambia la velocidad de regresión. Esto no demuestra por sí solo que el motor completo sea estable.</li>
+<li><strong>Fuera del tramo:</strong> por encima de 3.79 MPa el exponente sube a 0.535 y la velocidad vuelve a crecer con la presión.</li>
 <li><strong>Supuesto:</strong> el motor va a trabajar dentro de ese tramo. Todavía no se puede comprobar, porque la presión depende del diseño del motor.</li>
 <li><strong>Límite:</strong> los datos son de un propelente de laboratorio. El del equipo puede diferir por pureza, tamaño de partícula o humedad. Lo correcto es medir $r$ con el propelente propio.</li>
-</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I_{sp}$ = 104 s, $\rho_p$ = 1749 kg/m³, $r \approx$ 7.76 mm/s en la meseta.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>ya tenemos todos los datos de entrada. El paso 2 empieza a responder <strong>cuánto impulso</strong> necesita la misión, comenzando por la velocidad.</p></div></div></article><article class="paso" id="paso-2"><div class="paso-cab"><div class="eyebrow">Paso 2</div><h2>Velocidad necesaria al apagarse el motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿a qué velocidad debe ir el cohete en el instante en que se apaga el motor para que, subiendo solo por inercia, llegue a 1000 m?</p><p class="viene"><strong>Viene del paso 1:</strong> el apogeo $h_{ap} = 1000$ m.</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+</ul></div></div><div class="fila"><div class="res"><p><strong>Referencias bibliográficas</strong></p>
+<ul>
+<li>[4] Nakka, R. <a href="https://www.nakka-rocketry.net/sorbchem.html">Potassium Nitrate-Sorbitol Propellant Chemistry and Performance Characteristics</a>. Densidad ideal, densidad colada típica e impulso específico ideal.</li>
+<li>[5] Nakka, R. <a href="https://www.nakka-rocketry.net/bntest.html">KNDX &amp; KNSB Propellants: Burn Rate Experimentation</a>. Tabla 2: valores de $a$ y $n$ para KNSB.</li>
+</ul></div><div class="nota"><p><strong>Estado de los datos</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Tipo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{sp}$ = 104 s</td>
+<td>Modelo previo</td>
+<td>Falta la fuente</td>
+</tr>
+<tr>
+<td>$\rho_{ideal}$</td>
+<td>Bibliográfico</td>
+<td>Verificado [4]</td>
+</tr>
+<tr>
+<td>95 % del ideal</td>
+<td>Supuesto</td>
+<td>Falta medir</td>
+</tr>
+<tr>
+<td>$a$ y $n$</td>
+<td>Bibliográfico</td>
+<td>Verificado [5]</td>
+</tr>
+<tr>
+<td>Trabajar en la meseta</td>
+<td>Supuesto</td>
+<td>Falta el modelo de cámara</td>
+</tr>
+</tbody>
+</table></div>
+<p>No hay todavía mediciones propias del equipo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>valores provisionales $I_{sp}$ = 104 s, $\rho_p \approx$ 1749 kg/m³ y $r \approx$ 7.76 mm/s a 2.5 MPa.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>ya tenemos datos de entrada para un cálculo preliminar. Habrá que repetirlo cuando se midan los valores propios. El paso 2 empieza a responder <strong>cuánto impulso</strong> necesita la misión, comenzando por la velocidad.</p></div></div></article><article class="paso" id="paso-2"><div class="paso-cab"><div class="eyebrow">Paso 2</div><h2>Velocidad necesaria al apagarse el motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿a qué velocidad debe ir el cohete en el instante en que se apaga el motor para que, subiendo solo por inercia, llegue a 1000 m?</p><p class="viene"><strong>Viene del paso 1:</strong> el apogeo $h_{ap} = 1000$ m.</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1457,7 +1501,8 @@ ejemplos.</p>
 <p><strong>Estimaciones de la configuración anterior.</strong> Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).</p>
 <ul>
 <li><strong>Ejemplo de cómo se estimó:</strong> el tubo de fibra de vidrio con 1.5 mm de pared pesa ≈1.33 kg/m.</li>
-<li><strong>Qué falta:</strong> la carga útil forma parte de los 10 kg (paso 1), pero esta tabla no la desglosa. Falta sumar al menos 0.8 kg a $m_{resto}$. Las demás masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.</li>
+<li><strong>Carga útil:</strong> el equipo decidió que los 0.8 kg (paso 1) van dentro de los 4.95 kg. Las demás piezas pueden sumar como máximo $4.95 - 0.80 = 4.15$ kg.</li>
+<li><strong>Qué falta:</strong> las seis piezas de la tabla ya suman 4.95 kg sin carga útil. Hay que reducirlas 0.80 kg en total. Las masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Verificación del paracaídas</strong></p>
 <p>En el descenso, a velocidad constante, el arrastre del paracaídas iguala al peso:</p>
 <p>$$\tfrac{1}{2}\,\rho_0\, v_{desc}^2\, C_{D,par}\, A_{par} = m_{desc}\, g \;\Longrightarrow\; A_{par} = \frac{2\, m_{desc}\, g}{\rho_0\, C_{D,par}\, v_{desc}^2}$$</p>
@@ -1504,7 +1549,7 @@ ejemplos.</p>
 <p>$$\zeta_{min} = \frac{2.129}{10 - 4.95} = \frac{2.129}{5.05} = 0.422$$</p>
 <p>Masa máxima de la estructura del motor: $5.05 - 2.129 = 2.92$ kg.</p></div><div class="nota"><p><strong>S6.4 · Qué tanto depende de $m_{resto}$</strong></p>
 <p>Si el resto del cohete pesa más, queda menos masa para el motor y este tiene que ser más eficiente.</p>
-<p><strong>Por qué estos valores:</strong> las masas del resto son estimaciones. Se prueba 200 g menos y 200 g más (error típico de estimación) y 500 g más (por ejemplo, si se agrega una carga útil).</p>
+<p><strong>Por qué estos valores:</strong> las masas del resto son estimaciones. Se prueba 200 g menos y 200 g más (error típico de estimación) y 500 g más (por ejemplo, si las piezas no se reducen lo suficiente para incluir la carga útil).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
