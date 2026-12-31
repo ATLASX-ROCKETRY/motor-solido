@@ -35,6 +35,7 @@ Misión: 10 kg como máximo al despegue (con motor y carga útil), 1000 m de apo
 
 ```bash
 python3 scripts/comun.py                    # misión común
+python3 scripts/verificar_documento.py      # comprueba las cuentas del paso 1, propelente y paso 2
 python3 scripts/paso4_simulacion.py         # valores simulados del paso 4 (10 casos)
 python3 scripts/ejemplo1_bates.py           # ejemplo 1 (versión nueva)
 python3 scripts/ejemplo_bates.py al6061     # ejemplo 2
