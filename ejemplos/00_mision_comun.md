@@ -26,7 +26,7 @@ Al final de cada paso se indica el **resultado** y qué permite calcular en el *
 
 **Pregunta:** ¿qué decidió el equipo y qué exige la competencia?
 
-**Cambio de configuración.** El equipo fijó el diámetro exterior nominal en **10 cm (100 mm)**. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración.
+**Cambio de configuración.** El equipo fijó el diámetro exterior nominal en **10 cm (100 mm)**. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración, salvo la estimación de arrastre de S2.1.
 
 <table>
 <tr><th width="60%">Resolución</th><th width="40%">Suposición y análisis</th></tr>
@@ -52,9 +52,9 @@ AGL significa altura sobre el terreno. Aquí la referencia es la plataforma [1].
 
 **S1.1 · Qué está fijado y qué falta confirmar**
 
-- **Masa.** Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. Los tratamos como objetivo preliminar. Falta que el equipo confirme si también son un límite máximo. No hay un pesaje asociado a esta cifra.
+- **Masa.** Los 10 kg incluyen el vehículo completo, el motor cargado y la carga útil. Los tratamos como objetivo preliminar. Falta que el equipo confirme si también son un límite máximo. No hay un pesaje asociado a esta cifra. De esos 10 kg, al menos 0.8 kg deben ser carga útil (RKT 1.1.2).
 - **Apogeo.** Para una masa constante en gravedad uniforme, $\Delta U_g=mg\Delta h$ describe el cambio de energía potencial gravitatoria. El apogeo por sí solo no determina el balance energético del vuelo.
-- **Diámetro.** El equipo sustituyó 150 mm por 100 mm. Se trata de la medida exterior nominal del fuselaje. La tolerancia y el diámetro medido quedan pendientes.
+- **Diámetro.** El equipo sustituyó 150 mm por 100 mm. Se trata de la medida exterior nominal del fuselaje. También limita el diámetro máximo del motor, que debe caber dentro del fuselaje. La tolerancia y el diámetro medido quedan pendientes.
 
 </td>
 </tr>
@@ -68,12 +68,17 @@ AGL significa altura sobre el terreno. Aquí la referencia es la plataforma [1].
 | $(F/W)_{\min}$ | Relación mínima de 5 a 1 | PRS 5.1.4 |
 | $L_{riel}$ | Longitud nominal de 4 m para la categoría considerada | FLT 4.4.1 |
 | $v_{riel}$ | 30 m/s o más como criterio generalmente aceptado | FLT 4.3.4 |
+| $m_{cu,\min}$ | Carga útil mínima de 800 g para 1 km con motor sólido | RKT 1.1.2, tabla 1 |
 
 **¿Qué significa la relación empuje/peso?** El peso inicial es $W_0=m_0g$. Para distinguir el criterio reglamentario del comportamiento en cada instante, llamamos $F_{\mathrm{reg}}$ al mayor entre el empuje inicial y el empuje medio, según PRS 5.1.4.
 
 $$R_{\mathrm{reg}}=\frac{F_{\mathrm{reg}}}{W_0},\qquad [R_{\mathrm{reg}}]=\frac{\mathrm{N}}{\mathrm{N}}=1.$$
 
 La relación es adimensional. Usar solo el empuje medio no reproduce la definición completa.
+
+**Empuje mínimo reglamentario.** Con $W_0 = 10 \times 9.81 = 98.1$ N,
+
+$$F_{\mathrm{reg}} \ge (F/W)_{\min}\,m_0\,g = 5 \times 98.1 = 490.5\ \text{N}$$
 
 </td>
 <td valign="top">
@@ -85,6 +90,8 @@ La relación es adimensional. Usar solo el empuje medio no reproduce la definici
 **Riel.** Para la categoría de propulsión sólida con apogeo objetivo de hasta 1500 m, FLT 4.4.1 identifica la base prevista. La sección de 40 × 40 mm se describe en FLT 4.4. La regla FLT 4.4.3 trata de las guías de sujeción. La longitud nominal del riel y el recorrido efectivo de guiado son conceptos distintos.
 
 **Salida.** FLT 4.3.4 define la salida por el primer instante de libertad de giro. El criterio general no garantiza la estabilidad. La alternativa exige un análisis detallado que demuestre estabilidad y una velocidad estrictamente superior a 15 m/s. El valor de 15 m/s queda excluido.
+
+**Carga útil.** RKT 1.1.2 fija un mínimo y no un máximo. En el pesaje se aceptan hasta un 5 % menos, es decir 760 g. Se adopta 800 g y no se usa esa tolerancia como margen de diseño.
 
 </td>
 </tr>
@@ -125,7 +132,7 @@ La razón de áreas solo coincide con la razón de fuerzas de arrastre si tambi�
 
 **Referencias bibliográficas**
 
-- [1] Latin American Space Challenge (2026). [Rocket Challenge Standards Manual](https://drive.google.com/file/d/1DaXG9qtbM-zhMkzatPvX9gXicT2ZWJ1p/view), ed. 7, rev. 1, 22 de marzo. Definiciones de AGL, FLT 4.3.4, FLT 4.4 y PRS 5.1.4.
+- [1] Latin American Space Challenge (2026). [Rocket Challenge Standards Manual](https://drive.google.com/file/d/1DaXG9qtbM-zhMkzatPvX9gXicT2ZWJ1p/view), ed. 7, rev. 1, 22 de marzo. Definición de AGL, RKT 1.1.2, FLT 4.3.4, FLT 4.4 y PRS 5.1.4.
 - [2] NASA Glenn Research Center. [The Drag Equation](https://www1.grc.nasa.gov/wp-content/uploads/drag-equation.slide_.pdf). Área de referencia y coeficiente de arrastre.
 - [3] Ling, S. J., Sanny, J. y Moebs, W. (2016). [University Physics, Volume 1](https://openstax.org/details/books/university-physics-volume-1). OpenStax, caps. 5 y 8. Leyes de Newton y energía potencial.
 
@@ -134,7 +141,7 @@ La razón de áreas solo coincide con la razón de fuerzas de arrastre si tambi�
 
 **Alcance de la verificación**
 
-La edición se identificó en el [portal oficial de LASC](https://www.lasc.space/documentation). Las cláusulas se consultaron en una [copia de lectura de la misma edición](https://www.scribd.com/document/1029432842/Rocket-Challenge-Standards-Manual-E07-R01). Queda pendiente cotejarlas con el PDF oficial y confirmar la edición aplicable a la inscripción de ATLAS X.
+La edición se identificó en el [portal oficial de LASC](https://www.lasc.space/documentation). Las cláusulas citadas se cotejaron con el PDF oficial enlazado en ese portal. Queda pendiente confirmar la edición aplicable a la inscripción de ATLAS X.
 
 Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.
 
@@ -142,7 +149,7 @@ Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] do
 </tr>
 </table>
 
-> **Resultado del paso 1:** masa objetivo de 10 kg, apogeo de 1000 m AGL y diámetro exterior nominal de **100 mm (10 cm)**.
+> **Resultado del paso 1:** masa objetivo de 10 kg, apogeo de 1000 m AGL y diámetro exterior nominal de **100 mm (10 cm)**. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N) y carga útil de 800 g o más. Riel de 4 m, con salida a 30 m/s o más.
 >
 > **Con este resultado →** queda definida la configuración de referencia. Los cálculos de la versión de 150 mm quedan pendientes de revisión.
 
@@ -334,9 +341,9 @@ Para que la energía se conserve, el peso tiene que ser la única fuerza. Por es
 - **Efecto:** con aire, parte de la energía se pierde al frenar contra el aire. El cohete real debe apagarse **más rápido** que lo calculado: este resultado es una **cota inferior**.
 - **¿Se puede despreciar el aire?** Estimación rápida del arrastre a 140 m/s, con un coeficiente típico $C_d \approx 0.5$, aire a nivel del mar (1.225 kg/m³) y el área del paso 1:
 
-$$F_D \approx \tfrac12 \rho v^2 C_d A = \tfrac12 (1.225)(140)^2(0.5)(0.0177) \approx 106\ \text{N}$$
+$$F_D \approx \tfrac12 \rho v^2 C_d A = \tfrac12 (1.225)(140)^2(0.5)(0.00785) \approx 47\ \text{N}$$
 
-> 106 N es del mismo orden que el peso del cohete (98 N): el aire **no** se puede despreciar.
+> 47 N es casi la mitad del peso del cohete (98 N): el aire **no** se puede despreciar.
 
 **S2.2 · La masa se cancela**
 
@@ -1107,7 +1114,7 @@ Pasos 1 a 5. Hasta aquí aparecieron varias cifras de impulso, empuje, tiempo y 
 
 | Valor | Dónde | Qué es | Uso |
 |---|---|---|---|
-| 490 N | Paso 1 | Mínimo por la regla práctica $F/W \ge 5$ | Superado por el criterio de LASC |
+| 490.5 N | Paso 1 | Mínimo reglamentario $F/W \ge 5$ (LASC, PRS 5.1.4) | Superado por el criterio de salida del riel |
 | 1504 N | Paso 3 | Mínimo para salir del riel a 30 m/s con 3.2 m guiados | Requisito |
 | **1600 N** | Paso 3 | Empuje elegido, $\bar F = F_{riel}$ | ✅ **Diseño (provisional)** |
 
@@ -1196,7 +1203,7 @@ La parte que depende del material de la carcasa ($\zeta$ supuesto y margen final
 **Estimaciones de la configuración anterior.** Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).
 
 - **Ejemplo de cómo se estimó:** el tubo de fibra de vidrio con 1.5 mm de pared pesa ≈1.33 kg/m.
-- **Qué falta:** no incluye carga útil. Se reemplazan por masas reales cuando el equipo de estructuras defina materiales.
+- **Qué falta:** no incluye carga útil. LASC exige al menos 0.8 kg (paso 1), que faltan por sumar a $m_{resto}$. Las demás masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.
 
 </td>
 </tr>
@@ -1332,7 +1339,7 @@ El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por
 
 | Paso | Resultado | Pasa a |
 |---|---|---|
-| 1 · Requisitos | $m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm), riel de 4 m, salida a 30 m/s | todos |
+| 1 · Requisitos | $m_0$ = 10 kg, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre de S2.1), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg | todos |
 | Propelente | $I_{sp}$ = 104 s, $\rho_p$ = 1749 kg/m³ | 4, 5, 7 |
 | 2 · Velocidad | $v_b \approx$ 140 m/s (cota inferior) | 3 |
 | 3 · Impulso a mano | $\bar F$ = 1600 N; $I \approx$ 1376–1491 N·s (orden de magnitud) | 4 |
