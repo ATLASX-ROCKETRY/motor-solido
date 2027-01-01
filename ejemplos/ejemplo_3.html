@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo 3 · Atlas X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
+html, body { margin: 0; }
+/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Suposición y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="intro">
+  <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
+  <h1>Ejemplo 3 — Grano Finocyl y carcasa de acero AISI 304</h1>
+  <p>Este ejemplo toma los resultados de la misión común y diseña un motor con grano <strong>Finocyl</strong> (núcleo cilíndrico con aletas) y carcasa de acero inoxidable AISI 304, para el fuselaje de 100 mm. Usa el mismo diámetro de grano y el mismo material que el <a href="ejemplo_1_bates_acero304.md">ejemplo 1</a>, para comparar solo la forma del grano. Las ecuaciones del Finocyl están en <a href="../docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p>
+<p>Cálculo: <code>python3 scripts/ejemplo3_finocyl.py</code> (tarda unos 30 s). El área de quemado del Finocyl no tiene fórmula cerrada: se obtiene con un <strong>cálculo geométrico numérico</strong> (campo de distancias, en <code>scripts/finocyl_geom.py</code>). No es una simulación del motor.</p>
+</header>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto con acero)</a><i>→</i><a href="#paso-f1">Paso F1 (forma del Finocyl)</a><i>→</i><a href="#paso-f2">Paso F2 (cómo quema)</a><i>→</i><a href="#paso-f3">Paso F3 (búsqueda de la geometría)</a><i>→</i><a href="#paso-12">Paso 12 (tubo del motor)</a><i>→</i><a href="#comparacion-con-el-ejemplo-1">Comparación con el ejemplo 1</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De la misión común y del material</h2><p class="pregunta"><strong>Pregunta:</strong> ¿con qué datos empieza este ejemplo y qué se mantiene igual al ejemplo 1?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> los valores heredados y las decisiones que hacen comparables los dos ejemplos.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Valores que llegan de la misión común</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Valor</th>
+<th>Paso de origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$m_0$</td>
+<td>Masa máxima al despegue, con motor y carga útil</td>
+<td>10 kg</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$D_{cohete}$</td>
+<td>Diámetro exterior del fuselaje</td>
+<td>100 mm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$\bar F$</td>
+<td>Empuje medio del motor</td>
+<td>1600 N</td>
+<td>3</td>
+</tr>
+<tr>
+<td>$t_{b,dis}$</td>
+<td>Tiempo de combustión de diseño</td>
+<td>1.14 s</td>
+<td>5</td>
+</tr>
+<tr>
+<td>$m_p$</td>
+<td>Masa de propelente</td>
+<td>1.792 kg</td>
+<td>5</td>
+</tr>
+<tr>
+<td>$m_{resto}$</td>
+<td>Masa asignada al resto del cohete, con la carga útil</td>
+<td>4.95 kg</td>
+<td>6</td>
+</tr>
+<tr>
+<td>$\zeta_{min}$</td>
+<td>Fracción de propelente mínima</td>
+<td>0.355</td>
+<td>6</td>
+</tr>
+<tr>
+<td>$V_p$</td>
+<td>Volumen de propelente</td>
+<td>1025 cm³</td>
+<td>7</td>
+</tr>
+<tr>
+<td>$r$</td>
+<td>Velocidad de regresión en la meseta, a 2.5 MPa</td>
+<td>7.76 mm/s</td>
+<td>Propelente</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Lo que se mantiene igual al ejemplo 1</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Valor</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material de la carcasa</td>
+<td>Acero AISI 304</td>
+<td>Para comparar solo la forma del grano</td>
+</tr>
+<tr>
+<td>Diámetro del grano</td>
+<td>$D$ = 67.35 mm</td>
+<td>El mismo tubo de 69.9 mm de diámetro interior</td>
+</tr>
+<tr>
+<td>Fracción de propelente</td>
+<td>$\zeta$ = 0.40</td>
+<td>El mismo supuesto de masa</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>SD.1 · Una comparación justa</h4>
+<p><strong>Qué se supone.</strong> Que basta con fijar el material, el diámetro y $\zeta$ para que la única diferencia entre los dos ejemplos sea la forma del grano.</p>
+<p><strong>Por qué se acepta.</strong> Así cualquier diferencia en largo, neutralidad o flujo másico se debe al grano.</p>
+<p><strong>Qué no se compara aquí.</strong> La presión de cámara y la tobera, que dependen del área de quemado y se calculan en el modelo de cámara.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>misma misión, mismo material y mismo diámetro que el ejemplo 1.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 6 revisa el presupuesto de masa, que sale igual que en el ejemplo 1.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa con carcasa de acero</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cabe el cohete en 10 kg con una carcasa de acero?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 1.792 kg, $m_{resto}$ = 4.95 kg y $\zeta$ = 0.40 (misión común y datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el margen de masa, y cómo lo afecta el largo del tubo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. El mismo cálculo del ejemplo 1</h4>
+<p>Con los mismos datos, las cuentas del paso 6 del <a href="ejemplo_1_bates_acero304.md">ejemplo 1</a> dan lo mismo:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Cálculo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor completo</td>
+<td>$m_p/\zeta$ = 1.792 / 0.40</td>
+<td>4.48 kg</td>
+</tr>
+<tr>
+<td>Estructura del motor</td>
+<td>4.48 − 1.792</td>
+<td>2.69 kg</td>
+</tr>
+<tr>
+<td>Total del cohete</td>
+<td>1.792 + 2.69 + 4.95</td>
+<td>9.43 kg</td>
+</tr>
+<tr>
+<td><strong>Margen</strong></td>
+<td>10 − 9.43</td>
+<td><strong>+0.57 kg</strong></td>
+</tr>
+<tr>
+<td>Estructura máxima</td>
+<td>10 − 4.95 − 1.792</td>
+<td>3.26 kg</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Por qué el Finocyl podría mejorar este margen</h4>
+<p>La carcasa es un tubo: su masa crece con el largo. Como se verá en el paso F3, el grano Finocyl mide <strong>540 mm</strong>, frente a los <strong>637 mm</strong> del BATES. Un tubo más corto pesa menos, y la fracción de propelente real sería algo mayor que 0.40.</p></div><div class="nota"><h4>S6.1 · $\zeta$ = 0.40, como en el ejemplo 1</h4>
+<p><strong>Qué se supone.</strong> La misma fracción de propelente del ejemplo 1, para comparar con los mismos supuestos.</p>
+<p><strong>Por qué es conservador aquí.</strong> El tubo del Finocyl es más corto.</p>
+<h5>Estimación aproximada del efecto del largo</h5>
+<p>Si el tubo fuera ~60 % de la estructura (supuesto) y su masa creciera con el largo:</p>
+<ul>
+<li>Estructura: $2.69 - 1.61 + 1.61 \times 540/637 \approx 2.44$ kg</li>
+<li>$\zeta \approx 1.792/(1.792 + 2.44) \approx 0.42$</li>
+<li>Margen ≈ <strong>+0.82 kg</strong></li>
+</ul>
+<blockquote>
+<p>Es solo una indicación del sentido del efecto. El valor real sale de la etapa de carcasa.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (+0.57 kg), igual que en el ejemplo 1. Con el tubo más corto del Finocyl, el margen real sería algo mayor.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F1 define la forma del grano Finocyl.</p></div></div></article><article class="paso" id="paso-f1"><div class="paso-cab"><div class="eyebrow">Paso F1</div><h2>Forma del Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué es un grano Finocyl y con qué medidas se describe?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F1 a F3 de <a href="../docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las variables del grano y las fórmulas de sus áreas y su largo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué es un Finocyl</h4>
+<p>Es <strong>un solo grano largo</strong> con un hueco central de forma especial: un cilindro con <strong>aletas</strong> (ranuras) que salen hacia afuera. El nombre viene del inglés <em>fin</em> (aleta) y <em>cylinder</em> (cilindro).</p>
+<p>A diferencia del BATES, no se corta en segmentos, y sus extremos se cubren (se inhiben) para que no quemen.</p>
+<h4>2. Variables</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$D$</td>
+<td>Diámetro exterior del grano</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>$r_c$</td>
+<td>Radio del núcleo cilíndrico</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>$n_f$</td>
+<td>Número de aletas</td>
+<td>—</td>
+</tr>
+<tr>
+<td>$w_f$</td>
+<td>Ancho de cada aleta</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>$R_f$</td>
+<td>Radio hasta la punta de la aleta</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>$R_f - r_c$</td>
+<td>Largo de cada aleta</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>$L$</td>
+<td>Largo del grano</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>$A_{port,0}$</td>
+<td>Área inicial del hueco (puerto)</td>
+<td>mm²</td>
+</tr>
+<tr>
+<td>$A_{prop}$</td>
+<td>Área de propelente en la sección</td>
+<td>mm²</td>
+</tr>
+</tbody>
+</table></div>
+<h4>3. Áreas y largo</h4>
+<p>Área inicial del hueco, como el círculo más las aletas:</p>
+<p>$$A_{port,0} \approx \pi r_c^2 + n_f\,w_f\,(R_f - r_c)$$</p>
+<p>Área de propelente en la sección, y largo necesario para el volumen de la misión:</p>
+<p>$$A_{prop} = \frac{\pi}{4}D^2 - A_{port,0} \qquad\qquad L = \frac{V_p}{A_{prop}}$$</p></div><div class="nota"><h4>SF1.1 · Extremos inhibidos</h4>
+<p><strong>Qué se supone.</strong> Las dos caras planas del grano están cubiertas y no queman.</p>
+<p><strong>Por qué se acepta.</strong> Es lo habitual en un Finocyl. Así toda la superficie que quema está en el hueco y el área de quemado es perímetro × largo.</p>
+<h4>SF1.2 · Aletas rectangulares</h4>
+<p><strong>Qué se supone.</strong> Las aletas son rectángulos de ancho constante.</p>
+<p><strong>Por qué se acepta.</strong> Es la forma más simple de fabricar con un macho (mandril) de colado.</p>
+<p><strong>Qué se aproxima.</strong> La fórmula de $A_{port,0}$ ignora el pequeño solape entre las aletas y el círculo. El cálculo numérico es exacto.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>el grano se describe con $D$, $r_c$, $n_f$, $w_f$ y $R_f$; el largo sale de $L = V_p/A_{prop}$.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F2 explica cómo cambia el área que quema.</p></div></div></article><article class="paso" id="paso-f2"><div class="paso-cab"><div class="eyebrow">Paso F2</div><h2>Cómo quema un Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se calcula el área de quemado si la forma del hueco cambia mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F4 a F6 de <a href="../docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el método para obtener $A_b(x)$ y por qué se hace con computador.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Regresión en dirección normal</h4>
+<p>Cada punto de la superficie retrocede <strong>hacia dentro del propelente</strong>, perpendicular a la superficie, a la misma velocidad $r$. Después de quemar un espesor $x$, el hueco es el conjunto de todos los puntos que están a distancia $x$ o menos del hueco inicial (principio de Huygens).</p>
+<p>Por eso las esquinas de las aletas <strong>se redondean</strong> al quemar y los espacios entre aletas se van llenando: la forma cambia y no hay una fórmula cerrada para el área.</p>
+<h4>2. Cómo se calcula</h4>
+<ol>
+<li>Se divide la sección en una malla de puntos muy fina (0.05 mm).</li>
+<li>Para cada punto se calcula su distancia al hueco inicial.</li>
+<li>El área del hueco cuando se ha quemado $x$ es el área de los puntos con distancia ≤ $x$.</li>
+<li>El perímetro que quema es cuánto crece esa área por cada mm quemado: $\mathcal{P}(x) = dA/dx$.</li>
+<li>Con los extremos inhibidos, el área de quemado es:</li>
+</ol>
+<p>$$A_b(x) = \mathcal{P}(x)\cdot L$$</p>
+<h4>3. Cuándo se acaba</h4>
+<ul>
+<li><strong>En la punta de la aleta</strong> la llama llega primero a la pared, cuando $x = D/2 - R_f$.</li>
+<li><strong>Entre las aletas</strong> queda un poco de propelente (<em>sliver</em>) que se quema después, con área decreciente. Es la <strong>cola</strong> de la curva de empuje.</li>
+</ul></div><div class="nota"><h4>SF2.1 · Es un cálculo geométrico, no una simulación</h4>
+<p><strong>Qué se hace.</strong> Solo geometría: distancias en una malla. No se resuelven ecuaciones de gas ni de vuelo.</p>
+<p><strong>Por qué con computador.</strong> La forma del hueco cambia de manera complicada y habría que calcular miles de distancias.</p>
+<p><strong>Qué tan fino es.</strong> Con una malla de 0.05 mm, el error en el área es mucho menor que el efecto de las tolerancias de fabricación.</p>
+<h4>SF2.2 · Regresión uniforme</h4>
+<p><strong>Qué se supone.</strong> Toda la superficie retrocede a la misma velocidad, como en el BATES (S8.1 del ejemplo 1).</p>
+<p><strong>Cuándo falla.</strong> Si el gas va muy rápido por el hueco (combustión erosiva). Se revisa con el flujo másico $G$ en el paso F3.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$A_b(x) = \mathcal{P}(x)\cdot L$, calculado con el campo de distancias.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F3 busca las medidas de aletas y núcleo que dan el empuje más parejo.</p></div></div></article><article class="paso" id="paso-f3"><div class="paso-cab"><div class="eyebrow">Paso F3</div><h2>Búsqueda de la geometría</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué número de aletas, ancho, núcleo y largo de aleta dan un área de quemado pareja, cumplen el tiempo de combustión y no aceleran demasiado el gas?</p><p class="viene"><strong>Viene de:</strong> $D$ = 67.35 mm, $V_p$ = 1025 cm³, $t_{b,dis}$ = 1.14 s y $r$ = 7.76 mm/s (datos de entrada), y el método del paso F2.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas del grano Finocyl y su curva de área de quemado.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué se prueba</h4>
+<p>Se calculan todas las combinaciones de:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Valores probados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Número de aletas $n_f$</td>
+<td>4, 6, 8, 10 y 12</td>
+</tr>
+<tr>
+<td>Ancho de aleta $w_f$</td>
+<td>3, 4, 5 y 6 mm</td>
+</tr>
+<tr>
+<td>Radio del núcleo $r_c$</td>
+<td>10 a 26 mm, cada 1 mm</td>
+</tr>
+<tr>
+<td>Radio de la punta $R_f$</td>
+<td>desde $r_c$ + 2 mm hasta 3 mm de la pared, cada 1 mm</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Qué se exige</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Condición</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo de combustión</td>
+<td>95 % del propelente quemado en 1.14 s ± 5 %</td>
+<td>Es el tiempo de la misión para dar 1600 N</td>
+</tr>
+<tr>
+<td>Flujo másico</td>
+<td>$G \le$ 1400 kg/m²s</td>
+<td>Evitar combustión erosiva</td>
+</tr>
+<tr>
+<td>Objetivo</td>
+<td>Mínima variación de $A_b$ entre 0 y 90 % de masa quemada</td>
+<td>Empuje lo más parejo posible</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cumplen los dos criterios <strong>161 combinaciones</strong>. Las más parejas son:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Variación</th>
+<th>$n_f$</th>
+<th>$w_f$</th>
+<th>$r_c$</th>
+<th>$R_f$</th>
+<th>Largo $L$</th>
+<th>$t_{95}$</th>
+<th>$G$</th>
+<th>Carga volumétrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2.7 %</strong></td>
+<td><strong>12</strong></td>
+<td><strong>4 mm</strong></td>
+<td><strong>22 mm</strong></td>
+<td><strong>25 mm</strong></td>
+<td><strong>540 mm</strong></td>
+<td><strong>1.13 s</strong></td>
+<td><strong>943</strong></td>
+<td><strong>53 %</strong></td>
+</tr>
+<tr>
+<td>2.9 %</td>
+<td>10</td>
+<td>5 mm</td>
+<td>21 mm</td>
+<td>25 mm</td>
+<td>519 mm</td>
+<td>1.13 s</td>
+<td>980</td>
+<td>55 %</td>
+</tr>
+<tr>
+<td>4.1 %</td>
+<td>10</td>
+<td>4 mm</td>
+<td>21 mm</td>
+<td>25 mm</td>
+<td>508 mm</td>
+<td>1.19 s</td>
+<td>990</td>
+<td>57 %</td>
+</tr>
+<tr>
+<td>4.6 %</td>
+<td>12</td>
+<td>5 mm</td>
+<td>22 mm</td>
+<td>25 mm</td>
+<td>551 mm</td>
+<td>1.13 s</td>
+<td>936</td>
+<td>52 %</td>
+</tr>
+<tr>
+<td>5.2 %</td>
+<td>12</td>
+<td>3 mm</td>
+<td>22 mm</td>
+<td>25 mm</td>
+<td>530 mm</td>
+<td>1.13 s</td>
+<td>958</td>
+<td>54 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>$G$ en kg/m²s.</p></div><div class="nota"><h4>SF3.1 · Por qué el 95 % y no el 100 %</h4>
+<p><strong>Qué se supone.</strong> Que el tiempo de combustión útil es el que tarda en quemarse el 95 % del propelente.</p>
+<p><strong>Por qué se acepta.</strong> El último 5 % se quema entre las aletas, con área cada vez menor (la cola). Aporta poco empuje y no sirve para salir del riel.</p>
+<p><strong>Qué tolerancia.</strong> Se admite ±5 % sobre 1.14 s. Con la regresión de la meseta, eso es ±0.4 mm de espesor.</p>
+<h4>SF3.2 · Qué muestra la tabla</h4>
+<ul>
+<li><strong>Las mejores opciones tienen aletas muy cortas</strong> (3 a 4 mm) y muchas (10 a 12). Es casi un tubo con ranuras.</li>
+<li><strong>Todas tienen el núcleo grande</strong> (21 a 22 mm de radio): hace falta un hueco amplio para que el gas no acelere demasiado.</li>
+<li><strong>El ancho de aleta importa:</strong> pasar de 4 a 3 mm con 12 aletas sube la variación de 2.7 a 5.2 %.</li>
+</ul></div></div><div class="fila"><div class="res"><h4>3. Diseño elegido</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Símbolo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diámetro del grano</td>
+<td>$D$</td>
+<td>67.35 mm</td>
+</tr>
+<tr>
+<td>Radio del núcleo</td>
+<td>$r_c$</td>
+<td><strong>22 mm</strong> (diámetro de 44 mm)</td>
+</tr>
+<tr>
+<td>Número de aletas</td>
+<td>$n_f$</td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td>Ancho de cada aleta</td>
+<td>$w_f$</td>
+<td><strong>4 mm</strong></td>
+</tr>
+<tr>
+<td>Radio hasta la punta</td>
+<td>$R_f$</td>
+<td><strong>25 mm</strong> (aletas de 3 mm de largo)</td>
+</tr>
+<tr>
+<td>Largo del grano</td>
+<td>$L$</td>
+<td><strong>540 mm</strong></td>
+</tr>
+<tr>
+<td>Alma en la punta de la aleta</td>
+<td>$D/2 - R_f$</td>
+<td>8.68 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Comprobación de las áreas, a mano:</strong></p>
+<p>$$A_{port,0} \approx \pi (22)^2 + 12 \times 4 \times 3 = 1521 + 144 = 1665\ \text{mm}^2$$</p>
+<p>$$A_{prop} = \frac{\pi}{4}(67.35)^2 - 1666 = 3563 - 1666 = 1897\ \text{mm}^2$$</p>
+<p>$$L = \frac{V_p}{A_{prop}} = \frac{1\,024\,700}{1897} \approx 540\ \text{mm}$$</p>
+<p>La carga volumétrica es $1897 / 3563$ = <strong>53 %</strong>.</p></div><div class="nota"><h4>SF3.3 · El alma en la punta de la aleta</h4>
+<p>El alma en la punta (8.68 mm) es casi la misma que el alma del BATES (8.86 mm). No es casualidad: los dos granos tienen que quemarse en el mismo tiempo, con la misma velocidad de regresión.</p>
+<h4>SF3.4 · Fabricación</h4>
+<p><strong>Qué exige.</strong> Un macho de colado con 12 aletas de 4 mm × 3 mm, que se pueda sacar sin romper el grano.</p>
+<p><strong>Riesgo.</strong> Una tolerancia de ±0.5 mm en las aletas cambia la neutralidad de forma apreciable (ver SF3.2).</p></div></div><div class="fila"><div class="res"><h4>4. Curva del área de quemado</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Masa quemada</th>
+<th>Espesor $x$</th>
+<th>$A_b$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 %</td>
+<td>0.1 mm</td>
+<td>113 916 mm²</td>
+</tr>
+<tr>
+<td>20 %</td>
+<td>1.8 mm</td>
+<td>113 200 mm²</td>
+</tr>
+<tr>
+<td>40 %</td>
+<td>3.7 mm</td>
+<td>113 552 mm²</td>
+</tr>
+<tr>
+<td>60 %</td>
+<td>5.5 mm</td>
+<td>113 768 mm²</td>
+</tr>
+<tr>
+<td>70 %</td>
+<td>6.4 mm</td>
+<td>112 944 mm²</td>
+</tr>
+<tr>
+<td>90 %</td>
+<td>8.2 mm</td>
+<td><strong>115 902 mm²</strong> (máxima)</td>
+</tr>
+<tr>
+<td>95 %</td>
+<td>8.6 mm</td>
+<td>99 787 mm²</td>
+</tr>
+<tr>
+<td>98 %</td>
+<td>9.1 mm</td>
+<td>37 378 mm²</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué muestra:</strong></p>
+<ul>
+<li>Entre 0 y 90 % de masa el área varía <strong>2.7 %</strong>: el grano es casi neutro.</li>
+<li>A partir del 95 %, la llama llega a la pared en la punta de las aletas y el área cae rápido: es la cola.</li>
+<li>El 95 % se quema en 1.11 s; el último propelente, a los 1.30 s.</li>
+</ul>
+<h4>5. Verificaciones</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué se comprueba</th>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flujo másico</td>
+<td>$\rho_p\,r\,A_{b,max}/A_{port,0} = 1749 \times 0.00776 \times 0.1159 / 0.001666$</td>
+<td>944 kg/m²s ✓</td>
+</tr>
+<tr>
+<td>Gasto medio</td>
+<td>$\rho_p\,r\,\bar A_b = 1749 \times 0.00776 \times 0.1138$</td>
+<td>1.544 kg/s</td>
+</tr>
+<tr>
+<td>Gasto de la misión</td>
+<td>$m_p/t_b = 1.792/1.142$</td>
+<td>1.569 kg/s</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>SF3.5 · Por qué el gasto medio da un 1.6 % menos</h4>
+<p>En el BATES los dos caminos daban exactamente lo mismo. Aquí el gasto medio entre 0 y 90 % de masa (1.544 kg/s) queda un 1.6 % por debajo del de la misión (1.569 kg/s).</p>
+<p><strong>Por qué.</strong> En el Finocyl, el último 5 % del propelente se quema en la cola, más lento. Para entregar la misma masa en total, el tramo principal dura un poco más que en el BATES. La diferencia es pequeña y está dentro de la tolerancia del ±5 % sobre el tiempo.</p>
+<blockquote>
+<p>Empuje medio aproximado en el tramo principal: 1.544 × 1020 ≈ 1575 N, cerca de los 1600 N de la misión.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>Finocyl de <strong>12 aletas de 4 × 3 mm</strong> sobre un núcleo de 44 mm, con <strong>540 mm</strong> de largo. Variación de área de 2.7 %, flujo másico de 944 kg/m²s y carga volumétrica de 53 %.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 12 calcula el tubo del motor.</p></div></div></article><article class="paso" id="paso-12"><div class="paso-cab"><div class="eyebrow">Paso 12</div><h2>Dimensiones del tubo del motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué diámetro interior y qué largo debe tener el tubo de la carcasa?</p><p class="viene"><strong>Viene de:</strong> $D$ = 67.35 mm y $L$ = 540 mm (paso F3).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas interiores del tubo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Diámetro interior</h4>
+<p>Igual que en el ejemplo 1, porque el diámetro del grano es el mismo:</p>
+<p>$$D_{int} = D + 2\,e_{liner} + 2\,\delta = 67.35 + 2(1.0) + 2(0.25) = 69.9\ \text{mm}$$</p>
+<p>Con una pared de 3 mm por lado (supuesto), el tubo mide ~76 mm por fuera y cabe en el fuselaje de 100 mm.</p>
+<h4>2. Largo del grano</h4>
+<p>Es un solo grano, sin separaciones entre segmentos:</p>
+<p>$$L_{grano} = 540\ \text{mm}$$</p>
+<p>A esto se suman las tapas y la tobera, que se diseñan en la etapa de carcasa.</p></div><div class="nota"><h4>S12.1 · Liner y holgura</h4>
+<p><strong>Qué se supone.</strong> Los mismos valores del ejemplo 1: liner de 1.0 mm y holgura de 0.25 mm.</p>
+<p><strong>Por qué se acepta.</strong> Se mantiene el mismo tubo para comparar solo el grano.</p>
+<h4>S12.2 · Un solo grano largo</h4>
+<p>Un grano de 540 mm de una sola pieza es más difícil de colar y de manipular que 5 segmentos de 126 mm. Se debe evaluar con el método de fabricación del equipo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tubo de <strong>69.9 mm</strong> de diámetro interior y <strong>540 mm</strong> de largo de grano, más tapas y tobera.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la geometría. Lo que sigue es comparar con el ejemplo 1.</p></div></div></article><section class="resumen" id="comparacion-con-el-ejemplo-1"><h2>Comparación con el ejemplo 1</h2><p>Los dos ejemplos tienen la misma misión, el mismo acero y el mismo diámetro de grano. Solo cambia la forma del grano.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Ejemplo 1: BATES</th>
+<th><strong>Ejemplo 3: Finocyl</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Piezas de propelente</td>
+<td>5 segmentos</td>
+<td><strong>1 grano</strong></td>
+</tr>
+<tr>
+<td>Largo de propelente</td>
+<td>637 mm</td>
+<td><strong>540 mm (−15 %)</strong></td>
+</tr>
+<tr>
+<td>Carga volumétrica</td>
+<td>45 %</td>
+<td><strong>53 %</strong></td>
+</tr>
+<tr>
+<td>Variación del área (0–90 %)</td>
+<td><strong>1.6 %</strong></td>
+<td>2.7 %</td>
+</tr>
+<tr>
+<td>Cola de combustión</td>
+<td>No (las caras terminan juntas)</td>
+<td>Sí: el último 5 %</td>
+</tr>
+<tr>
+<td>Flujo másico (preliminar)</td>
+<td><strong>816 kg/m²s</strong></td>
+<td>944 kg/m²s</td>
+</tr>
+<tr>
+<td>Margen de masa con $\zeta$ = 0.40</td>
+<td>+0.57 kg</td>
+<td>+0.57 kg (≈ +0.8 kg por el tubo más corto)</td>
+</tr>
+<tr>
+<td>Tubo: diámetro interior</td>
+<td>69.9 mm</td>
+<td>69.9 mm</td>
+</tr>
+<tr>
+<td>Fabricación</td>
+<td>Moldes simples, 5 piezas</td>
+<td>Macho con 12 aletas, 1 pieza larga</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué se concluye</strong></p>
+<ul>
+<li><strong>El Finocyl aprovecha mejor el espacio:</strong> es un 15 % más corto, así que la carcasa de acero pesa menos.</li>
+<li><strong>El BATES es más parejo y más simple:</strong> menos variación de área, sin cola, menos flujo másico y moldes más sencillos.</li>
+<li><strong>Cambió respecto de la versión de 150 mm:</strong> allí el Finocyl resultaba un 25 % más largo que el BATES. Con 100 mm y una combustión más corta, el alma delgada hace que el BATES deje mucho hueco entre segmentos y en el núcleo, y el Finocyl gana en largo.</li>
+</ul>
+<p><strong>Pendiente para la etapa de carcasa:</strong></p>
+<ol>
+<li><strong>Modelo de cámara:</strong> la cola del Finocyl cambia la curva de presión al final de la combustión.</li>
+<li><strong>Espesor de pared y masa real:</strong> confirmar el beneficio del tubo más corto.</li>
+<li><strong>Fabricación:</strong> prototipo del macho de 12 aletas y prueba de colado de un grano de 540 mm.</li>
+</ol></section>
+</main>
+</body>
+</html>

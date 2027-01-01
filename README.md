@@ -8,6 +8,7 @@ Diseño de un motor cohete de propelente sólido para el cohete Atlas X.
 - **Misión común (con animación interactiva):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/mision_comun.html
 - **Ejemplo 1 (BATES + acero 304):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejemplo_1.html
 - **Ejemplo 2 (BATES + aluminio 6061-T6):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejemplo_2.html
+- **Ejemplo 3 (Finocyl + acero 304):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejemplo_3.html
 
 Publicada con GitHub Pages desde la rama `main`.
 
@@ -40,7 +41,7 @@ python3 scripts/verificar_documento.py      # comprueba las cuentas de los pasos
 python3 scripts/paso4_simulacion.py         # valores simulados del paso 4 (13 casos)
 python3 scripts/ejemplo1_bates.py           # ejemplo 1 (versión nueva)
 python3 scripts/ejemplo2_bates.py           # ejemplo 2
-python3 scripts/ejemplo_finocyl.py          # ejemplo 3 (~25 s, búsqueda de geometría)
+python3 scripts/ejemplo3_finocyl.py         # ejemplo 3 (~60 s, búsqueda de geometría)
 ```
 
 Para regenerar la página HTML después de editar el `.md` (requiere `pip install markdown`):
@@ -49,6 +50,7 @@ Para regenerar la página HTML después de editar el `.md` (requiere `pip instal
 python3 scripts/md_a_html.py ejemplos/00_mision_comun.md ejemplos/mision_comun.html ejemplos/mision_comun_animacion.html
 python3 scripts/md_a_html.py ejemplos/ejemplo_1_bates_acero304.md ejemplos/ejemplo_1.html ejemplos/ejemplo_1_animacion.html
 python3 scripts/md_a_html.py ejemplos/ejemplo_2_bates_al6061.md ejemplos/ejemplo_2.html ejemplos/ejemplo_1_animacion.html
+python3 scripts/md_a_html.py ejemplos/ejemplo_3_finocyl_acero304.md ejemplos/ejemplo_3.html
 ```
 
 ## Resumen de resultados
@@ -61,7 +63,7 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 
 **Ejemplo 2 (BATES + aluminio 6061-T6), actualizado a 100 mm:** el mismo grano del ejemplo 1. Con ζ = 0.55 el presupuesto **cierra con +1.79 kg** (cohete de 8.21 kg). El aluminio exige que la pared no supere ~150 °C: el liner debe revisarse con un análisis térmico.
 
-> ⚠️ El ejemplo 3 todavía usa la misión común de la configuración anterior de 150 mm y debe rehacerse con estos valores.
+**Ejemplo 3 (Finocyl + acero 304), actualizado a 100 mm:** 12 aletas de 4 × 3 mm sobre un núcleo de 44 mm, un solo grano de **540 mm** (15 % más corto que el BATES) y carga volumétrica de 53 %. Variación de área de 2.7 % y flujo másico de 944 kg/m²s. Margen de masa +0.57 kg con ζ = 0.40, algo mayor por el tubo más corto.
 
 > ⚠️ ζ es un supuesto. Se verifica en la etapa siguiente (modelo de cámara →
 > P_max → espesor de pared con SF 1.5–2 → masa real de la carcasa).
@@ -72,7 +74,7 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 - [x] Misión común recalculada para 100 mm (pasos 1 a 7)
 - [x] Ejemplo 1 recalculado para 100 mm
 - [x] Ejemplo 2 recalculado para 100 mm
-- [ ] Ejemplo 3 recalculado para 100 mm
+- [x] Ejemplo 3 recalculado para 100 mm
 - [ ] Modelo de cámara: P(t), Kn, garganta
 - [ ] Carcasa: espesor de pared, tapas, ζ real
 - [ ] Tobera

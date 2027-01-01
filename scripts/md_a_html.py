@@ -87,11 +87,11 @@ for sec in secciones:
         out.append(f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{envolver_tablas(md2h(cuerpo))}</section>')
         continue
 
-    m = re.match(r"(Paso \d+)\s*—\s*(.*)", titulo)
+    m = re.match(r"(.+?)\s*—\s*(.*)", titulo)
     if m:
         eyebrow, h2 = m.group(1), m.group(2)
     else:
-        eyebrow, h2 = "Datos de entrada", titulo
+        eyebrow, h2 = "Sección", titulo
     antes, _, resto = cuerpo.partition("<table>")
     tabla, _, despues = resto.partition("</table>")
     cab = []
