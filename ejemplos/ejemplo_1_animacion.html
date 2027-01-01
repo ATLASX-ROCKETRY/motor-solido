@@ -113,11 +113,13 @@
 (function () {
   "use strict";
   // ---- datos fijos (misión común y propelente) ----
-  var VP = 1217.4;          // cm3, misión común paso 7
+  var VP = 1024.7;          // cm3, misión común paso 7 (100 mm)
   var RHO = 1749;           // kg/m3
-  var TB_MISION = 2172 / 1600;
+  var TB_MISION = 1828 / 1600;
   var E_LINER = 1.0, DELTA = 0.25, SEP = 2.0;   // mm
-  var D_FUS = 150;          // mm
+  var D_FUS = 100;          // mm, diámetro exterior del fuselaje
+  var D_FUS_INT = 97;       // mm, interior con 1.5 mm de pared (supuesto)
+  var PARED = 3;            // mm por lado, pared del tubo supuesta hasta la etapa de carcasa
   function rVieille(P) {    // mm/s, tabla de Nakka (misión común)
     var T = [[0.101, 0.807, 10.708, 0.625], [0.807, 1.503, 8.763, -0.314], [1.503, 3.792, 7.852, -0.013], [3.792, 7.033, 3.907, 0.535], [7.033, 10.67, 9.653, 0.064]];
     for (var i = 0; i < T.length; i++) if (P >= T[i][0] && P <= T[i][1]) return T[i][2] * Math.pow(P, T[i][3]);
@@ -129,13 +131,13 @@
     guiado: [
       ["tb", "Tiempo de combustión t_b", 0.8, 2.5, 0.01, TB_MISION, "s", 2, "Paso 10 · misión: " + TB_MISION.toFixed(2) + " s"],
       ["P", "Presión de cámara supuesta", 1.6, 3.7, 0.1, 2.5, "MPa", 1, "Paso 10 · meseta: 1.5 a 3.8 MPa"],
-      ["k", "Fracción de núcleo k = d₀/D", 0.4, 0.8, 0.001, 0.693, "", 3, "Paso 11 · ejemplo: 0.693"],
+      ["k", "Fracción de núcleo k = d₀/D", 0.4, 0.85, 0.001, 0.737, "", 3, "Paso 11 · ejemplo: 0.737"],
       ["N", "Número de segmentos N", 1, 16, 1, 5, "", 0, "Paso 11 · ejemplo: 5"]
     ],
     libre: [
-      ["D", "Diámetro del grano D", 30, 120, 0.5, 68.6, "mm", 1, "Paso 11 · ejemplo: 68.6 mm"],
-      ["d0", "Diámetro del núcleo d₀", 5, 100, 0.5, 47.6, "mm", 1, "Paso 11 · ejemplo: 47.6 mm"],
-      ["L0", "Largo de cada segmento L₀", 20, 250, 0.5, 126.7, "mm", 1, "Paso 9 · neutralidad: (3D + d₀)/2"],
+      ["D", "Diámetro del grano D", 30, 95, 0.5, 67.4, "mm", 1, "Paso 11 · ejemplo: 67.4 mm"],
+      ["d0", "Diámetro del núcleo d₀", 5, 90, 0.5, 49.6, "mm", 1, "Paso 11 · ejemplo: 49.6 mm"],
+      ["L0", "Largo de cada segmento L₀", 20, 250, 0.5, 125.8, "mm", 1, "Paso 9 · neutralidad: (3D + d₀)/2"],
       ["N", "Número de segmentos N", 1, 16, 1, 5, "", 0, "Paso 11 · ejemplo: 5"],
       ["P", "Presión de cámara supuesta", 1.6, 3.7, 0.1, 2.5, "MPa", 1, "Para el tiempo de combustión"]
     ]
@@ -238,7 +240,7 @@
       [G.Gflux <= 1400, "Flujo másico " + f(G.Gflux, 0) + " ≤ 1400 kg/m²s", "Flujo másico " + f(G.Gflux, 0) + " kg/m²s: riesgo de combustión erosiva"],
       [G.var <= 10, "Área casi neutra: varía " + f(G.var, 1) + " %", "El área varía " + f(G.var, 1) + " %: empuje poco parejo"],
       [G.N <= 8, G.N + " segmentos: cantidad manejable", G.N + " segmentos: demasiadas piezas para fabricar y cargar"],
-      [G.Dint + 10 < D_FUS, "El tubo (" + f(G.Dint, 0) + " mm) cabe en el fuselaje de 150 mm", "El tubo no cabe en el fuselaje de 150 mm"]
+      [G.Dint + 2 * PARED <= D_FUS_INT - 7, "El tubo (~" + f(G.Dint + 2 * PARED, 0) + " mm por fuera) cabe en el fuselaje de 100 mm con su soporte", "El tubo (~" + f(G.Dint + 2 * PARED, 0) + " mm por fuera) no deja espacio en el fuselaje de 100 mm (interior ≈ 97 mm)"]
     ];
     fallas = C.filter(function (c) { return !c[0]; });
     document.getElementById("gr-checks").innerHTML = C.map(function (c) {

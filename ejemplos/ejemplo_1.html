@@ -173,14 +173,11 @@ td strong { color: var(--acento); }
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>Ejemplo 1 — Grano BATES y carcasa de acero AISI 304</h1>
-  <p>Este ejemplo toma los resultados de la misión común y diseña la geometría de un motor con grano BATES y carcasa de acero inoxidable AISI 304. Aplica las ecuaciones de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a> y <a href="../docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>.</p>
-<p>Cálculo: <code>python3 scripts/ejemplo1_bates.py</code>. Todas las cuentas son fórmulas escritas en cada paso; el script solo las evalúa para que los números se puedan reproducir. <strong>En este ejemplo no hay valores simulados.</strong></p>
-<blockquote>
-<p>⚠️ <strong>Pendiente de actualizar a 100 mm.</strong> Este ejemplo se calculó con la misión común de la configuración anterior de 150 mm ($I_{dis}$ = 2172 N·s, $m_p$ = 2.129 kg, $V_p$ = 1217 cm³, $t_{b,dis}$ = 1.36 s, $\zeta_{min}$ = 0.422). Con el fuselaje de 100 mm, la misión común da $I_{dis}$ = <strong>1828 N·s</strong>, $m_p$ = <strong>1.792 kg</strong>, $V_p$ = <strong>1025 cm³</strong>, $t_{b,dis}$ = <strong>1.14 s</strong> y $\zeta_{min}$ = <strong>0.355</strong>. El método no cambia; los números de este ejemplo sí.</p>
-</blockquote>
+  <p>Este ejemplo toma los resultados de la misión común y diseña la geometría de un motor con grano BATES y carcasa de acero inoxidable AISI 304, para el fuselaje de 100 mm. Aplica las ecuaciones de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a> y <a href="../docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>.</p>
+<p>Cálculo: <code>python3 scripts/ejemplo1_bates.py</code>. Todas las cuentas son fórmulas escritas en cada paso; el script solo las evalúa para que los números se puedan reproducir. <strong>En este ejemplo no hay valores simulados</strong>, salvo los que llegan de la misión común, que se indican.</p>
 </header>
 <section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto con acero)</a><i>→</i><a href="#paso-8">Paso 8 (geometría BATES)</a><i>→</i><a href="#paso-9">Paso 9 (neutralidad)</a><i>→</i><a href="#paso-10">Paso 10 (alma requerida)</a><i>→</i><a href="#paso-11">Paso 11 (núcleo y segmentos)</a><i>→</i><a href="#paso-12">Paso 12 (tubo del motor)</a><i>→</i><a href="#resumen-del-ejemplo">Resumen del ejemplo</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>Datos de entrada — De la misión común y del material</h2><p class="pregunta"><strong>Pregunta:</strong> ¿con qué datos empieza este ejemplo y de dónde sale cada uno?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la lista de valores heredados de la misión común y las propiedades del acero que se usarán más adelante.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Valores que llegan de la misión común</h4>
-<p>Estos números ya se calcularon y justificaron en <a href="00_mision_comun.md"><code>00_mision_comun.md</code></a>. Aquí solo se reúnen, con el paso donde se obtuvo cada uno.</p>
+<p>Estos números ya se calcularon y justificaron en <a href="00_mision_comun.md"><code>00_mision_comun.md</code></a>, para el fuselaje de 100 mm. Aquí solo se reúnen, con el paso donde se obtuvo cada uno.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -193,8 +190,14 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>$m_0$</td>
-<td>Masa al despegue, con el motor cargado</td>
+<td>Masa máxima al despegue, con motor y carga útil</td>
 <td>10 kg</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$D_{cohete}$</td>
+<td>Diámetro exterior del fuselaje</td>
+<td>100 mm</td>
 <td>1</td>
 </tr>
 <tr>
@@ -204,33 +207,39 @@ td strong { color: var(--acento); }
 <td>3</td>
 </tr>
 <tr>
+<td>$I_{req}$</td>
+<td>Impulso requerido (simulado, caso 1)</td>
+<td>1523 N·s</td>
+<td>4</td>
+</tr>
+<tr>
 <td>$I_{dis}$</td>
 <td>Impulso de diseño</td>
-<td>2172 N·s</td>
+<td>1828 N·s</td>
 <td>5</td>
 </tr>
 <tr>
 <td>$t_{b,dis}$</td>
 <td>Tiempo de combustión de diseño</td>
-<td>1.36 s</td>
+<td>1.14 s</td>
 <td>5</td>
 </tr>
 <tr>
 <td>$m_p$</td>
 <td>Masa de propelente</td>
-<td>2.129 kg</td>
+<td>1.792 kg</td>
 <td>5</td>
 </tr>
 <tr>
 <td>$m_{resto}$</td>
-<td>Masa del resto del cohete</td>
+<td>Masa asignada al resto del cohete, con la carga útil</td>
 <td>4.95 kg</td>
 <td>6</td>
 </tr>
 <tr>
 <td>$\zeta_{min}$</td>
 <td>Fracción de propelente mínima</td>
-<td>0.422</td>
+<td>0.355</td>
 <td>6</td>
 </tr>
 <tr>
@@ -242,7 +251,7 @@ td strong { color: var(--acento); }
 <tr>
 <td>$V_p$</td>
 <td>Volumen de propelente</td>
-<td>1217 cm³</td>
+<td>1025 cm³</td>
 <td>7</td>
 </tr>
 </tbody>
@@ -251,8 +260,9 @@ td strong { color: var(--acento); }
 <p><strong>Por qué se acepta.</strong> Cada uno tiene sus propias suposiciones analizadas en ese documento.</p>
 <p><strong>Qué pasa si cambia alguno.</strong> Hay que rehacer este ejemplo desde el paso donde se use.</p>
 <blockquote>
-<p>El dato que más condiciona este ejemplo es $t_{b,dis}$ = 1.36 s: obliga a un motor que queme rápido (paso 10).</p>
-</blockquote></div></div><div class="fila"><div class="res"><h4>Material de la carcasa: acero inoxidable AISI 304</h4>
+<p>El dato que más condiciona este ejemplo es $t_{b,dis}$ = 1.14 s: obliga a un motor que queme rápido (paso 10).</p>
+</blockquote>
+<p><strong>Versión anterior.</strong> Este ejemplo se calculó primero con un fuselaje de 150 mm. Al final del documento hay una tabla que compara las dos versiones.</p></div></div><div class="fila"><div class="res"><h4>Material de la carcasa: acero inoxidable AISI 304</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -294,7 +304,7 @@ td strong { color: var(--acento); }
 <p><strong>Qué pasa si no se cumple.</strong> El límite elástico real depende del proveedor y del estado del material (recocido o trabajado en frío). Hay que usar el certificado del material que se compre.</p>
 <blockquote>
 <p><strong>Resistencia específica:</strong> dice cuánta resistencia se obtiene por cada kilo. El acero 304 tiene unas 4 veces menos que el aluminio 6061 (~102 kN·m/kg). Por eso, a igual presión, una carcasa de acero pesa más.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>valores de la misión común y propiedades del acero 304.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 6 revisa si un motor con carcasa de acero cabe en el presupuesto de 10 kg.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa con carcasa de acero</h2><p class="pregunta"><strong>Pregunta:</strong> si la carcasa es de acero, ¿el cohete completo pesa 10 kg o menos?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 2.129 kg, $m_{resto}$ = 4.95 kg y $\zeta_{min}$ = 0.422 (misión común, pasos 5 y 6).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el margen de masa con acero y la masa máxima que puede tener la estructura del motor.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>valores de la misión común de 100 mm y propiedades del acero 304.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 6 revisa si un motor con carcasa de acero cabe en el presupuesto de 10 kg.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa con carcasa de acero</h2><p class="pregunta"><strong>Pregunta:</strong> si la carcasa es de acero, ¿el cohete completo pesa 10 kg o menos?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 1.792 kg, $m_{resto}$ = 4.95 kg y $\zeta_{min}$ = 0.355 (misión común, pasos 5 y 6).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el margen de masa con acero y la masa máxima que puede tener la estructura del motor.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -340,7 +350,7 @@ td strong { color: var(--acento); }
 <tr>
 <td>Propelente</td>
 <td>El KNSB que se quema</td>
-<td>2.129 kg</td>
+<td>1.792 kg</td>
 <td>Conocido (misión común, paso 5)</td>
 </tr>
 <tr>
@@ -351,9 +361,9 @@ td strong { color: var(--acento); }
 </tr>
 <tr>
 <td>Resto del cohete</td>
-<td>Fuselaje, cono, aletas, paracaídas, aviónica</td>
+<td>Fuselaje, cono, aletas, paracaídas, aviónica y carga útil</td>
 <td>4.95 kg</td>
-<td>Estimado (misión común, paso 6)</td>
+<td>Asignado por el equipo (misión común, paso 6)</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
@@ -363,7 +373,7 @@ td strong { color: var(--acento); }
 </tr>
 </tbody>
 </table></div>
-<p>$$10\ \text{kg} \;\ge\; \underbrace{2.129}_{\text{propelente}} \;+\; \underbrace{m_{estr}}_{\text{estructura}} \;+\; \underbrace{4.95}_{\text{resto}}$$</p>
+<p>$$10\ \text{kg} \;\ge\; \underbrace{1.792}_{\text{propelente}} \;+\; \underbrace{m_{estr}}_{\text{estructura}} \;+\; \underbrace{4.95}_{\text{resto}}$$</p>
 <p>Es como armar una maleta con un límite de peso: ya sabemos cuánto pesan la ropa (propelente) y los zapatos (resto del cohete), y hay que ver si la maleta vacía (estructura del motor) cabe en lo que sobra.</p>
 <h4>2. Masa del motor completo</h4>
 <p>El espesor de la carcasa todavía no está calculado, así que la estructura no se puede pesar directamente. Se usa un atajo: la <strong>fracción de propelente</strong> $\zeta$, que dice qué parte del motor completo es propelente.</p>
@@ -375,12 +385,12 @@ td strong { color: var(--acento); }
 <li>$\zeta$ = 0.40: de cada 10 kg de motor, 4 kg son propelente y 6 kg son estructura (ver S6.1).</li>
 </ul>
 <h5>Cálculo</h5>
-<p>$$m_{motor} = \frac{2.129\ \text{kg}}{0.40} = 5.32\ \text{kg}$$</p>
-<p>Comprobación: el 40 % de 5.32 kg es 2.129 kg de propelente ✓.</p>
+<p>$$m_{motor} = \frac{1.792\ \text{kg}}{0.40} = 4.48\ \text{kg}$$</p>
+<p>Comprobación: el 40 % de 4.48 kg es 1.792 kg de propelente ✓.</p>
 <p>La estructura es el motor completo menos el propelente:</p>
-<p>$$m_{estr} = m_{motor} - m_p = 5.32 - 2.129 = 3.19\ \text{kg}$$</p>
+<p>$$m_{estr} = m_{motor} - m_p = 4.48 - 1.792 = 2.69\ \text{kg}$$</p>
 <blockquote>
-<p>El motor completo pesa <strong>5.32 kg</strong>, de los cuales <strong>3.19 kg</strong> son acero, tapas, tobera y liner.</p>
+<p>El motor completo pesa <strong>4.48 kg</strong>, de los cuales <strong>2.69 kg</strong> son acero, tapas, tobera y liner.</p>
 </blockquote>
 <h4>3. ¿Cabe todo en 10 kg?</h4>
 <p>Se puede ver de dos maneras, y las dos dan lo mismo.</p>
@@ -395,11 +405,11 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>Propelente</td>
-<td>2.129 kg</td>
+<td>1.792 kg</td>
 </tr>
 <tr>
 <td>Estructura del motor (acero)</td>
-<td>3.19 kg</td>
+<td>2.69 kg</td>
 </tr>
 <tr>
 <td>Resto del cohete</td>
@@ -407,32 +417,32 @@ td strong { color: var(--acento); }
 </tr>
 <tr>
 <td><strong>Total del cohete</strong></td>
-<td><strong>10.27 kg</strong></td>
+<td><strong>9.43 kg</strong></td>
 </tr>
 <tr>
 <td>Límite</td>
 <td>10.00 kg</td>
 </tr>
 <tr>
-<td><strong>Exceso</strong></td>
-<td><strong>0.27 kg de más</strong></td>
+<td><strong>Sobra</strong></td>
+<td><strong>0.57 kg</strong></td>
 </tr>
 </tbody>
 </table></div>
 <h5>Manera B: lo que queda para el resto del cohete</h5>
 <p>Del límite de 10 kg se resta el motor completo:</p>
-<p>$$m_{resto,disp} = m_0 - m_{motor} = 10 - 5.32 = 4.68\ \text{kg}$$</p>
-<p>El resto del cohete necesita 4.95 kg, pero solo le quedan 4.68 kg:</p>
-<p>$$\text{margen} = m_{resto,disp} - m_{resto} = 4.68 - 4.95 = -0.27\ \text{kg}$$</p>
-<h5>Qué significa el −0.27 kg</h5>
+<p>$$m_{resto,disp} = m_0 - m_{motor} = 10 - 4.48 = 5.52\ \text{kg}$$</p>
+<p>El resto del cohete tiene asignados 4.95 kg, y le quedan 5.52 kg disponibles:</p>
+<p>$$\text{margen} = m_{resto,disp} - m_{resto} = 5.52 - 4.95 = +0.57\ \text{kg}$$</p>
+<h5>Qué significa el +0.57 kg</h5>
 <p>El <strong>margen</strong> es cuánta masa sobra (si es positivo) o cuánta falta (si es negativo):</p>
 <ul>
-<li><strong>Margen positivo</strong>, por ejemplo +0.5 kg: el cohete pesa menos de 10 kg y sobran 0.5 kg, que podrían usarse para una carga útil.</li>
+<li><strong>Margen positivo</strong>, como aquí: el cohete pesa menos de 10 kg y sobra masa.</li>
 <li><strong>Margen cero:</strong> el cohete pesa exactamente 10 kg.</li>
-<li><strong>Margen negativo</strong>, como aquí: el cohete <strong>se pasa</strong> del límite.</li>
+<li><strong>Margen negativo:</strong> el cohete se pasa del límite.</li>
 </ul>
 <blockquote>
-<p><strong>−0.27 kg significa que faltan 0.27 kg:</strong> el cohete completo pesaría 10.27 kg, es decir, 0.27 kg más de lo permitido. Es el mismo exceso de la manera A.</p>
+<p><strong>+0.57 kg significa que sobran 0.57 kg:</strong> el cohete completo pesaría 9.43 kg. Es el mismo resultado de la manera A.</p>
 </blockquote></div><div class="nota"><h4>S6.1 · $\zeta$ = 0.40 para un motor de acero</h4>
 <p><strong>Qué se supone.</strong> Una fracción de propelente de 0.40: de cada 10 kg de motor, 4 kg son propelente y 6 kg son estructura.</p>
 <p><strong>Por qué se acepta.</strong> El espesor de la carcasa todavía no se conoce. Los motores amateur de acero suelen tener $\zeta$ entre 0.35 y 0.45, y 0.40 está en el medio.</p>
@@ -450,29 +460,32 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>0.35</td>
-<td>6.08 kg</td>
-<td>−1.03 kg</td>
+<td>5.12 kg</td>
+<td>−0.07 kg</td>
 </tr>
 <tr>
 <td><strong>0.40</strong></td>
-<td><strong>5.32 kg</strong></td>
-<td><strong>−0.27 kg</strong></td>
+<td><strong>4.48 kg</strong></td>
+<td><strong>+0.57 kg</strong></td>
 </tr>
 <tr>
 <td>0.45</td>
-<td>4.73 kg</td>
-<td>+0.32 kg</td>
+<td>3.98 kg</td>
+<td>+1.07 kg</td>
 </tr>
 <tr>
 <td>0.50</td>
-<td>4.26 kg</td>
-<td>+0.79 kg</td>
+<td>3.58 kg</td>
+<td>+1.47 kg</td>
 </tr>
 </tbody>
-</table></div></div></div><div class="fila"><div class="res"><h4>4. Cuánto puede pesar la estructura como máximo</h4>
-<p>Con $\zeta$ = 0.40 el cohete <strong>no cabe en el presupuesto</strong>. La pregunta siguiente es: ¿cuánto tendría que pesar la estructura para que sí quepa?</p>
-<p>Para que quepa, el motor debe tener al menos la fracción mínima de la misión común, $\zeta_{min}$ = 0.422. Expresado como masa, la estructura no puede superar:</p>
-<p>$$m_{estr,max} = m_0 - m_{resto} - m_p = 10 - 4.95 - 2.129 = 2.92\ \text{kg}$$</p>
+</table></div>
+<blockquote>
+<p>En el extremo bajo del rango (0.35) el cohete se pasaría por 70 g. Por eso el valor de $\zeta$ debe confirmarse en la etapa de carcasa.</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>4. Cuánto puede pesar la estructura como máximo</h4>
+<p>Con $\zeta$ = 0.40 el cohete <strong>cabe en el presupuesto</strong>. La pregunta siguiente es: ¿cuánto podría llegar a pesar la estructura sin pasarse?</p>
+<p>El motor debe tener al menos la fracción mínima de la misión común, $\zeta_{min}$ = 0.355. Expresado como masa, la estructura no puede superar:</p>
+<p>$$m_{estr,max} = m_0 - m_{resto} - m_p = 10 - 4.95 - 1.792 = 3.26\ \text{kg}$$</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -484,27 +497,28 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>Estructura del motor</td>
-<td>3.19 kg</td>
-<td><strong>2.92 kg</strong></td>
+<td>2.69 kg</td>
+<td><strong>3.26 kg</strong></td>
 </tr>
 <tr>
 <td>Diferencia</td>
 <td></td>
-<td>0.27 kg de más</td>
+<td>0.57 kg de holgura</td>
 </tr>
 </tbody>
 </table></div>
-<p>Esos 0.27 kg son exactamente el exceso del bloque 3: si la estructura pesara 2.92 kg en vez de 3.19 kg, el cohete pesaría justo 10 kg.</p></div><div class="nota"><h4>S6.2 · Requisito para la etapa de carcasa</h4>
-<p>Este resultado <strong>no descarta el acero</strong>. Deja un objetivo concreto:</p>
+<p>Esos 0.57 kg son exactamente el margen del bloque 3: si la estructura pesara 3.26 kg en vez de 2.69 kg, el cohete pesaría justo 10 kg.</p></div><div class="nota"><h4>S6.2 · Requisito para la etapa de carcasa</h4>
+<p>Con el fuselaje de 100 mm el acero <strong>sí cabe</strong>. Deja un objetivo concreto:</p>
 <blockquote>
-<p>La estructura del motor debe pesar <strong>2.92 kg o menos</strong>.</p>
+<p>La estructura del motor debe pesar <strong>3.26 kg o menos</strong>.</p>
 </blockquote>
-<p><strong>Si no se logra, hay tres salidas:</strong></p>
+<p><strong>Por qué cambió respecto de la versión de 150 mm:</strong> con el fuselaje más delgado el arrastre es menor, el motor necesita menos impulso y menos propelente (1.792 kg en vez de 2.129 kg), y queda más masa para la estructura.</p>
+<p><strong>Si la carcasa pesa más de lo previsto, hay tres salidas:</strong></p>
 <ol>
 <li>Aligerar el resto del cohete (fuselaje, aletas, recuperación).</li>
 <li>Aceptar un apogeo menor que 1000 m.</li>
 <li>Cambiar a un material más liviano (ejemplo 2: aluminio).</li>
-</ol></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>no cierra</strong> (sobran 0.27 kg). La estructura del motor debe pesar <strong>2.92 kg o menos</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el material ya dejó su requisito. Los pasos 8 a 12 diseñan la geometría del grano, que no depende del material.</p></div></div></article><article class="paso" id="paso-8"><div class="paso-cab"><div class="eyebrow">Paso 8</div><h2>Geometría de un segmento BATES</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se describe un segmento BATES y cómo cambia su forma mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones del paso 8 de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las ecuaciones del área que quema, del volumen y del alma, en función de las medidas del grano.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
+</ol></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (sobran 0.57 kg). La estructura del motor debe pesar <strong>3.26 kg o menos</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el material ya dejó su requisito. Los pasos 8 a 12 diseñan la geometría del grano, que no depende del material.</p></div></div></article><article class="paso" id="paso-8"><div class="paso-cab"><div class="eyebrow">Paso 8</div><h2>Geometría de un segmento BATES</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se describe un segmento BATES y cómo cambia su forma mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones del paso 8 de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las ecuaciones del área que quema, del volumen y del alma, en función de las medidas del grano.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -632,7 +646,7 @@ td strong { color: var(--acento); }
 <p><strong>Qué pasa en realidad.</strong> El área no queda perfectamente constante: sube un poco en el medio de la combustión y vuelve a bajar.</p>
 <blockquote>
 <p>Cuánto varía se calcula en el paso 11, con las medidas finales.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$L_0 = (3D + d_0)/2$.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>solo faltan $D$ y $d_0$. El paso 10 obtiene la primera condición sobre ellos: el alma que exige el tiempo de combustión.</p></div></div></article><article class="paso" id="paso-10"><div class="paso-cab"><div class="eyebrow">Paso 10</div><h2>Alma requerida por el tiempo de combustión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué espesor de propelente debe tener el grano para quemarse justo en el tiempo que exige la misión?</p><p class="viene"><strong>Viene de:</strong> $t_{b,dis}$ = 1.36 s (misión común, paso 5) y la ley de Vieille del KNSB (misión común, propelente).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el alma $w$ que deben cumplir todas las opciones de geometría.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$L_0 = (3D + d_0)/2$.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>solo faltan $D$ y $d_0$. El paso 10 obtiene la primera condición sobre ellos: el alma que exige el tiempo de combustión.</p></div></div></article><article class="paso" id="paso-10"><div class="paso-cab"><div class="eyebrow">Paso 10</div><h2>Alma requerida por el tiempo de combustión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué espesor de propelente debe tener el grano para quemarse justo en el tiempo que exige la misión?</p><p class="viene"><strong>Viene de:</strong> $t_{b,dis}$ = 1.14 s (misión común, paso 5) y la ley de Vieille del KNSB (misión común, propelente).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el alma $w$ que deben cumplir todas las opciones de geometría.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -676,15 +690,15 @@ td strong { color: var(--acento); }
 <p>El tiempo <strong>ya está decidido</strong>. La cadena es:</p>
 <ol>
 <li>Para salir del riel a 30 m/s hace falta un empuje de 1600 N (misión común, paso 3).</li>
-<li>Con ese empuje, el impulso de 2172 N·s se entrega en 1.36 s (misión común, paso 5).</li>
-<li>Entonces el grano debe quemarse en 1.36 s, y lo que queda por decidir es su espesor:</li>
+<li>Con ese empuje, el impulso de 1828 N·s se entrega en 1.14 s (misión común, paso 5).</li>
+<li>Entonces el grano debe quemarse en 1.14 s, y lo que queda por decidir es su espesor:</li>
 </ol>
 <p>$$\boxed{w = r \cdot t_{b,dis}}$$</p>
 <h4>3. Velocidad de regresión</h4>
 <p>Con la ley de Vieille del KNSB a 2.5 MPa, dentro de la meseta:</p>
 <p>$$r = a\,P^{\,n} = 7.852 \times 2.5^{-0.013} = 7.76\ \text{mm/s}$$</p>
 <h4>4. Cálculo</h4>
-<p>$$w = 7.76\ \tfrac{\text{mm}}{\text{s}} \times 1.36\ \text{s} = 10.53\ \text{mm}$$</p>
+<p>$$w = 7.76\ \tfrac{\text{mm}}{\text{s}} \times 1.142\ \text{s} = 8.86\ \text{mm}$$</p>
 <p>Unidades: (mm/s) × s = mm.</p></div><div class="nota"><h4>S10.1 · El motor trabaja dentro de la meseta</h4>
 <p><strong>Qué se supone.</strong> Una presión de cámara de 2.5 MPa, dentro de la meseta del KNSB (1.5 a 3.8 MPa).</p>
 <p><strong>Por qué se acepta.</strong> La presión real todavía no se conoce: depende del área de quemado y de la garganta de la tobera. En la meseta, la velocidad de regresión casi no cambia con la presión.</p>
@@ -702,17 +716,17 @@ td strong { color: var(--acento); }
 <tr>
 <td>1.5 MPa</td>
 <td>7.72 mm/s</td>
-<td>10.47 mm</td>
+<td>8.81 mm</td>
 </tr>
 <tr>
 <td><strong>2.5 MPa</strong></td>
 <td><strong>7.76 mm/s</strong></td>
-<td><strong>10.53 mm</strong></td>
+<td><strong>8.86 mm</strong></td>
 </tr>
 <tr>
 <td>3.79 MPa</td>
 <td>7.72 mm/s</td>
-<td>10.47 mm</td>
+<td>8.82 mm</td>
 </tr>
 </tbody>
 </table></div>
@@ -721,19 +735,19 @@ td strong { color: var(--acento); }
 </blockquote>
 <p>A 1.5 MPa se usa el tramo anterior de la tabla de Vieille ($a$ = 8.763, $n$ = −0.314), que da casi lo mismo.</p>
 <p><strong>Qué pasa si no se cumple.</strong> Si la presión sale de la meseta, $r$ cambia mucho y el tiempo de combustión también. El modelo de cámara debe comprobarlo.</p></div></div><div class="fila"><div class="res"><h4>5. Consecuencia para la forma del grano</h4>
-<p>Hay que acomodar <strong>1217 cm³</strong> de propelente con solo <strong>10.5 mm</strong> de espesor. Es como envolver mucho volumen en una capa delgada.</p>
+<p>Hay que acomodar <strong>1025 cm³</strong> de propelente con solo <strong>8.9 mm</strong> de espesor. Es como envolver mucho volumen en una capa delgada.</p>
 <p>Por eso el grano tiene que ser:</p>
 <ul>
 <li>un <strong>tubo de pared delgada</strong>, con un núcleo grande,</li>
 <li>repartido en <strong>varios segmentos</strong>.</li>
-</ul></div><div class="nota"><h4>S10.2 · Por qué el diseño anterior ya no sirve</h4>
-<p>En la versión anterior de este ejemplo, el BATES tenía 16.7 mm de alma.</p>
+</ul></div><div class="nota"><h4>S10.2 · Comparación con las versiones anteriores</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th></th>
-<th>Diseño anterior</th>
-<th>Requisito actual</th>
+<th>Primera versión</th>
+<th>Versión de 150 mm</th>
+<th>Versión actual (100 mm)</th>
 </tr>
 </thead>
 <tbody>
@@ -741,20 +755,23 @@ td strong { color: var(--acento); }
 <td>Alma</td>
 <td>16.7 mm</td>
 <td>10.5 mm</td>
+<td><strong>8.9 mm</strong></td>
 </tr>
 <tr>
 <td>Tiempo de combustión</td>
-<td>16.7 / 7.76 = 2.15 s</td>
+<td>2.15 s</td>
 <td>1.36 s</td>
+<td><strong>1.14 s</strong></td>
 </tr>
 <tr>
 <td>Empuje medio aproximado</td>
 <td>≈ 1000 N</td>
 <td>1600 N</td>
+<td><strong>1600 N</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Con ≈ 1000 N el cohete no sale del riel a 30 m/s.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>el grano debe tener un alma de <strong>w = 10.5 mm</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 11 combina el alma con el volumen de propelente para elegir el núcleo, el diámetro y el número de segmentos.</p></div></div></article><article class="paso" id="paso-11"><div class="paso-cab"><div class="eyebrow">Paso 11</div><h2>Núcleo, diámetro y número de segmentos</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué combinación de diámetro, núcleo y número de segmentos tiene un alma de 10.5 mm y suma 1217 cm³ de propelente?</p><p class="viene"><strong>Viene de:</strong> $w$ = 10.53 mm (paso 10), $L_0 = (3D + d_0)/2$ (paso 9), la ecuación de $V_{seg}$ (paso 8) y $V_p$ = 1217 cm³ (misión común, paso 7).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas finales del grano y sus comprobaciones.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Del tamaño del núcleo al diámetro</h4>
+<p>La primera versión no salía del riel a 30 m/s. Con 100 mm el motor necesita menos impulso con el mismo empuje, así que quema menos tiempo y el alma es más delgada.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>el grano debe tener un alma de <strong>w = 8.86 mm</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 11 combina el alma con el volumen de propelente para elegir el núcleo, el diámetro y el número de segmentos.</p></div></div></article><article class="paso" id="paso-11"><div class="paso-cab"><div class="eyebrow">Paso 11</div><h2>Núcleo, diámetro y número de segmentos</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué combinación de diámetro, núcleo y número de segmentos tiene un alma de 8.86 mm, suma 1025 cm³ de propelente y cabe en el fuselaje de 100 mm?</p><p class="viene"><strong>Viene de:</strong> $w$ = 8.86 mm (paso 10), $L_0 = (3D + d_0)/2$ (paso 9), la ecuación de $V_{seg}$ (paso 8), $V_p$ = 1025 cm³ (misión común, paso 7) y $D_{cohete}$ = 100 mm (misión común, paso 1).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas finales del grano y sus comprobaciones.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Del tamaño del núcleo al diámetro</h4>
 <p>Si el núcleo es una fracción $k$ del diámetro, $d_0 = k\,D$, el alma queda:</p>
 <p>$$w = \frac{D - k\,D}{2} = \frac{D\,(1 - k)}{2}$$</p>
 <p>Despejando el diámetro:</p>
@@ -767,15 +784,15 @@ td strong { color: var(--acento); }
 <p>Es el volumen total dividido entre el volumen de cada segmento (ruta B de <a href="../docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>):</p>
 <p>$$N = \frac{V_p}{V_{seg}}$$</p></div><div class="nota"><h4>S11.1 · Cambia el orden del cálculo respecto de docs/01</h4>
 <p><strong>Qué cambia.</strong> En <code>docs/01</code> se elegían $k$ y $N$, y el diámetro salía de la fórmula de raíz cúbica.</p>
-<p><strong>Por qué.</strong> Aquí el alma ya está fijada por el tiempo de combustión (paso 10). Entonces se elige $k$, el diámetro sale del alma y el número de segmentos sale del volumen.</p></div></div><div class="fila"><div class="res"><h4>3. Tabla de opciones</h4>
-<p>Se evalúan las ecuaciones anteriores para varios valores de $k$, siempre con $w$ = 10.53 mm.</p>
+<p><strong>Por qué.</strong> Aquí el alma ya está fijada por el tiempo de combustión (paso 10). Entonces se elige $k$, el diámetro sale del alma y el número de segmentos sale del volumen.</p></div></div><div class="fila"><div class="res"><h4>3. Tabla de opciones según el núcleo</h4>
+<p>Se evalúan las ecuaciones anteriores para varios valores de $k$, siempre con $w$ = 8.86 mm.</p>
 <p><strong>Ejemplo de una fila</strong> ($k$ = 0.70):</p>
 <ul>
-<li>$D = 2 \times 10.53 / (1 - 0.70) = 70.2$ mm</li>
-<li>$d_0 = 0.70 \times 70.2 = 49.1$ mm</li>
-<li>$L_0 = (3 \times 70.2 + 49.1)/2 = 129.9$ mm</li>
-<li>$V_{seg} = \frac{\pi}{4}(70.2^2 - 49.1^2)(129.9) = 256$ cm³</li>
-<li>$N = 1217 / 256 = 4.75$, que se redondea a 5</li>
+<li>$D = 2 \times 8.86 / (1 - 0.70) = 59.1$ mm</li>
+<li>$d_0 = 0.70 \times 59.1 = 41.4$ mm</li>
+<li>$L_0 = (3 \times 59.1 + 41.4)/2 = 109.3$ mm</li>
+<li>$V_{seg} = \frac{\pi}{4}(59.1^2 - 41.4^2)(109.3) = 153$ cm³</li>
+<li>$N = 1025 / 153 = 6.7$, que se redondea a 7</li>
 </ul>
 <div class="tabla"><table>
 <thead>
@@ -792,64 +809,139 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>0.50</td>
-<td>42.1 mm</td>
-<td>21.1 mm</td>
-<td>73.7 mm</td>
-<td>77 cm³</td>
-<td>15.8 → 16</td>
-<td>1209 mm</td>
+<td>35.5 mm</td>
+<td>17.7 mm</td>
+<td>62.0 mm</td>
+<td>46 cm³</td>
+<td>22.3 → 23</td>
+<td>1471 mm</td>
 </tr>
 <tr>
 <td>0.60</td>
-<td>52.7 mm</td>
-<td>31.6 mm</td>
-<td>94.8 mm</td>
-<td>132 cm³</td>
-<td>9.2 → 10</td>
-<td>966 mm</td>
+<td>44.3 mm</td>
+<td>26.6 mm</td>
+<td>79.8 mm</td>
+<td>79 cm³</td>
+<td>13.0 → 14</td>
+<td>1143 mm</td>
 </tr>
 <tr>
 <td>0.65</td>
-<td>60.2 mm</td>
-<td>39.1 mm</td>
-<td>109.8 mm</td>
-<td>180 cm³</td>
-<td>6.8 → 7</td>
-<td>781 mm</td>
+<td>50.7 mm</td>
+<td>32.9 mm</td>
+<td>92.4 mm</td>
+<td>108 cm³</td>
+<td>9.5 → 10</td>
+<td>942 mm</td>
 </tr>
 <tr>
-<td><strong>0.70</strong></td>
-<td><strong>70.2 mm</strong></td>
-<td><strong>49.1 mm</strong></td>
-<td><strong>129.9 mm</strong></td>
-<td><strong>256 cm³</strong></td>
-<td><strong>4.8 → 5</strong></td>
-<td><strong>657 mm</strong></td>
+<td>0.70</td>
+<td>59.1 mm</td>
+<td>41.4 mm</td>
+<td>109.3 mm</td>
+<td>153 cm³</td>
+<td>6.7 → 7</td>
+<td>777 mm</td>
 </tr>
 <tr>
 <td>0.75</td>
-<td>84.2 mm</td>
-<td>63.2 mm</td>
-<td>158.0 mm</td>
-<td>385 cm³</td>
-<td>3.2 → 4</td>
-<td>638 mm</td>
+<td>70.9 mm</td>
+<td>53.2 mm</td>
+<td>133.0 mm</td>
+<td>230 cm³</td>
+<td>4.5 → 5</td>
+<td>673 mm</td>
 </tr>
 </tbody>
-</table></div></div><div class="nota"><h4>S11.2 · Cómo se elige $k$</h4>
+</table></div></div><div class="nota"><h4>S11.2 · Qué muestra la tabla</h4>
 <p><strong>Por qué estos valores.</strong> Se recorre el rango en que un BATES es práctico, de 0.50 a 0.75.</p>
-<p><strong>Qué muestra la tabla:</strong></p>
 <ul>
-<li><strong>Núcleo chico ($k$ ≤ 0.60):</strong> con un alma tan delgada salen de 10 a 16 segmentos y más de 1 m de grano. Es difícil de fabricar y de cargar.</li>
-<li><strong>Núcleo muy grande ($k$ = 0.75):</strong> pocos segmentos, pero un diámetro de 84 mm. Además, con 4 segmentos enteros sobra un 27 % de propelente.</li>
-<li><strong>$k$ ≈ 0.70:</strong> 5 segmentos de unos 70 mm.</li>
+<li><strong>Núcleo chico ($k$ ≤ 0.65):</strong> con un alma tan delgada salen de 10 a 23 segmentos y casi 1 m de grano o más.</li>
+<li><strong>Un motor de 54 mm</strong> (diámetro típico de clase K según Tripoli) tendría un grano de ~51 mm: cerca de la fila $k$ = 0.65, con unos <strong>10 segmentos y 0.94 m</strong> de grano. Con este tiempo de combustión, el BATES de 54 mm resulta muy largo.</li>
+<li><strong>Núcleo grande ($k$ ≥ 0.70):</strong> entre 5 y 7 segmentos, con diámetros de 59 a 71 mm.</li>
 </ul>
 <blockquote>
-<p>Se elige <strong>$k$ ≈ 0.70</strong>: es el mejor compromiso entre número de piezas, diámetro y largo.</p>
-</blockquote></div></div><div class="fila"><div class="res"><h4>4. Ajuste fino a exactamente 5 segmentos</h4>
-<p>Con $k$ = 0.70 salen 4.75 segmentos. Si se usan 5 enteros sin cambiar nada, sobra un 5 % de propelente. Por eso se ajusta $k$ para que <strong>5 segmentos sumen exactamente $V_p$</strong>:</p>
-<p>$$5 \cdot V_{seg}(k) = V_p$$</p>
+<p>El número de segmentos se decide en la tabla siguiente, ajustando $k$ para que cada $N$ entero dé exactamente $V_p$.</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>4. Tabla de opciones según el número de segmentos</h4>
+<p>Para cada número entero de segmentos se busca el $k$ con el que $N$ segmentos suman exactamente $V_p$:</p>
+<p>$$N \cdot V_{seg}(k) = V_p$$</p>
 <p>Esta ecuación no se despeja a mano: se resolvió por tanteo (bisección) con el script.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$N$</th>
+<th>$k$</th>
+<th>$D$</th>
+<th>$D_{int}$ del tubo</th>
+<th>Largo de granos</th>
+<th>Variación de $A_b$</th>
+<th>$G$</th>
+<th>Carga volumétrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>0.791</td>
+<td>85.0 mm</td>
+<td>87.5 mm</td>
+<td>487 mm</td>
+<td>1.0 %</td>
+<td>443 kg/m²s</td>
+<td>37 %</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.762</td>
+<td>74.5 mm</td>
+<td>77.0 mm</td>
+<td>567 mm</td>
+<td>1.3 %</td>
+<td>622 kg/m²s</td>
+<td>41 %</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>0.737</strong></td>
+<td><strong>67.4 mm</strong></td>
+<td><strong>69.9 mm</strong></td>
+<td><strong>637 mm</strong></td>
+<td><strong>1.6 %</strong></td>
+<td><strong>816 kg/m²s</strong></td>
+<td><strong>45 %</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.714</td>
+<td>62.1 mm</td>
+<td>64.6 mm</td>
+<td>702 mm</td>
+<td>1.9 %</td>
+<td>1022 kg/m²s</td>
+<td>48 %</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.694</td>
+<td>58.0 mm</td>
+<td>60.5 mm</td>
+<td>761 mm</td>
+<td>2.3 %</td>
+<td>1243 kg/m²s</td>
+<td>51 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>$D_{int}$ y el largo de granos se calculan como en el paso 12. $G$ es el flujo másico de S11.5.</p></div><div class="nota"><h4>S11.3 · Cómo se elige el número de segmentos</h4>
+<p><strong>Qué se compara:</strong></p>
+<ul>
+<li><strong>Que quepa en el fuselaje.</strong> El fuselaje de 100 mm tiene un diámetro interior de ~97 mm (con 1.5 mm de pared, supuesto). El tubo del motor suma su pared (unos 3 mm por lado, supuesto hasta la etapa de carcasa) y necesita espacio para el soporte. Con 3 segmentos el tubo queda en ~94 mm por fuera: <strong>no deja espacio</strong>. Con 4, ~83 mm: justo.</li>
+<li><strong>Que el gas no vaya demasiado rápido.</strong> Con 7 segmentos, $G$ se acerca al límite de 1400 kg/m²s.</li>
+<li><strong>Que no sea demasiado largo.</strong> Más segmentos dan más largo y más piezas.</li>
+</ul>
+<blockquote>
+<p>Se elige <strong>N = 5</strong>: el tubo queda en ~76 mm por fuera (un motor de la clase de 75 mm, típica de clase K según Tripoli), con holgura en el fuselaje, $G$ lejos del límite y un largo intermedio.</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>5. Medidas elegidas</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -862,22 +954,22 @@ td strong { color: var(--acento); }
 <tr>
 <td>Fracción de núcleo</td>
 <td>$k$</td>
-<td>0.693</td>
+<td>0.737</td>
 </tr>
 <tr>
 <td>Diámetro del grano</td>
 <td>$D$</td>
-<td><strong>68.6 mm</strong></td>
+<td><strong>67.4 mm</strong></td>
 </tr>
 <tr>
 <td>Diámetro del núcleo</td>
 <td>$d_0$</td>
-<td><strong>47.6 mm</strong></td>
+<td><strong>49.6 mm</strong></td>
 </tr>
 <tr>
 <td>Largo de cada segmento</td>
 <td>$L_0$</td>
-<td><strong>126.7 mm</strong></td>
+<td><strong>125.8 mm</strong></td>
 </tr>
 <tr>
 <td>Número de segmentos</td>
@@ -887,11 +979,11 @@ td strong { color: var(--acento); }
 <tr>
 <td>Volumen total</td>
 <td>$N \cdot V_{seg}$</td>
-<td>1217 cm³</td>
+<td>1025 cm³</td>
 </tr>
 </tbody>
 </table></div>
-<h4>5. Comprobaciones</h4>
+<h4>6. Comprobaciones</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -903,27 +995,27 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>Alma</td>
-<td>$(68.6 - 47.6)/2$</td>
-<td>10.5 mm ✓</td>
+<td>$(67.35 - 49.62)/2$</td>
+<td>8.86 mm ✓</td>
 </tr>
 <tr>
 <td>Tiempo de combustión</td>
-<td>$10.53 / 7.76$</td>
-<td>1.36 s ✓</td>
+<td>$8.86 / 7.76$</td>
+<td>1.14 s ✓</td>
 </tr>
 <tr>
 <td>Termina por el alma (S8.3)</td>
-<td>$L_0/2 = 63.4$ mm $\gt  w$</td>
+<td>$L_0/2 = 62.9$ mm $\gt  w$</td>
 <td>✓</td>
 </tr>
 </tbody>
-</table></div></div><div class="nota"><h4>S11.3 · El ajuste es numérico, no una simulación</h4>
+</table></div></div><div class="nota"><h4>S11.4 · El ajuste es numérico, no una simulación</h4>
 <p><strong>Qué se hizo.</strong> La bisección solo busca el $k$ que cumple una ecuación escrita: prueba un valor, revisa si sobra o falta volumen y corrige.</p>
-<p><strong>Cómo comprobarlo a mano.</strong> Con $D$ = 68.62 mm, $d_0$ = 47.56 mm y $L_0$ = 126.70 mm:</p>
-<p>$$V_{seg} = \frac{\pi}{4}\left(68.62^2 - 47.56^2\right)(126.70) = 243.5\ \text{cm}^3$$</p>
+<p><strong>Cómo comprobarlo a mano.</strong> Con $D$ = 67.35 mm, $d_0$ = 49.62 mm y $L_0$ = 125.84 mm:</p>
+<p>$$V_{seg} = \frac{\pi}{4}\left(67.35^2 - 49.62^2\right)(125.84) = 205.0\ \text{cm}^3$$</p>
 <blockquote>
-<p>$5 \times 243.5 = 1217$ cm³ ✓</p>
-</blockquote></div></div><div class="fila"><div class="res"><h4>6. Curva del área de quemado</h4>
+<p>$5 \times 205.0 = 1025$ cm³ ✓</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>7. Curva del área de quemado</h4>
 <p>Se evalúa la ecuación del paso 8 con las medidas finales, en 7 puntos desde el encendido hasta el final del alma:</p>
 <div class="tabla"><table>
 <thead>
@@ -935,40 +1027,40 @@ td strong { color: var(--acento); }
 <tbody>
 <tr>
 <td>0 mm</td>
-<td>113 864 mm²</td>
+<td>114 372 mm²</td>
 </tr>
 <tr>
-<td>1.76 mm</td>
-<td>115 316 mm²</td>
+<td>1.48 mm</td>
+<td>115 401 mm²</td>
 </tr>
 <tr>
-<td>3.51 mm</td>
-<td>116 187 mm²</td>
+<td>2.95 mm</td>
+<td>116 018 mm²</td>
 </tr>
 <tr>
-<td>5.27 mm</td>
-<td><strong>116 477 mm²</strong> (máxima)</td>
+<td>4.43 mm</td>
+<td><strong>116 223 mm²</strong> (máxima)</td>
 </tr>
 <tr>
-<td>7.02 mm</td>
-<td>116 187 mm²</td>
+<td>5.91 mm</td>
+<td>116 018 mm²</td>
 </tr>
 <tr>
-<td>8.78 mm</td>
-<td>115 316 mm²</td>
+<td>7.39 mm</td>
+<td>115 401 mm²</td>
 </tr>
 <tr>
-<td>10.53 mm</td>
-<td>113 864 mm²</td>
+<td>8.86 mm</td>
+<td>114 372 mm²</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Qué muestra:</strong></p>
 <ul>
 <li>Empieza y termina con la misma área, como exige el paso 9.</li>
-<li>Variación máxima: $(116\,477 - 113\,864)/113\,864$ = <strong>2.3 %</strong>. El grano es casi neutro.</li>
+<li>Variación máxima: $(116\,223 - 114\,372)/114\,372$ = <strong>1.6 %</strong>. El grano es casi neutro.</li>
 </ul>
-<h4>7. Control cruzado del propelente quemado por segundo</h4>
+<h4>8. Control cruzado del propelente quemado por segundo</h4>
 <p>Se calcula el gasto másico de dos maneras independientes:</p>
 <div class="tabla"><table>
 <thead>
@@ -986,20 +1078,21 @@ td strong { color: var(--acento); }
 </tr>
 <tr>
 <td>Por la misión</td>
-<td>$m_p / t_b = 2.129 / 1.357$</td>
+<td>$m_p / t_b = 1.792 / 1.142$</td>
 <td>1.569 kg/s</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
 <p>Los dos caminos coinciden: la geometría es coherente con la misión.</p>
-</blockquote></div><div class="nota"><h4>S11.4 · Flujo másico en el núcleo (preliminar)</h4>
+</blockquote></div><div class="nota"><h4>S11.5 · Flujo másico en el núcleo (preliminar)</h4>
 <p><strong>Qué se revisa.</strong> Todo el gas de los 5 segmentos sale por el núcleo del último. Si va muy rápido, aparece combustión erosiva (S8.1). Se mide con el flujo másico: kilos de gas por segundo y por metro cuadrado de núcleo.</p>
-<p>$$G = \frac{\rho_p\,r\,A_{b,max}}{\frac{\pi}{4}d_0^2} = \frac{1749 \times 0.00776 \times 0.1165}{0.001776} \approx 890\ \text{kg/m}^2\text{s}$$</p>
+<p>$$G = \frac{\rho_p\,r\,A_{b,max}}{\frac{\pi}{4}d_0^2} = \frac{1749 \times 0.00776 \times 0.1162}{0.001934} \approx 816\ \text{kg/m}^2\text{s}$$</p>
 <blockquote>
-<p><strong>890 &lt; 1400 kg/m²s</strong> (límite práctico): cumple con holgura, gracias al núcleo grande.</p>
+<p><strong>816 &lt; 1400 kg/m²s</strong> (límite práctico): cumple con holgura, gracias al núcleo grande.</p>
 </blockquote>
-<p><strong>Qué se supone.</strong> La velocidad de regresión de la meseta. Por eso el resultado es preliminar y se confirma con el modelo de cámara.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p><strong>5 segmentos</strong> de $D$ = <strong>68.6 mm</strong>, $d_0$ = <strong>47.6 mm</strong> y $L_0$ = <strong>126.7 mm</strong>. Alma de 10.5 mm, variación de área de 2.3 % y flujo másico de 890 kg/m²s.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 12 calcula las medidas interiores del tubo que debe alojar los 5 segmentos.</p></div></div></article><article class="paso" id="paso-12"><div class="paso-cab"><div class="eyebrow">Paso 12</div><h2>Dimensiones del tubo del motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué diámetro interior y qué largo debe tener el tubo de la carcasa?</p><p class="viene"><strong>Viene de:</strong> $D$, $L_0$ y $N$ (paso 11).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas interiores mínimas del tubo y la carga volumétrica.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
+<p><strong>Qué se supone.</strong> La velocidad de regresión de la meseta. Por eso el resultado es preliminar y se confirma con el modelo de cámara.</p>
+<p><strong>Por qué el área es casi la misma que con 150 mm.</strong> El gas que se produce por segundo lo fija la misión: $\dot m = \bar F/(I_{sp}\,g_0)$ = 1.569 kg/s, con el mismo empuje y el mismo propelente. Como $\dot m = \rho_p\,r\,A_b$, el área de quemado también queda fija, en ~115 600 mm².</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p><strong>5 segmentos</strong> de $D$ = <strong>67.4 mm</strong>, $d_0$ = <strong>49.6 mm</strong> y $L_0$ = <strong>125.8 mm</strong>. Alma de 8.86 mm, variación de área de 1.6 % y flujo másico de 816 kg/m²s.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 12 calcula las medidas interiores del tubo que debe alojar los 5 segmentos.</p></div></div></article><article class="paso" id="paso-12"><div class="paso-cab"><div class="eyebrow">Paso 12</div><h2>Dimensiones del tubo del motor</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué diámetro interior y qué largo debe tener el tubo de la carcasa?</p><p class="viene"><strong>Viene de:</strong> $D$, $L_0$ y $N$ (paso 11).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas interiores mínimas del tubo y la carga volumétrica.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1037,14 +1130,14 @@ td strong { color: var(--acento); }
 </tbody>
 </table></div></div><div class="nota sin"><p class="vacia"><em>Fila de definiciones: no hay suposiciones.</em></p></div></div><div class="fila"><div class="res"><h4>1. Diámetro interior</h4>
 <p>Al diámetro del grano se suman el liner y la holgura, una vez por cada lado:</p>
-<p>$$D_{int} = D + 2\,e_{liner} + 2\,\delta = 68.6 + 2(1.0) + 2(0.25) = 71.1\ \text{mm}$$</p>
+<p>$$D_{int} = D + 2\,e_{liner} + 2\,\delta = 67.35 + 2(1.0) + 2(0.25) = 69.9\ \text{mm}$$</p>
 <h4>2. Largo de los granos</h4>
 <p>Cinco segmentos con cuatro separaciones entre ellos:</p>
-<p>$$L_{granos} = N\,L_0 + (N - 1)\,s = 5(126.7) + 4(2) = 642\ \text{mm}$$</p>
+<p>$$L_{granos} = N\,L_0 + (N - 1)\,s = 5(125.84) + 4(2) = 637\ \text{mm}$$</p>
 <p>A este largo se suman las tapas y la tobera, que se diseñan en la etapa de carcasa.</p>
 <h4>3. Carga volumétrica</h4>
 <p>Indica qué parte del espacio interior ocupa el propelente:</p>
-<p>$$\frac{V_p}{\frac{\pi}{4}D^2 L_{granos}} = \frac{1217\ \text{cm}^3}{\frac{\pi}{4}(6.86)^2(64.2)\ \text{cm}^3} \approx 51\ \%$$</p></div><div class="nota"><h4>S12.1 · Liner, holgura y separación</h4>
+<p>$$\frac{V_p}{\frac{\pi}{4}D^2 L_{granos}} = \frac{1025\ \text{cm}^3}{\frac{\pi}{4}(6.735)^2(63.7)\ \text{cm}^3} \approx 45\ \%$$</p></div><div class="nota"><h4>S12.1 · Liner, holgura y separación</h4>
 <p><strong>Qué se supone.</strong></p>
 <div class="tabla"><table>
 <thead>
@@ -1070,87 +1163,106 @@ td strong { color: var(--acento); }
 </table></div>
 <p><strong>Por qué se acepta.</strong> Son valores típicos de motores amateur de este tamaño. Se ajustan cuando se elijan el liner y el tubo comercial.</p>
 <h4>S12.2 · La carga volumétrica es baja</h4>
-<p>Un BATES suele tener entre 70 y 80 %. Este tiene <strong>51 %</strong>: es el precio del alma delgada, porque el núcleo grande deja mucho espacio vacío.</p>
+<p>Un BATES suele tener entre 70 y 80 %. Este tiene <strong>45 %</strong>: es el precio del alma delgada, porque el núcleo grande deja mucho espacio vacío.</p>
 <ul>
-<li><strong>Desventaja:</strong> el tubo es más largo y pesado. Con acero, eso aprieta aún más el presupuesto de masa del paso 6.</li>
-<li><strong>Ventaja:</strong> el núcleo grande mantiene bajo el flujo másico (S11.4).</li>
-</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tubo de <strong>71.1 mm</strong> de diámetro interior como mínimo y <strong>642 mm</strong> de largo de granos, más tapas y tobera.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la geometría. El siguiente paso es el modelo de cámara: presión, garganta de la tobera y espesor de la carcasa.</p></div></div></article><section class="resumen" id="resumen-del-ejemplo"><h2>Resumen del ejemplo</h2><p>Grano BATES y carcasa de acero AISI 304. Todos los valores salen de fórmulas escritas en los pasos; ninguno es simulado.</p>
+<li><strong>Desventaja:</strong> el tubo es más largo y pesado. Como referencia, el informe de diámetros del equipo da una mediana de 359 mm para motores comerciales K de 75 mm completos; aquí solo los granos miden 637 mm.</li>
+<li><strong>Ventaja:</strong> el núcleo grande mantiene bajo el flujo másico (S11.5).</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tubo de <strong>69.9 mm</strong> de diámetro interior como mínimo y <strong>637 mm</strong> de largo de granos, más tapas y tobera.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la geometría. El siguiente paso es el modelo de cámara: presión, garganta de la tobera y espesor de la carcasa.</p></div></div></article><section class="resumen" id="resumen-del-ejemplo"><h2>Resumen del ejemplo</h2><p>Grano BATES y carcasa de acero AISI 304, con el fuselaje de 100 mm. Todos los valores salen de fórmulas escritas en los pasos; los únicos simulados son los que llegan de la misión común.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>Magnitud</th>
-<th>Valor</th>
+<th>Versión de 150 mm</th>
+<th><strong>Versión actual (100 mm)</strong></th>
 <th>Paso</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Propelente</td>
+<td>2.129 kg</td>
+<td><strong>1.792 kg</strong></td>
+<td>Misión común</td>
+</tr>
+<tr>
 <td>Fracción de propelente supuesta</td>
+<td>$\zeta$ = 0.40</td>
 <td>$\zeta$ = 0.40</td>
 <td>6</td>
 </tr>
 <tr>
 <td>Margen de masa</td>
-<td><strong>−0.27 kg: no cierra</strong></td>
+<td>−0.27 kg: no cerraba</td>
+<td><strong>+0.57 kg: cierra</strong></td>
 <td>6</td>
 </tr>
 <tr>
 <td>Estructura máxima del motor</td>
 <td>2.92 kg</td>
+<td><strong>3.26 kg</strong></td>
 <td>6</td>
 </tr>
 <tr>
 <td>Alma requerida</td>
-<td>$w$ = 10.5 mm</td>
+<td>10.5 mm</td>
+<td><strong>8.86 mm</strong></td>
 <td>10</td>
 </tr>
 <tr>
 <td>Número de segmentos</td>
 <td>5</td>
+<td><strong>5</strong></td>
 <td>11</td>
 </tr>
 <tr>
 <td>Diámetro del grano y del núcleo</td>
-<td>68.6 mm y 47.6 mm</td>
+<td>68.6 y 47.6 mm</td>
+<td><strong>67.4 y 49.6 mm</strong></td>
 <td>11</td>
 </tr>
 <tr>
 <td>Largo de cada segmento</td>
 <td>126.7 mm</td>
+<td><strong>125.8 mm</strong></td>
 <td>11</td>
 </tr>
 <tr>
 <td>Variación del área de quemado</td>
 <td>2.3 %</td>
+<td><strong>1.6 %</strong></td>
 <td>11</td>
 </tr>
 <tr>
 <td>Flujo másico (preliminar)</td>
 <td>890 kg/m²s</td>
+<td><strong>816 kg/m²s</strong></td>
 <td>11</td>
 </tr>
 <tr>
 <td>Diámetro interior del tubo</td>
-<td>71.1 mm como mínimo</td>
+<td>71.1 mm</td>
+<td><strong>69.9 mm</strong></td>
 <td>12</td>
 </tr>
 <tr>
 <td>Largo de granos</td>
 <td>642 mm</td>
+<td><strong>637 mm</strong></td>
 <td>12</td>
 </tr>
 <tr>
 <td>Carga volumétrica</td>
 <td>51 %</td>
+<td><strong>45 %</strong></td>
 <td>12</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Pendiente para la etapa de carcasa:</strong></p>
 <ol>
-<li><strong>Modelo de cámara:</strong> calcular la presión y la garganta de la tobera. Debe confirmar que la presión queda dentro de la meseta (S10.1) y el flujo másico (S11.4).</li>
-<li><strong>Espesor de pared:</strong> con $\sigma_y$ = 205 MPa y un factor de seguridad de 1.5 a 2.</li>
-<li><strong>Masa real de la estructura:</strong> debe ser 2.92 kg o menos para que el cohete quepa en 10 kg.</li>
+<li><strong>Modelo de cámara:</strong> calcular la presión y la garganta de la tobera. Debe confirmar que la presión queda dentro de la meseta (S10.1) y el flujo másico (S11.5).</li>
+<li><strong>Espesor de pared:</strong> con $\sigma_y$ = 205 MPa y un factor de seguridad de 1.5 a 2. Debe confirmar que el tubo cabe en el fuselaje (S11.3).</li>
+<li><strong>Masa real de la estructura:</strong> debe ser 3.26 kg o menos para que el cohete quepa en 10 kg.</li>
 </ol></section><!-- Fragmento: constructor interactivo del grano BATES (ejemplo 1).
      scripts/md_a_html.py lo inserta en el lugar de la sección "Animación interactiva" del .md.
      Las ecuaciones son las de los pasos 8 a 12 del ejemplo 1. -->
@@ -1266,11 +1378,13 @@ td strong { color: var(--acento); }
 (function () {
   "use strict";
   // ---- datos fijos (misión común y propelente) ----
-  var VP = 1217.4;          // cm3, misión común paso 7
+  var VP = 1024.7;          // cm3, misión común paso 7 (100 mm)
   var RHO = 1749;           // kg/m3
-  var TB_MISION = 2172 / 1600;
+  var TB_MISION = 1828 / 1600;
   var E_LINER = 1.0, DELTA = 0.25, SEP = 2.0;   // mm
-  var D_FUS = 150;          // mm
+  var D_FUS = 100;          // mm, diámetro exterior del fuselaje
+  var D_FUS_INT = 97;       // mm, interior con 1.5 mm de pared (supuesto)
+  var PARED = 3;            // mm por lado, pared del tubo supuesta hasta la etapa de carcasa
   function rVieille(P) {    // mm/s, tabla de Nakka (misión común)
     var T = [[0.101, 0.807, 10.708, 0.625], [0.807, 1.503, 8.763, -0.314], [1.503, 3.792, 7.852, -0.013], [3.792, 7.033, 3.907, 0.535], [7.033, 10.67, 9.653, 0.064]];
     for (var i = 0; i < T.length; i++) if (P >= T[i][0] && P <= T[i][1]) return T[i][2] * Math.pow(P, T[i][3]);
@@ -1282,13 +1396,13 @@ td strong { color: var(--acento); }
     guiado: [
       ["tb", "Tiempo de combustión t_b", 0.8, 2.5, 0.01, TB_MISION, "s", 2, "Paso 10 · misión: " + TB_MISION.toFixed(2) + " s"],
       ["P", "Presión de cámara supuesta", 1.6, 3.7, 0.1, 2.5, "MPa", 1, "Paso 10 · meseta: 1.5 a 3.8 MPa"],
-      ["k", "Fracción de núcleo k = d₀/D", 0.4, 0.8, 0.001, 0.693, "", 3, "Paso 11 · ejemplo: 0.693"],
+      ["k", "Fracción de núcleo k = d₀/D", 0.4, 0.85, 0.001, 0.737, "", 3, "Paso 11 · ejemplo: 0.737"],
       ["N", "Número de segmentos N", 1, 16, 1, 5, "", 0, "Paso 11 · ejemplo: 5"]
     ],
     libre: [
-      ["D", "Diámetro del grano D", 30, 120, 0.5, 68.6, "mm", 1, "Paso 11 · ejemplo: 68.6 mm"],
-      ["d0", "Diámetro del núcleo d₀", 5, 100, 0.5, 47.6, "mm", 1, "Paso 11 · ejemplo: 47.6 mm"],
-      ["L0", "Largo de cada segmento L₀", 20, 250, 0.5, 126.7, "mm", 1, "Paso 9 · neutralidad: (3D + d₀)/2"],
+      ["D", "Diámetro del grano D", 30, 95, 0.5, 67.4, "mm", 1, "Paso 11 · ejemplo: 67.4 mm"],
+      ["d0", "Diámetro del núcleo d₀", 5, 90, 0.5, 49.6, "mm", 1, "Paso 11 · ejemplo: 49.6 mm"],
+      ["L0", "Largo de cada segmento L₀", 20, 250, 0.5, 125.8, "mm", 1, "Paso 9 · neutralidad: (3D + d₀)/2"],
       ["N", "Número de segmentos N", 1, 16, 1, 5, "", 0, "Paso 11 · ejemplo: 5"],
       ["P", "Presión de cámara supuesta", 1.6, 3.7, 0.1, 2.5, "MPa", 1, "Para el tiempo de combustión"]
     ]
@@ -1391,7 +1505,7 @@ td strong { color: var(--acento); }
       [G.Gflux <= 1400, "Flujo másico " + f(G.Gflux, 0) + " ≤ 1400 kg/m²s", "Flujo másico " + f(G.Gflux, 0) + " kg/m²s: riesgo de combustión erosiva"],
       [G.var <= 10, "Área casi neutra: varía " + f(G.var, 1) + " %", "El área varía " + f(G.var, 1) + " %: empuje poco parejo"],
       [G.N <= 8, G.N + " segmentos: cantidad manejable", G.N + " segmentos: demasiadas piezas para fabricar y cargar"],
-      [G.Dint + 10 < D_FUS, "El tubo (" + f(G.Dint, 0) + " mm) cabe en el fuselaje de 150 mm", "El tubo no cabe en el fuselaje de 150 mm"]
+      [G.Dint + 2 * PARED <= D_FUS_INT - 7, "El tubo (~" + f(G.Dint + 2 * PARED, 0) + " mm por fuera) cabe en el fuselaje de 100 mm con su soporte", "El tubo (~" + f(G.Dint + 2 * PARED, 0) + " mm por fuera) no deja espacio en el fuselaje de 100 mm (interior ≈ 97 mm)"]
     ];
     fallas = C.filter(function (c) { return !c[0]; });
     document.getElementById("gr-checks").innerHTML = C.map(function (c) {

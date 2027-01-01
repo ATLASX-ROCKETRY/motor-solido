@@ -55,7 +55,9 @@ Configuración de **100 mm**. Misión común (pasos 1 a 7): impulso requerido 15
 
 El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de LASC (0.8 kg) incluida. Para que el cohete no supere 10 kg, el motor debe lograr **ζ ≥ 0.355** (estructura del motor ≤ 3.26 kg).
 
-> ⚠️ Los ejemplos 1, 2 y 3 todavía usan la misión común de la configuración anterior de 150 mm y deben rehacerse con estos valores.
+**Ejemplo 1 (BATES + acero 304), actualizado a 100 mm:** 5 segmentos de D = 67.4 mm, d₀ = 49.6 mm y L₀ = 125.8 mm (alma de 8.86 mm). Tubo de 69.9 mm de diámetro interior y 637 mm de granos. Con ζ = 0.40 el presupuesto **cierra con +0.57 kg**.
+
+> ⚠️ Los ejemplos 2 y 3 todavía usan la misión común de la configuración anterior de 150 mm y deben rehacerse con estos valores.
 
 > ⚠️ ζ es un supuesto. Se verifica en la etapa siguiente (modelo de cámara →
 > P_max → espesor de pared con SF 1.5–2 → masa real de la carcasa).
@@ -64,7 +66,8 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 
 - [x] Ecuaciones: misión → geometría (BATES y Finocyl)
 - [x] Misión común recalculada para 100 mm (pasos 1 a 7)
-- [ ] Ejemplos 1–3 recalculados para 100 mm
+- [x] Ejemplo 1 recalculado para 100 mm
+- [ ] Ejemplos 2 y 3 recalculados para 100 mm
 - [ ] Modelo de cámara: P(t), Kn, garganta
 - [ ] Carcasa: espesor de pared, tapas, ζ real
 - [ ] Tobera

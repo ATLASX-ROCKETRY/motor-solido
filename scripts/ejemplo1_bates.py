@@ -10,7 +10,7 @@ import math
 from comun import r_knsb, RHO_P, M0, M_RESTO, ISP, G0, MARGEN
 
 # --- De la misión común ---
-I_REQ = 1809.6                    # paso 4, configuración de 150 mm (pendiente de actualizar a 100 mm) [N·s]
+I_REQ = 1523.2                    # paso 4 (simulado, caso 1), fuselaje de 100 mm [N·s]
 I_DIS = (1 + MARGEN) * I_REQ      # paso 5 [N·s]
 F_MEDIO = 1600.0                  # paso 3 [N]
 MP = I_DIS / (ISP * G0)           # paso 5 [kg]
@@ -78,6 +78,16 @@ if __name__ == "__main__":
         Nc = math.ceil(N)
         print(f"   k={k:.2f} D={D*1e3:.1f} d0={d0*1e3:.1f} L0={L0*1e3:.1f} Vseg={V*1e6:.0f} N={N:.2f} -> {Nc}  "
               f"largo={(Nc*L0+(Nc-1)*S_SEP)*1e3:.0f} mm  exceso={(Nc*V/VP-1)*100:.0f} %")
+
+    print("\nPaso 11: tabla por número de segmentos (k ajustado para que N·Vseg = Vp)")
+    for Nn in (3, 4, 5, 6, 7):
+        kk = k_para_N(Nn, w)
+        Dn, d0n, L0n, Vn = geometria(kk, w)
+        AAn = [area_quemado(Dn, d0n, L0n, Nn, w * i / 400) for i in range(401)]
+        Gn = RHO_P * r * max(AAn) / (math.pi / 4 * d0n**2)
+        Lg = Nn * L0n + (Nn - 1) * S_SEP
+        print(f"   N={Nn} k={kk:.3f} D={Dn*1e3:.1f} Dint={(Dn+2*E_LINER+2*DELTA)*1e3:.1f} largo={Lg*1e3:.0f} "
+              f"var={(max(AAn)/min(AAn)-1)*100:.1f} % G={Gn:.0f} carga={VP/(math.pi/4*Dn**2*Lg)*100:.0f} %")
 
     N = 5
     k = k_para_N(N, w)
