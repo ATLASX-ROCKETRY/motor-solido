@@ -250,7 +250,7 @@ Los 1.79 kg de margen se pueden usar de tres formas, y es una decisión del equi
 
 > **Resultado del paso 6:** con $\zeta$ = 0.55 el presupuesto **cierra con holgura** (sobran 1.79 kg). La estructura debe pesar **3.26 kg o menos**; se estiman 1.47 kg.
 >
-> **Con este resultado →** el material ya dejó su huella en la masa. Los pasos 8 a 11 definen el grano, que es el mismo del ejemplo 1.
+> **Con este resultado →** el material ya dejó su huella en la masa. Los pasos 8 a 11 definen el grano, que es el mismo del ejemplo 1. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).
 
 ---
 
@@ -411,12 +411,35 @@ Los dos ejemplos tienen el mismo grano, el mismo propelente y la misma misión. 
 - **En temperatura, el acero es más tolerante:** el aluminio depende de un buen liner.
 - **El grano no cambia:** la elección de material se decide en la etapa de carcasa, con el espesor de pared real y un análisis térmico.
 
-**Pendiente para la etapa de carcasa:**
+**Pendiente para la etapa de carcasa** (resuelto en el resumen de la verificación, más abajo):
 
 1. **Modelo de cámara:** presión y garganta de la tobera, comunes a los dos ejemplos.
 2. **Espesor de pared en aluminio:** con $\sigma_y$ reducida por temperatura y un factor de seguridad de 1.5 a 2.
 3. **Análisis térmico del liner:** para asegurar que la pared no supere ~150 °C durante los 1.14 s de combustión y el tiempo posterior.
 4. **Masa real de la estructura:** confirmar $\zeta$ ≈ 0.55.
+
+---
+
+## Resumen de la verificación: cámara, carcasa y tobera
+
+Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la estructura del motor todavía no estaba diseñada. Las etapas siguientes ([modelo de cámara](04_modelo_camara.md), [carcasa](05_carcasa.md) y [tobera](06_tobera.md)) ya calcularon esas piezas. Esta tabla compara lo supuesto con lo calculado.
+
+| Magnitud | Supuesto en este ejemplo | Calculado | Dónde |
+|---|---|---|---|
+| Presión máxima | — | **2.50 MPa** (simulado) | Modelo de cámara, paso 15 |
+| Garganta de la tobera | — | **26.7 mm** | Modelo de cámara, paso 14 |
+| Tubo | Pared de 3 mm supuesta, S12.2 | **76.2 × 3.18 mm**, 6061-T6 | Carcasa, paso 18 |
+| Liner | 1.0 mm (hasta 2 mm, S12.1) | **1.0 mm** | Carcasa, paso 18 |
+| Pernos M5 por tapa | — | 6 | Carcasa, paso 19 |
+| Estructura del motor | 1.47 kg | 2.38 kg (tobera de acero) · **2.07 kg** (tobera de grafito) | Tobera, paso 25 |
+| **$\zeta$** | **0.55** | 0.43 · **0.46** | Tobera, paso 25 |
+| **Margen de masa** | **+1.79 kg** | +0.88 kg · **+1.19 kg** | Tobera, paso 25 |
+
+**Qué cambia**
+
+- **La $\zeta$ de 0.55 era optimista.** La tapa y la tobera pesan casi lo mismo con cualquier material de tubo, y en un motor tan liviano pesan mucho en proporción (carcasa, S21.2).
+- **El aluminio sigue siendo la opción con más margen:** +1.19 kg con tobera de grafito, frente a +0.50 kg del acero (ejemplo 1).
+- **El liner de 1 mm se mantiene.** La estimación térmica da ~85 °C en la pared, por debajo de ~150 °C (carcasa, paso 18). Debe confirmarse con termopares en la prueba estática.
 
 ---
 

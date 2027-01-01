@@ -36,8 +36,31 @@ def proteger(t):
     return t
 def restaurar(t):
     return re.sub(r"@@M(\d+)@@", lambda m: html.escape(math[int(m.group(1))], quote=False), t)
+PAGINAS = {   # documento .md -> página publicada
+    "00_mision_comun.md": "mision_comun.html",
+    "ejemplo_1_bates_acero304.md": "ejemplo_1.html",
+    "ejemplo_2_bates_al6061.md": "ejemplo_2.html",
+    "ejemplo_3_finocyl_acero304.md": "ejemplo_3.html",
+    "04_modelo_camara.md": "modelo_camara.html",
+    "05_carcasa.md": "carcasa.html",
+    "06_tobera.md": "tobera.html",
+}
+REPO = "https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/"
+
+
+def enlace(m):
+    href = m.group(1)
+    base, _, ancla = href.partition("#")
+    if base in PAGINAS:
+        return f'href="{PAGINAS[base]}{"#" + ancla if ancla else ""}"'
+    if base.startswith("../") and base.endswith(".md"):
+        return f'href="{REPO}{base[3:]}"'
+    return m.group(0)
+
+
 def md2h(t):
-    return restaurar(markdown.markdown(proteger(t.strip()), extensions=["tables", "sane_lists"]))
+    h = restaurar(markdown.markdown(proteger(t.strip()), extensions=["tables", "sane_lists"]))
+    return re.sub(r'href="([^"]+)"', enlace, h)
 
 # --- separar secciones ---
 partes = re.split(r"^## ", md, flags=re.M)

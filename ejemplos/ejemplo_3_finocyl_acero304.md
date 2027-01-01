@@ -127,7 +127,7 @@ Si el tubo fuera ~60 % de la estructura (supuesto) y su masa creciera con el lar
 
 > **Resultado del paso 6:** con $\zeta$ = 0.40 el presupuesto **cierra** (+0.57 kg), igual que en el ejemplo 1. Con el tubo más corto del Finocyl, el margen real sería algo mayor.
 >
-> **Con este resultado →** el paso F1 define la forma del grano Finocyl.
+> **Con este resultado →** el paso F1 define la forma del grano Finocyl. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).
 
 ---
 
@@ -490,8 +490,34 @@ Los dos ejemplos tienen la misma misión, el mismo acero y el mismo diámetro de
 - **El BATES es más parejo y más simple:** menos variación de área, sin cola, menos flujo másico y moldes más sencillos.
 - **Cambió respecto de la versión de 150 mm:** allí el Finocyl resultaba un 25 % más largo que el BATES. Con 100 mm y una combustión más corta, el alma delgada hace que el BATES deje mucho hueco entre segmentos y en el núcleo, y el Finocyl gana en largo.
 
-**Pendiente para la etapa de carcasa:**
+**Pendiente para la etapa de carcasa** (resuelto en el resumen de la verificación, más abajo):
 
 1. **Modelo de cámara:** la cola del Finocyl cambia la curva de presión al final de la combustión.
 2. **Espesor de pared y masa real:** confirmar el beneficio del tubo más corto.
 3. **Fabricación:** prototipo del macho de 12 aletas y prueba de colado de un grano de 540 mm.
+
+---
+
+## Resumen de la verificación: cámara, carcasa y tobera
+
+Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la estructura del motor todavía no estaba diseñada. Las etapas siguientes ([modelo de cámara](04_modelo_camara.md), [carcasa](05_carcasa.md) y [tobera](06_tobera.md)) ya calcularon esas piezas. Esta tabla compara lo supuesto con lo calculado.
+
+| Magnitud | Supuesto en este ejemplo | Calculado | Dónde |
+|---|---|---|---|
+| Presión máxima | Meseta del KNSB (1.5 a 3.8 MPa), S10.1 | **2.55 MPa** (simulado) | Modelo de cámara, paso 15 |
+| Garganta de la tobera | — | **26.5 mm** | Modelo de cámara, paso 14 |
+| Tubo | ~76 mm por fuera, pared de 3 mm supuesta | **76.2 × 1.24 mm**, acero 304 | Carcasa, paso 18 |
+| Liner | 1.0 mm | **2.94 mm** (el tubo delgado deja más espacio) | Carcasa, paso 18 |
+| Pernos M5 por tapa | — | 15 | Carcasa, paso 19 |
+| Largo del tubo | — | 600 mm (97 mm menos que el BATES) | Carcasa, paso 21 |
+| Estructura del motor | 2.69 kg (≈ 2.44 kg por el tubo corto, S6.1) | 2.81 kg (tobera de acero) · **2.46 kg** (tobera de grafito) | Tobera, paso 25 |
+| **$\zeta$** | **0.40** (≈ 0.42, S6.1) | 0.39 · **0.42** | Tobera, paso 25 |
+| **Margen de masa** | **+0.57 kg** (≈ +0.82 kg, S6.1) | +0.45 kg · **+0.80 kg** | Tobera, paso 25 |
+
+**Qué cambia**
+
+- **El grano no cambia.** La presión sube al final de la combustión, como se esperaba por la forma de la curva de área (paso F3), pero no pasa de 2.55 MPa.
+- **La estimación de S6.1 resultó acertada** con la tobera de grafito (+0.80 kg frente a +0.82 kg). Con tobera de acero el margen es menor, +0.45 kg.
+- **El Finocyl sigue ganando en masa al BATES** con acero: 300 g más de margen, por el tubo más corto.
+
+La cola del Finocyl alarga la combustión hasta 1.39 s (modelo de cámara, paso 15), pero el impulso total es el mismo: 1827 N·s.

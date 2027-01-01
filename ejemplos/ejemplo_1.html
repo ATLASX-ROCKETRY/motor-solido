@@ -173,11 +173,11 @@ td strong { color: var(--acento); }
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>Ejemplo 1 — Grano BATES y carcasa de acero AISI 304</h1>
-  <p>Este ejemplo toma los resultados de la misión común y diseña la geometría de un motor con grano BATES y carcasa de acero inoxidable AISI 304, para el fuselaje de 100 mm. Aplica las ecuaciones de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a> y <a href="../docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>.</p>
+  <p>Este ejemplo toma los resultados de la misión común y diseña la geometría de un motor con grano BATES y carcasa de acero inoxidable AISI 304, para el fuselaje de 100 mm. Aplica las ecuaciones de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a> y <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>.</p>
 <p>Cálculo: <code>python3 scripts/ejemplo1_bates.py</code>. Todas las cuentas son fórmulas escritas en cada paso; el script solo las evalúa para que los números se puedan reproducir. <strong>En este ejemplo no hay valores simulados</strong>, salvo los que llegan de la misión común, que se indican.</p>
 </header>
 <section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto con acero)</a><i>→</i><a href="#paso-8">Paso 8 (geometría BATES)</a><i>→</i><a href="#paso-9">Paso 9 (neutralidad)</a><i>→</i><a href="#paso-10">Paso 10 (alma requerida)</a><i>→</i><a href="#paso-11">Paso 11 (núcleo y segmentos)</a><i>→</i><a href="#paso-12">Paso 12 (tubo del motor)</a><i>→</i><a href="#resumen-del-ejemplo">Resumen del ejemplo</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De la misión común y del material</h2><p class="pregunta"><strong>Pregunta:</strong> ¿con qué datos empieza este ejemplo y de dónde sale cada uno?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la lista de valores heredados de la misión común y las propiedades del acero que se usarán más adelante.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Valores que llegan de la misión común</h4>
-<p>Estos números ya se calcularon y justificaron en <a href="00_mision_comun.md"><code>00_mision_comun.md</code></a>, para el fuselaje de 100 mm. Aquí solo se reúnen, con el paso donde se obtuvo cada uno.</p>
+<p>Estos números ya se calcularon y justificaron en <a href="mision_comun.html"><code>00_mision_comun.md</code></a>, para el fuselaje de 100 mm. Aquí solo se reúnen, con el paso donde se obtuvo cada uno.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -518,7 +518,7 @@ td strong { color: var(--acento); }
 <li>Aligerar el resto del cohete (fuselaje, aletas, recuperación).</li>
 <li>Aceptar un apogeo menor que 1000 m.</li>
 <li>Cambiar a un material más liviano (ejemplo 2: aluminio).</li>
-</ol></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (sobran 0.57 kg). La estructura del motor debe pesar <strong>3.26 kg o menos</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el material ya dejó su requisito. Los pasos 8 a 12 diseñan la geometría del grano, que no depende del material.</p></div></div></article><article class="paso" id="paso-8"><div class="paso-cab"><div class="eyebrow">Paso 8</div><h2>Geometría de un segmento BATES</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se describe un segmento BATES y cómo cambia su forma mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones del paso 8 de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las ecuaciones del área que quema, del volumen y del alma, en función de las medidas del grano.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
+</ol></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (sobran 0.57 kg). La estructura del motor debe pesar <strong>3.26 kg o menos</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el material ya dejó su requisito. Los pasos 8 a 12 diseñan la geometría del grano, que no depende del material. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).</p></div></div></article><article class="paso" id="paso-8"><div class="paso-cab"><div class="eyebrow">Paso 8</div><h2>Geometría de un segmento BATES</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se describe un segmento BATES y cómo cambia su forma mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones del paso 8 de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las ecuaciones del área que quema, del volumen y del alma, en función de las medidas del grano.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Variables</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -781,7 +781,7 @@ td strong { color: var(--acento); }
 </ul>
 <p>Con $D$ se calculan en cadena $d_0 = kD$, $L_0 = (3D + d_0)/2$ y $V_{seg}$.</p>
 <h4>2. Número de segmentos</h4>
-<p>Es el volumen total dividido entre el volumen de cada segmento (ruta B de <a href="../docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>):</p>
+<p>Es el volumen total dividido entre el volumen de cada segmento (ruta B de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>):</p>
 <p>$$N = \frac{V_p}{V_{seg}}$$</p></div><div class="nota"><h4>S11.1 · Cambia el orden del cálculo respecto de docs/01</h4>
 <p><strong>Qué cambia.</strong> En <code>docs/01</code> se elegían $k$ y $N$, y el diámetro salía de la fórmula de raíz cúbica.</p>
 <p><strong>Por qué.</strong> Aquí el alma ya está fijada por el tiempo de combustión (paso 10). Entonces se elige $k$, el diámetro sale del alma y el número de segmentos sale del volumen.</p></div></div><div class="fila"><div class="res"><h4>3. Tabla de opciones según el núcleo</h4>
@@ -1258,12 +1258,79 @@ td strong { color: var(--acento); }
 </tr>
 </tbody>
 </table></div>
-<p><strong>Pendiente para la etapa de carcasa:</strong></p>
+<p><strong>Pendiente para la etapa de carcasa</strong> (resuelto en el resumen de la verificación, más abajo):</p>
 <ol>
 <li><strong>Modelo de cámara:</strong> calcular la presión y la garganta de la tobera. Debe confirmar que la presión queda dentro de la meseta (S10.1) y el flujo másico (S11.5).</li>
 <li><strong>Espesor de pared:</strong> con $\sigma_y$ = 205 MPa y un factor de seguridad de 1.5 a 2. Debe confirmar que el tubo cabe en el fuselaje (S11.3).</li>
 <li><strong>Masa real de la estructura:</strong> debe ser 3.26 kg o menos para que el cohete quepa en 10 kg.</li>
-</ol></section><!-- Fragmento: constructor interactivo del grano BATES (ejemplo 1).
+</ol></section><section class="resumen" id="resumen-de-la-verificacion-camara-carcasa-y-tobera"><h2>Resumen de la verificación: cámara, carcasa y tobera</h2><p>Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la estructura del motor todavía no estaba diseñada. Las etapas siguientes (<a href="modelo_camara.html">modelo de cámara</a>, <a href="carcasa.html">carcasa</a> y <a href="tobera.html">tobera</a>) ya calcularon esas piezas. Esta tabla compara lo supuesto con lo calculado.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Supuesto en este ejemplo</th>
+<th>Calculado</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presión máxima</td>
+<td>Meseta del KNSB (1.5 a 3.8 MPa), S10.1</td>
+<td><strong>2.50 MPa</strong> (simulado)</td>
+<td>Modelo de cámara, paso 15</td>
+</tr>
+<tr>
+<td>Garganta de la tobera</td>
+<td>—</td>
+<td><strong>26.7 mm</strong></td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+<tr>
+<td>Tubo</td>
+<td>~76 mm por fuera, pared de 3 mm supuesta</td>
+<td><strong>76.2 × 1.24 mm</strong>, acero 304</td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>1.0 mm</td>
+<td><strong>2.94 mm</strong> (el tubo delgado deja más espacio)</td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>Pernos M5 por tapa</td>
+<td>—</td>
+<td>15</td>
+<td>Carcasa, paso 19</td>
+</tr>
+<tr>
+<td>Estructura del motor</td>
+<td>2.69 kg</td>
+<td>3.11 kg (tobera de acero) · <strong>2.76 kg</strong> (tobera de grafito)</td>
+<td>Tobera, paso 25</td>
+</tr>
+<tr>
+<td><strong>$\zeta$</strong></td>
+<td><strong>0.40</strong></td>
+<td>0.37 · <strong>0.39</strong></td>
+<td>Tobera, paso 25</td>
+</tr>
+<tr>
+<td><strong>Margen de masa</strong></td>
+<td><strong>+0.57 kg</strong></td>
+<td>+0.15 kg · <strong>+0.50 kg</strong></td>
+<td>Tobera, paso 25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué cambia</strong></p>
+<ul>
+<li><strong>El grano no cambia.</strong> La presión queda en la meseta y el flujo másico por debajo del límite, como suponían S10.1 y S11.5.</li>
+<li><strong>El presupuesto sigue cerrando, pero con menos margen.</strong> Con tobera de acero sobran solo 150 g. Con tobera de grafito y aluminio, 500 g.</li>
+<li><strong>El tubo es más delgado de lo supuesto:</strong> la presión pide apenas ~1 mm de pared, y solo el tubo de 1.24 mm cierra la masa (carcasa, paso 21).</li>
+</ul>
+<p>Con esto quedan resueltos los tres pendientes de la lista anterior.</p></section><!-- Fragmento: constructor interactivo del grano BATES (ejemplo 1).
      scripts/md_a_html.py lo inserta en el lugar de la sección "Animación interactiva" del .md.
      Las ecuaciones son las de los pasos 8 a 12 del ejemplo 1. -->
 <style>

@@ -173,7 +173,7 @@ td strong { color: var(--acento); }
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>Ejemplo 3 — Grano Finocyl y carcasa de acero AISI 304</h1>
-  <p>Este ejemplo toma los resultados de la misión común y diseña un motor con grano <strong>Finocyl</strong> (núcleo cilíndrico con aletas) y carcasa de acero inoxidable AISI 304, para el fuselaje de 100 mm. Usa el mismo diámetro de grano y el mismo material que el <a href="ejemplo_1_bates_acero304.md">ejemplo 1</a>, para comparar solo la forma del grano. Las ecuaciones del Finocyl están en <a href="../docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p>
+  <p>Este ejemplo toma los resultados de la misión común y diseña un motor con grano <strong>Finocyl</strong> (núcleo cilíndrico con aletas) y carcasa de acero inoxidable AISI 304, para el fuselaje de 100 mm. Usa el mismo diámetro de grano y el mismo material que el <a href="ejemplo_1.html">ejemplo 1</a>, para comparar solo la forma del grano. Las ecuaciones del Finocyl están en <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p>
 <p>Cálculo: <code>python3 scripts/ejemplo3_finocyl.py</code> (tarda unos 30 s). El área de quemado del Finocyl no tiene fórmula cerrada: se obtiene con un <strong>cálculo geométrico numérico</strong> (campo de distancias, en <code>scripts/finocyl_geom.py</code>). No es una simulación del motor.</p>
 </header>
 <section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto con acero)</a><i>→</i><a href="#paso-f1">Paso F1 (forma del Finocyl)</a><i>→</i><a href="#paso-f2">Paso F2 (cómo quema)</a><i>→</i><a href="#paso-f3">Paso F3 (búsqueda de la geometría)</a><i>→</i><a href="#paso-12">Paso 12 (tubo del motor)</a><i>→</i><a href="#comparacion-con-el-ejemplo-1">Comparación con el ejemplo 1</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De la misión común y del material</h2><p class="pregunta"><strong>Pregunta:</strong> ¿con qué datos empieza este ejemplo y qué se mantiene igual al ejemplo 1?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> los valores heredados y las decisiones que hacen comparables los dos ejemplos.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Valores que llegan de la misión común</h4>
@@ -273,7 +273,7 @@ td strong { color: var(--acento); }
 <p><strong>Qué se supone.</strong> Que basta con fijar el material, el diámetro y $\zeta$ para que la única diferencia entre los dos ejemplos sea la forma del grano.</p>
 <p><strong>Por qué se acepta.</strong> Así cualquier diferencia en largo, neutralidad o flujo másico se debe al grano.</p>
 <p><strong>Qué no se compara aquí.</strong> La presión de cámara y la tobera, que dependen del área de quemado y se calculan en el modelo de cámara.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>misma misión, mismo material y mismo diámetro que el ejemplo 1.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 6 revisa el presupuesto de masa, que sale igual que en el ejemplo 1.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa con carcasa de acero</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cabe el cohete en 10 kg con una carcasa de acero?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 1.792 kg, $m_{resto}$ = 4.95 kg y $\zeta$ = 0.40 (misión común y datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el margen de masa, y cómo lo afecta el largo del tubo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. El mismo cálculo del ejemplo 1</h4>
-<p>Con los mismos datos, las cuentas del paso 6 del <a href="ejemplo_1_bates_acero304.md">ejemplo 1</a> dan lo mismo:</p>
+<p>Con los mismos datos, las cuentas del paso 6 del <a href="ejemplo_1.html">ejemplo 1</a> dan lo mismo:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -323,7 +323,7 @@ td strong { color: var(--acento); }
 </ul>
 <blockquote>
 <p>Es solo una indicación del sentido del efecto. El valor real sale de la etapa de carcasa.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (+0.57 kg), igual que en el ejemplo 1. Con el tubo más corto del Finocyl, el margen real sería algo mayor.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F1 define la forma del grano Finocyl.</p></div></div></article><article class="paso" id="paso-f1"><div class="paso-cab"><div class="eyebrow">Paso F1</div><h2>Forma del Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué es un grano Finocyl y con qué medidas se describe?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F1 a F3 de <a href="../docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las variables del grano y las fórmulas de sus áreas y su largo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué es un Finocyl</h4>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (+0.57 kg), igual que en el ejemplo 1. Con el tubo más corto del Finocyl, el margen real sería algo mayor.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F1 define la forma del grano Finocyl. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).</p></div></div></article><article class="paso" id="paso-f1"><div class="paso-cab"><div class="eyebrow">Paso F1</div><h2>Forma del Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué es un grano Finocyl y con qué medidas se describe?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F1 a F3 de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las variables del grano y las fórmulas de sus áreas y su largo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué es un Finocyl</h4>
 <p>Es <strong>un solo grano largo</strong> con un hueco central de forma especial: un cilindro con <strong>aletas</strong> (ranuras) que salen hacia afuera. El nombre viene del inglés <em>fin</em> (aleta) y <em>cylinder</em> (cilindro).</p>
 <p>A diferencia del BATES, no se corta en segmentos, y sus extremos se cubren (se inhiben) para que no quemen.</p>
 <h4>2. Variables</h4>
@@ -393,7 +393,7 @@ td strong { color: var(--acento); }
 <h4>SF1.2 · Aletas rectangulares</h4>
 <p><strong>Qué se supone.</strong> Las aletas son rectángulos de ancho constante.</p>
 <p><strong>Por qué se acepta.</strong> Es la forma más simple de fabricar con un macho (mandril) de colado.</p>
-<p><strong>Qué se aproxima.</strong> La fórmula de $A_{port,0}$ ignora el pequeño solape entre las aletas y el círculo. El cálculo numérico es exacto.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>el grano se describe con $D$, $r_c$, $n_f$, $w_f$ y $R_f$; el largo sale de $L = V_p/A_{prop}$.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F2 explica cómo cambia el área que quema.</p></div></div></article><article class="paso" id="paso-f2"><div class="paso-cab"><div class="eyebrow">Paso F2</div><h2>Cómo quema un Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se calcula el área de quemado si la forma del hueco cambia mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F4 a F6 de <a href="../docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el método para obtener $A_b(x)$ y por qué se hace con computador.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Regresión en dirección normal</h4>
+<p><strong>Qué se aproxima.</strong> La fórmula de $A_{port,0}$ ignora el pequeño solape entre las aletas y el círculo. El cálculo numérico es exacto.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>el grano se describe con $D$, $r_c$, $n_f$, $w_f$ y $R_f$; el largo sale de $L = V_p/A_{prop}$.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F2 explica cómo cambia el área que quema.</p></div></div></article><article class="paso" id="paso-f2"><div class="paso-cab"><div class="eyebrow">Paso F2</div><h2>Cómo quema un Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo se calcula el área de quemado si la forma del hueco cambia mientras quema?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F4 a F6 de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el método para obtener $A_b(x)$ y por qué se hace con computador.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Regresión en dirección normal</h4>
 <p>Cada punto de la superficie retrocede <strong>hacia dentro del propelente</strong>, perpendicular a la superficie, a la misma velocidad $r$. Después de quemar un espesor $x$, el hueco es el conjunto de todos los puntos que están a distancia $x$ o menos del hueco inicial (principio de Huygens).</p>
 <p>Por eso las esquinas de las aletas <strong>se redondean</strong> al quemar y los espacios entre aletas se van llenando: la forma cambia y no hay una fórmula cerrada para el área.</p>
 <h4>2. Cómo se calcula</h4>
@@ -770,12 +770,85 @@ td strong { color: var(--acento); }
 <li><strong>El BATES es más parejo y más simple:</strong> menos variación de área, sin cola, menos flujo másico y moldes más sencillos.</li>
 <li><strong>Cambió respecto de la versión de 150 mm:</strong> allí el Finocyl resultaba un 25 % más largo que el BATES. Con 100 mm y una combustión más corta, el alma delgada hace que el BATES deje mucho hueco entre segmentos y en el núcleo, y el Finocyl gana en largo.</li>
 </ul>
-<p><strong>Pendiente para la etapa de carcasa:</strong></p>
+<p><strong>Pendiente para la etapa de carcasa</strong> (resuelto en el resumen de la verificación, más abajo):</p>
 <ol>
 <li><strong>Modelo de cámara:</strong> la cola del Finocyl cambia la curva de presión al final de la combustión.</li>
 <li><strong>Espesor de pared y masa real:</strong> confirmar el beneficio del tubo más corto.</li>
 <li><strong>Fabricación:</strong> prototipo del macho de 12 aletas y prueba de colado de un grano de 540 mm.</li>
-</ol></section>
+</ol></section><section class="resumen" id="resumen-de-la-verificacion-camara-carcasa-y-tobera"><h2>Resumen de la verificación: cámara, carcasa y tobera</h2><p>Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la estructura del motor todavía no estaba diseñada. Las etapas siguientes (<a href="modelo_camara.html">modelo de cámara</a>, <a href="carcasa.html">carcasa</a> y <a href="tobera.html">tobera</a>) ya calcularon esas piezas. Esta tabla compara lo supuesto con lo calculado.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Supuesto en este ejemplo</th>
+<th>Calculado</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presión máxima</td>
+<td>Meseta del KNSB (1.5 a 3.8 MPa), S10.1</td>
+<td><strong>2.55 MPa</strong> (simulado)</td>
+<td>Modelo de cámara, paso 15</td>
+</tr>
+<tr>
+<td>Garganta de la tobera</td>
+<td>—</td>
+<td><strong>26.5 mm</strong></td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+<tr>
+<td>Tubo</td>
+<td>~76 mm por fuera, pared de 3 mm supuesta</td>
+<td><strong>76.2 × 1.24 mm</strong>, acero 304</td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>1.0 mm</td>
+<td><strong>2.94 mm</strong> (el tubo delgado deja más espacio)</td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>Pernos M5 por tapa</td>
+<td>—</td>
+<td>15</td>
+<td>Carcasa, paso 19</td>
+</tr>
+<tr>
+<td>Largo del tubo</td>
+<td>—</td>
+<td>600 mm (97 mm menos que el BATES)</td>
+<td>Carcasa, paso 21</td>
+</tr>
+<tr>
+<td>Estructura del motor</td>
+<td>2.69 kg (≈ 2.44 kg por el tubo corto, S6.1)</td>
+<td>2.81 kg (tobera de acero) · <strong>2.46 kg</strong> (tobera de grafito)</td>
+<td>Tobera, paso 25</td>
+</tr>
+<tr>
+<td><strong>$\zeta$</strong></td>
+<td><strong>0.40</strong> (≈ 0.42, S6.1)</td>
+<td>0.39 · <strong>0.42</strong></td>
+<td>Tobera, paso 25</td>
+</tr>
+<tr>
+<td><strong>Margen de masa</strong></td>
+<td><strong>+0.57 kg</strong> (≈ +0.82 kg, S6.1)</td>
+<td>+0.45 kg · <strong>+0.80 kg</strong></td>
+<td>Tobera, paso 25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué cambia</strong></p>
+<ul>
+<li><strong>El grano no cambia.</strong> La presión sube al final de la combustión, como se esperaba por la forma de la curva de área (paso F3), pero no pasa de 2.55 MPa.</li>
+<li><strong>La estimación de S6.1 resultó acertada</strong> con la tobera de grafito (+0.80 kg frente a +0.82 kg). Con tobera de acero el margen es menor, +0.45 kg.</li>
+<li><strong>El Finocyl sigue ganando en masa al BATES</strong> con acero: 300 g más de margen, por el tubo más corto.</li>
+</ul>
+<p>La cola del Finocyl alarga la combustión hasta 1.39 s (modelo de cámara, paso 15), pero el impulso total es el mismo: 1827 N·s.</p></section>
 </main>
 </body>
 </html>

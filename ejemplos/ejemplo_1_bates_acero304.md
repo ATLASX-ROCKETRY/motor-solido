@@ -278,7 +278,7 @@ Con el fuselaje de 100 mm el acero **sí cabe**. Deja un objetivo concreto:
 
 > **Resultado del paso 6:** con $\zeta$ = 0.40 el presupuesto **cierra** (sobran 0.57 kg). La estructura del motor debe pesar **3.26 kg o menos**.
 >
-> **Con este resultado →** el material ya dejó su requisito. Los pasos 8 a 12 diseñan la geometría del grano, que no depende del material.
+> **Con este resultado →** el material ya dejó su requisito. Los pasos 8 a 12 diseñan la geometría del grano, que no depende del material. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).
 
 ---
 
@@ -905,11 +905,36 @@ Grano BATES y carcasa de acero AISI 304, con el fuselaje de 100 mm. Todos los va
 | Largo de granos | 642 mm | **637 mm** | 12 |
 | Carga volumétrica | 51 % | **45 %** | 12 |
 
-**Pendiente para la etapa de carcasa:**
+**Pendiente para la etapa de carcasa** (resuelto en el resumen de la verificación, más abajo):
 
 1. **Modelo de cámara:** calcular la presión y la garganta de la tobera. Debe confirmar que la presión queda dentro de la meseta (S10.1) y el flujo másico (S11.5).
 2. **Espesor de pared:** con $\sigma_y$ = 205 MPa y un factor de seguridad de 1.5 a 2. Debe confirmar que el tubo cabe en el fuselaje (S11.3).
 3. **Masa real de la estructura:** debe ser 3.26 kg o menos para que el cohete quepa en 10 kg.
+
+---
+
+## Resumen de la verificación: cámara, carcasa y tobera
+
+Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la estructura del motor todavía no estaba diseñada. Las etapas siguientes ([modelo de cámara](04_modelo_camara.md), [carcasa](05_carcasa.md) y [tobera](06_tobera.md)) ya calcularon esas piezas. Esta tabla compara lo supuesto con lo calculado.
+
+| Magnitud | Supuesto en este ejemplo | Calculado | Dónde |
+|---|---|---|---|
+| Presión máxima | Meseta del KNSB (1.5 a 3.8 MPa), S10.1 | **2.50 MPa** (simulado) | Modelo de cámara, paso 15 |
+| Garganta de la tobera | — | **26.7 mm** | Modelo de cámara, paso 14 |
+| Tubo | ~76 mm por fuera, pared de 3 mm supuesta | **76.2 × 1.24 mm**, acero 304 | Carcasa, paso 18 |
+| Liner | 1.0 mm | **2.94 mm** (el tubo delgado deja más espacio) | Carcasa, paso 18 |
+| Pernos M5 por tapa | — | 15 | Carcasa, paso 19 |
+| Estructura del motor | 2.69 kg | 3.11 kg (tobera de acero) · **2.76 kg** (tobera de grafito) | Tobera, paso 25 |
+| **$\zeta$** | **0.40** | 0.37 · **0.39** | Tobera, paso 25 |
+| **Margen de masa** | **+0.57 kg** | +0.15 kg · **+0.50 kg** | Tobera, paso 25 |
+
+**Qué cambia**
+
+- **El grano no cambia.** La presión queda en la meseta y el flujo másico por debajo del límite, como suponían S10.1 y S11.5.
+- **El presupuesto sigue cerrando, pero con menos margen.** Con tobera de acero sobran solo 150 g. Con tobera de grafito y aluminio, 500 g.
+- **El tubo es más delgado de lo supuesto:** la presión pide apenas ~1 mm de pared, y solo el tubo de 1.24 mm cierra la masa (carcasa, paso 21).
+
+Con esto quedan resueltos los tres pendientes de la lista anterior.
 
 ---
 

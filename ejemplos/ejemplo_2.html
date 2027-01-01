@@ -173,11 +173,11 @@ td strong { color: var(--acento); }
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>Ejemplo 2 — Grano BATES y carcasa de aluminio 6061-T6</h1>
-  <p>Este ejemplo toma los resultados de la misión común y diseña un motor con grano BATES y carcasa de aluminio 6061-T6, para el fuselaje de 100 mm. Es el mismo grano del <a href="ejemplo_1_bates_acero304.md">ejemplo 1</a>; lo que cambia es el material de la carcasa. Aplica las ecuaciones de <a href="../docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a> y <a href="../docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>.</p>
+  <p>Este ejemplo toma los resultados de la misión común y diseña un motor con grano BATES y carcasa de aluminio 6061-T6, para el fuselaje de 100 mm. Es el mismo grano del <a href="ejemplo_1.html">ejemplo 1</a>; lo que cambia es el material de la carcasa. Aplica las ecuaciones de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/01_mision_a_geometria.md"><code>docs/01_mision_a_geometria.md</code></a> y <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/02_numero_de_granos.md"><code>docs/02_numero_de_granos.md</code></a>.</p>
 <p>Cálculo: <code>python3 scripts/ejemplo2_bates.py</code>. Todas las cuentas son fórmulas escritas en cada paso; el script solo las evalúa para que los números se puedan reproducir. <strong>En este ejemplo no hay valores simulados</strong>, salvo los que llegan de la misión común, que se indican.</p>
 </header>
 <section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto con aluminio)</a><i>→</i><a href="#pasos-8-a-11">Pasos 8 a 11 (geometría del grano)</a><i>→</i><a href="#paso-12">Paso 12 (tubo del motor)</a><i>→</i><a href="#comparacion-con-el-ejemplo-1">Comparación con el ejemplo 1</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De la misión común y del material</h2><p class="pregunta"><strong>Pregunta:</strong> ¿con qué datos empieza este ejemplo y en qué se diferencia del ejemplo 1?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> los valores heredados de la misión común, las propiedades del aluminio y dónde entra el material en el cálculo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Valores que llegan de la misión común</h4>
-<p>Son los mismos del ejemplo 1, calculados en <a href="00_mision_comun.md"><code>00_mision_comun.md</code></a> para el fuselaje de 100 mm.</p>
+<p>Son los mismos del ejemplo 1, calculados en <a href="mision_comun.html"><code>00_mision_comun.md</code></a> para el fuselaje de 100 mm.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -516,7 +516,7 @@ td strong { color: var(--acento); }
 </ol>
 <blockquote>
 <p>El margen solo es real si la carcasa logra $\zeta$ ≈ 0.55. Se confirma en la etapa de carcasa.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.55 el presupuesto <strong>cierra con holgura</strong> (sobran 1.79 kg). La estructura debe pesar <strong>3.26 kg o menos</strong>; se estiman 1.47 kg.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el material ya dejó su huella en la masa. Los pasos 8 a 11 definen el grano, que es el mismo del ejemplo 1.</p></div></div></article><article class="paso" id="pasos-8-a-11"><div class="paso-cab"><div class="eyebrow">Pasos 8 a 11</div><h2>Geometría del grano</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cambia el grano si la carcasa es de aluminio?</p><p class="viene"><strong>Viene de:</strong> los pasos 8 a 11 del <a href="ejemplo_1_bates_acero304.md">ejemplo 1</a>, donde están todas las ecuaciones explicadas.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas del grano y por qué son las mismas del ejemplo 1.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Por qué la geometría es la misma</h4>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.55 el presupuesto <strong>cierra con holgura</strong> (sobran 1.79 kg). La estructura debe pesar <strong>3.26 kg o menos</strong>; se estiman 1.47 kg.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el material ya dejó su huella en la masa. Los pasos 8 a 11 definen el grano, que es el mismo del ejemplo 1. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).</p></div></div></article><article class="paso" id="pasos-8-a-11"><div class="paso-cab"><div class="eyebrow">Pasos 8 a 11</div><h2>Geometría del grano</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cambia el grano si la carcasa es de aluminio?</p><p class="viene"><strong>Viene de:</strong> los pasos 8 a 11 del <a href="ejemplo_1.html">ejemplo 1</a>, donde están todas las ecuaciones explicadas.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas del grano y por qué son las mismas del ejemplo 1.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Por qué la geometría es la misma</h4>
 <p>Las ecuaciones de los pasos 8 a 11 son:</p>
 <div class="tabla"><table>
 <thead>
@@ -724,13 +724,79 @@ td strong { color: var(--acento); }
 <li><strong>En temperatura, el acero es más tolerante:</strong> el aluminio depende de un buen liner.</li>
 <li><strong>El grano no cambia:</strong> la elección de material se decide en la etapa de carcasa, con el espesor de pared real y un análisis térmico.</li>
 </ul>
-<p><strong>Pendiente para la etapa de carcasa:</strong></p>
+<p><strong>Pendiente para la etapa de carcasa</strong> (resuelto en el resumen de la verificación, más abajo):</p>
 <ol>
 <li><strong>Modelo de cámara:</strong> presión y garganta de la tobera, comunes a los dos ejemplos.</li>
 <li><strong>Espesor de pared en aluminio:</strong> con $\sigma_y$ reducida por temperatura y un factor de seguridad de 1.5 a 2.</li>
 <li><strong>Análisis térmico del liner:</strong> para asegurar que la pared no supere ~150 °C durante los 1.14 s de combustión y el tiempo posterior.</li>
 <li><strong>Masa real de la estructura:</strong> confirmar $\zeta$ ≈ 0.55.</li>
-</ol></section><!-- Fragmento: constructor interactivo del grano BATES (ejemplo 1).
+</ol></section><section class="resumen" id="resumen-de-la-verificacion-camara-carcasa-y-tobera"><h2>Resumen de la verificación: cámara, carcasa y tobera</h2><p>Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la estructura del motor todavía no estaba diseñada. Las etapas siguientes (<a href="modelo_camara.html">modelo de cámara</a>, <a href="carcasa.html">carcasa</a> y <a href="tobera.html">tobera</a>) ya calcularon esas piezas. Esta tabla compara lo supuesto con lo calculado.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Supuesto en este ejemplo</th>
+<th>Calculado</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presión máxima</td>
+<td>—</td>
+<td><strong>2.50 MPa</strong> (simulado)</td>
+<td>Modelo de cámara, paso 15</td>
+</tr>
+<tr>
+<td>Garganta de la tobera</td>
+<td>—</td>
+<td><strong>26.7 mm</strong></td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+<tr>
+<td>Tubo</td>
+<td>Pared de 3 mm supuesta, S12.2</td>
+<td><strong>76.2 × 3.18 mm</strong>, 6061-T6</td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>1.0 mm (hasta 2 mm, S12.1)</td>
+<td><strong>1.0 mm</strong></td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>Pernos M5 por tapa</td>
+<td>—</td>
+<td>6</td>
+<td>Carcasa, paso 19</td>
+</tr>
+<tr>
+<td>Estructura del motor</td>
+<td>1.47 kg</td>
+<td>2.38 kg (tobera de acero) · <strong>2.07 kg</strong> (tobera de grafito)</td>
+<td>Tobera, paso 25</td>
+</tr>
+<tr>
+<td><strong>$\zeta$</strong></td>
+<td><strong>0.55</strong></td>
+<td>0.43 · <strong>0.46</strong></td>
+<td>Tobera, paso 25</td>
+</tr>
+<tr>
+<td><strong>Margen de masa</strong></td>
+<td><strong>+1.79 kg</strong></td>
+<td>+0.88 kg · <strong>+1.19 kg</strong></td>
+<td>Tobera, paso 25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué cambia</strong></p>
+<ul>
+<li><strong>La $\zeta$ de 0.55 era optimista.</strong> La tapa y la tobera pesan casi lo mismo con cualquier material de tubo, y en un motor tan liviano pesan mucho en proporción (carcasa, S21.2).</li>
+<li><strong>El aluminio sigue siendo la opción con más margen:</strong> +1.19 kg con tobera de grafito, frente a +0.50 kg del acero (ejemplo 1).</li>
+<li><strong>El liner de 1 mm se mantiene.</strong> La estimación térmica da ~85 °C en la pared, por debajo de ~150 °C (carcasa, paso 18). Debe confirmarse con termopares en la prueba estática.</li>
+</ul></section><!-- Fragmento: constructor interactivo del grano BATES (ejemplo 1).
      scripts/md_a_html.py lo inserta en el lugar de la sección "Animación interactiva" del .md.
      Las ecuaciones son las de los pasos 8 a 12 del ejemplo 1. -->
 <style>
