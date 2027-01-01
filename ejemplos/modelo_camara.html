@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelo de cámara · Atlas X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
+html, body { margin: 0; }
+/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Suposición y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="intro">
+  <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
+  <h1>Modelo de cámara — pasos 13 a 16</h1>
+  <p>Este documento toma los granos de los ejemplos y calcula lo que pasa <strong>dentro del motor</strong>: la presión de la cámara, el tamaño de la garganta de la tobera y la curva de empuje. Se aplica a los dos granos diseñados: el <strong>BATES</strong> de los ejemplos 1 y 2 (es el mismo grano) y el <strong>Finocyl</strong> del ejemplo 3.</p>
+<p>Cálculo: <code>python3 scripts/camara.py</code>. Los pasos 13 y 14 son fórmulas escritas; el paso 15 es una <strong>simulación</strong> (se indica en cada valor) y el paso 16 usa sus resultados.</p>
+</header>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-13">Paso 13 (propiedades de la combustión)</a><i>→</i><a href="#paso-14">Paso 14 (presión de equilibrio y garganta)</a><i>→</i><a href="#paso-15">Paso 15 (presión en el tiempo)</a><i>→</i><a href="#paso-16">Paso 16 (empuje y salida del riel)</a><i>→</i><a href="#resumen-para-la-carcasa">Resumen para la carcasa</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De la misión común y de los ejemplos</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué datos llegan de los documentos anteriores?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> lo que necesita el modelo de cámara de cada grano.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>De la misión común</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Valor</th>
+<th>Paso de origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\bar F$</td>
+<td>Empuje medio</td>
+<td>1600 N</td>
+<td>3</td>
+</tr>
+<tr>
+<td>$I_{dis}$</td>
+<td>Impulso de diseño</td>
+<td>1828 N·s</td>
+<td>5</td>
+</tr>
+<tr>
+<td>$t_{b,dis}$</td>
+<td>Tiempo de combustión de diseño</td>
+<td>1.14 s</td>
+<td>5</td>
+</tr>
+<tr>
+<td>$m_p$</td>
+<td>Masa de propelente</td>
+<td>1.792 kg</td>
+<td>5</td>
+</tr>
+<tr>
+<td>$\dot m$</td>
+<td>Gasto de propelente, $m_p/t_b$</td>
+<td>1.569 kg/s</td>
+<td>5</td>
+</tr>
+<tr>
+<td>$I_{sp}$</td>
+<td>Impulso específico</td>
+<td>104 s</td>
+<td>Propelente</td>
+</tr>
+<tr>
+<td>$\rho_p$</td>
+<td>Densidad del grano</td>
+<td>1749 kg/m³</td>
+<td>Propelente</td>
+</tr>
+</tbody>
+</table></div>
+<h4>De los ejemplos</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>BATES (ejemplos 1 y 2)</th>
+<th>Finocyl (ejemplo 3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diámetro del grano</td>
+<td>67.35 mm</td>
+<td>67.35 mm</td>
+</tr>
+<tr>
+<td>Largo de propelente</td>
+<td>637 mm</td>
+<td>540 mm</td>
+</tr>
+<tr>
+<td>Área de quemado media</td>
+<td>115 703 mm²</td>
+<td>113 786 mm²</td>
+</tr>
+<tr>
+<td>Alma</td>
+<td>8.86 mm</td>
+<td>8.68 mm en la punta de la aleta</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>SD.1 · Un modelo para dos granos</h4>
+<p><strong>Qué se supone.</strong> Que basta con dos cálculos: los ejemplos 1 y 2 tienen el mismo grano y solo cambia el material de la carcasa, que no influye en la presión.</p>
+<p><strong>Por qué se acepta.</strong> La presión depende del gas que produce el grano y del que sale por la garganta, no del material del tubo.</p>
+<p><strong>Área media.</strong> Es el promedio del área de quemado entre 0 y 90 % del propelente quemado, calculado con las curvas de cada ejemplo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>gasto de 1.569 kg/s y las curvas de área de quemado de los dos granos.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 13 define las propiedades del gas de la combustión.</p></div></div></article><article class="paso" id="paso-13"><div class="paso-cab"><div class="eyebrow">Paso 13</div><h2>Propiedades de la combustión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué propiedades del gas caliente necesita el modelo, y de dónde salen?</p><p class="viene"><strong>Viene de:</strong> el modelo termoquímico previo del KNSB, el mismo que dio $I_{sp}$ = 104 s (misión común, propelente).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> $c^*$, $\gamma$, la temperatura, la constante del gas y el coeficiente de empuje.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Variables</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Valor</th>
+<th>Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$c^*$</td>
+<td>Velocidad característica</td>
+<td>893</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>$\gamma$</td>
+<td>Relación de calores específicos del gas con partículas</td>
+<td>1.135</td>
+<td>—</td>
+</tr>
+<tr>
+<td>$T_c$</td>
+<td>Temperatura de llama en la cámara</td>
+<td>1634</td>
+<td>K</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>Constante del gas</td>
+<td>197.2 (calculado)</td>
+<td>J/(kg·K)</td>
+</tr>
+<tr>
+<td>$C_F$</td>
+<td>Coeficiente de empuje</td>
+<td>1.142 (calculado)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Qué es la velocidad característica</h4>
+<p>Dice cuánta presión sostiene el gas por cada kg/s que pasa por la garganta. Depende solo del propelente, no de la tobera:</p>
+<p>$$c^* = \frac{P\,A_t}{\dot m}$$</p>
+<ul>
+<li>$P$: presión de cámara.</li>
+<li>$A_t$: área de la garganta de la tobera (el punto más angosto).</li>
+<li>$\dot m$: gasto de gas que sale.</li>
+</ul>
+<h4>3. Constante del gas</h4>
+<p>Se despeja de la relación entre $c^*$, $\gamma$ y $T_c$:</p>
+<p>$$c^* = \frac{\sqrt{R\,T_c}}{\Gamma}, \qquad \Gamma = \sqrt{\gamma}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}} = 0.6356$$</p>
+<p>$$R = \frac{(c^*\,\Gamma)^2}{T_c} = \frac{(893 \times 0.6356)^2}{1634} = 197.2\ \text{J/(kg·K)}$$</p>
+<p>Equivale a una masa molar de $8314/197.2 = 42.2$ kg/kmol.</p>
+<h4>4. Coeficiente de empuje</h4>
+<p>El empuje es $F = C_F\,P\,A_t$. Para que el motor entregue el $I_{sp}$ de la misión común:</p>
+<p>$$C_F = \frac{I_{sp}\,g_0}{c^*} = \frac{104 \times 9.80665}{893} = 1.142$$</p></div><div class="nota"><h4>S13.1 · Valores provisionales</h4>
+<p><strong>Qué se supone.</strong> $c^*$ = 893 m/s, $\gamma$ = 1.135 y $T_c$ = 1634 K, del modelo termoquímico del motor de 38 mm de los apuntes.</p>
+<p><strong>Por qué se acepta.</strong> Son coherentes con el $I_{sp}$ = 104 s usado en toda la cadena.</p>
+<p><strong>Qué falta.</strong> Confirmarlos con un cálculo de equilibrio químico (por ejemplo, NASA CEA o ProPEP) para el KNSB del equipo y con una prueba estática.</p>
+<blockquote>
+<p>Están marcados como provisionales, igual que el $I_{sp}$.</p>
+</blockquote>
+<h4>S13.2 · Gas con partículas</h4>
+<p><strong>Qué se supone.</strong> $\gamma$ = 1.135 es el valor de la mezcla de gas y partículas sólidas (sales de potasio). Las partículas llevan calor pero no aportan presión, por eso $\gamma$ es más bajo que el de un gas solo.</p>
+<h4>S13.3 · $C_F$ constante</h4>
+<p><strong>Qué se supone.</strong> Un solo $C_F$ para toda la combustión.</p>
+<p><strong>Qué pasa en realidad.</strong> $C_F$ depende de la presión y de la forma de la tobera, que todavía no está diseñada. Se toma el valor que reproduce $I_{sp}$ = 104 s.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$c^*$ = 893 m/s, $\gamma$ = 1.135, $T_c$ = 1634 K, $R$ = 197.2 J/(kg·K) y $C_F$ = 1.142.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 14 calcula la presión de equilibrio y el tamaño de la garganta.</p></div></div></article><article class="paso" id="paso-14"><div class="paso-cab"><div class="eyebrow">Paso 14</div><h2>Presión de equilibrio y garganta</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué tamaño de garganta hace que el motor trabaje a 2.5 MPa, en el centro de la meseta del KNSB?</p><p class="viene"><strong>Viene de:</strong> $c^*$ (paso 13), el área media de quemado (datos de entrada) y la ley de Vieille (misión común, propelente).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el diámetro de la garganta, la relación $K_n$ y qué tan sensible es la presión.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Idea física: lo que entra es igual a lo que sale</h4>
+<p>Cuando el motor ya encendió, la presión se estabiliza en el valor en que el gas que <strong>produce</strong> el grano es igual al gas que <strong>sale</strong> por la garganta:</p>
+<p>$$\underbrace{\rho_p\,r\,A_b}_{\text{gas que produce el grano}} = \underbrace{\frac{P\,A_t}{c^*}}_{\text{gas que sale}}$$</p>
+<ul>
+<li>$\rho_p\,r\,A_b$: densidad del propelente × velocidad de regresión × área que quema.</li>
+<li>$P\,A_t/c^*$: definición de $c^*$ (paso 13), despejando el gasto.</li>
+</ul>
+<h4>2. Presión de equilibrio</h4>
+<p>Con la ley de Vieille, $r = a\,P^n$, y llamando $K_n = A_b/A_t$:</p>
+<p>$$\rho_p\,a\,P^n\,A_b = \frac{P\,A_t}{c^*} \quad\Longrightarrow\quad \boxed{P = \left(\rho_p\,a\,c^*\,K_n\right)^{\frac{1}{1-n}}}$$</p>
+<ul>
+<li>$K_n$: cuántas veces es más grande el área que quema que el área de la garganta.</li>
+<li>En la meseta, $n$ = −0.013 ≈ 0: la presión es casi <strong>proporcional</strong> a $K_n$.</li>
+</ul>
+<h4>3. Garganta para 2.5 MPa</h4>
+<p>Se despeja el área de la garganta con la presión de diseño:</p>
+<p>$$A_t = \frac{\rho_p\,r\,\bar A_b\,c^*}{P} = \frac{\dot m\,c^*}{P}$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>BATES</th>
+<th>Finocyl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\bar A_b$</td>
+<td>115 703 mm²</td>
+<td>113 786 mm²</td>
+</tr>
+<tr>
+<td>$A_t$</td>
+<td>560.8 mm²</td>
+<td>551.5 mm²</td>
+</tr>
+<tr>
+<td><strong>Diámetro de garganta $d_t$</strong></td>
+<td><strong>26.7 mm</strong></td>
+<td><strong>26.5 mm</strong></td>
+</tr>
+<tr>
+<td>$K_n$</td>
+<td>206</td>
+<td>206</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cálculo para el BATES: $A_t = 1749 \times 0.00776 \times 0.1157 \times 893 / (2.5 \times 10^6) = 5.61 \times 10^{-4}$ m², y $d_t = \sqrt{4A_t/\pi}$ = 26.7 mm.</p></div><div class="nota"><h4>S14.1 · Por qué 2.5 MPa</h4>
+<p><strong>Qué se elige.</strong> El centro de la meseta del KNSB (1.5 a 3.8 MPa).</p>
+<p><strong>Por qué.</strong> Deja margen hacia los dos lados: si la presión real sale distinta, sigue dentro de la meseta, donde la velocidad de regresión casi no cambia.</p>
+<h4>S14.2 · Sensibilidad de la presión</h4>
+<p>Con la fórmula del paso 14 se repite el cálculo cambiando un dato a la vez:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cambio</th>
+<th>Presión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garganta 0.2 mm más chica</td>
+<td>2.54 MPa</td>
+</tr>
+<tr>
+<td><strong>Caso de diseño</strong></td>
+<td><strong>2.50 MPa</strong></td>
+</tr>
+<tr>
+<td>Garganta 0.2 mm más grande</td>
+<td>2.47 MPa</td>
+</tr>
+<tr>
+<td>Velocidad de regresión +10 %</td>
+<td>2.75 MPa</td>
+</tr>
+<tr>
+<td>$c^*$ +5 %</td>
+<td>2.62 MPa</td>
+</tr>
+<tr>
+<td>Las dos anteriores juntas</td>
+<td>2.88 MPa</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>En todos los casos la presión queda dentro de la meseta, por debajo de 3.8 MPa.</p>
+</blockquote>
+<p><strong>Qué pasa si la supera.</strong> Por encima de 3.8 MPa el exponente $n$ sube a 0.535: la presión se vuelve mucho más sensible y la combustión, más rápida.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>garganta de <strong>26.7 mm</strong> (BATES) y <strong>26.5 mm</strong> (Finocyl), con $K_n$ ≈ 206 y presión de equilibrio de 2.5 MPa.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 15 calcula cómo cambia la presión durante toda la combustión, desde el encendido hasta el apagado.</p></div></div></article><article class="paso" id="paso-15"><div class="paso-cab"><div class="eyebrow">Paso 15</div><h2>Presión en el tiempo (volumen de control)</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cómo sube, se mantiene y baja la presión desde el encendido hasta que se acaba el propelente?</p><p class="viene"><strong>Viene de:</strong> la garganta (paso 14), las propiedades del gas (paso 13) y las curvas de área de quemado de los ejemplos.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la curva de presión, la presión máxima y la duración de la combustión.</p></div><div class="aclara"><p><strong>Valores simulados en este paso.</strong> Las ecuaciones no se resuelven a mano. Las resuelve <code>scripts/camara.py</code>, un programa en Python escrito por Claude (asistente de IA), con el método de Euler en pasos de 10 µs. Se ejecuta con <code>python3 scripts/camara.py</code>. Todo valor marcado <strong>(simulado)</strong> sale de ese programa.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. El volumen de control</h4>
+<p>Es el espacio lleno de gas dentro del motor: el núcleo, los espacios entre segmentos y los extremos. En él se cuenta la masa de gas: <strong>lo que se acumula es lo que entra menos lo que sale</strong>.</p>
+<ul>
+<li><strong>Entra:</strong> gas del propelente que quema, $\rho_p\,r\,A_b$.</li>
+<li><strong>Sale:</strong> gas por la garganta, $\dot m_{out}$.</li>
+<li><strong>El volumen crece:</strong> al quemarse, el propelente deja espacio libre, $dV/dt = A_b\,r$.</li>
+</ul>
+<h4>2. Ecuaciones</h4>
+<p>Balance de masa con el gas ideal ($P = \rho_{gas} R T_c$):</p>
+<p>$$V\,\frac{dP}{dt} = R\,T_c\left(\rho_p\,r\,A_b - \dot m_{out}\right) - P\,A_b\,r$$</p>
+<ul>
+<li>$V\,dP/dt$: cómo sube o baja la presión en el volumen libre.</li>
+<li>$R\,T_c(\dots)$: el gas que se acumula, convertido en presión.</li>
+<li>$-P\,A_b\,r$: la presión que "se diluye" porque el volumen crece.</li>
+</ul>
+<p>Regresión del grano y gasto por la garganta:</p>
+<p>$$\frac{dx}{dt} = r = a\,P^n \qquad \dot m_{out} = \frac{P\,A_t}{c^*}$$</p>
+<p>El gasto de la garganta vale así mientras el flujo es sónico, es decir, mientras $P/P_{atm} \gt  1.73$. Por debajo, el programa usa la fórmula de flujo subsónico.</p>
+<h4>3. Cómo se resuelve</h4>
+<ol>
+<li>Se empieza con $P = P_{atm}$ y $x$ = 0, el instante del encendido.</li>
+<li>En cada paso de 10 µs se calculan $r$, $A_b(x)$, el volumen libre y los dos gastos.</li>
+<li>Con la ecuación se obtiene la nueva presión, y con $r$ el nuevo espesor quemado.</li>
+<li>Se termina cuando se acabó el propelente y la presión volvió a la atmosférica.</li>
+</ol></div><div class="nota"><h4>S15.1 · Cámara a temperatura constante</h4>
+<p><strong>Qué se supone.</strong> El gas está siempre a la temperatura de llama, 1634 K.</p>
+<p><strong>Por qué se acepta.</strong> El gas nuevo entra a esa temperatura y se renueva cada pocos milisegundos (S15.4). El balance de energía completo cambiaría sobre todo el arranque y la cola.</p>
+<h4>S15.2 · Encendido instantáneo</h4>
+<p><strong>Qué se supone.</strong> Toda la superficie se enciende a la vez, en $t$ = 0.</p>
+<p><strong>Qué pasa en realidad.</strong> El encendedor tarda algunos milisegundos en encender todo el grano. La subida real de presión será algo más lenta.</p>
+<h4>S15.3 · Sin combustión erosiva</h4>
+<p><strong>Qué se supone.</strong> La velocidad de regresión solo depende de la presión.</p>
+<p><strong>Por qué se acepta.</strong> El flujo másico es de 816 kg/m²s (BATES) y 944 kg/m²s (Finocyl), por debajo del límite práctico de 1400.</p>
+<h4>S15.4 · Qué tan rápido reacciona la cámara</h4>
+<p>El gas tarda en renovarse $\tau = V\,c^*/(R\,T_c\,A_t)$ ≈ <strong>7 ms</strong> (BATES). Como la combustión dura 1.14 s, la presión sigue casi al instante a los cambios del área de quemado.</p></div></div><div class="fila"><div class="res"><h4>4. Resultados (simulado)</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>BATES</th>
+<th>Finocyl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volumen libre al encender</td>
+<td>1351 cm³</td>
+<td>1001 cm³</td>
+</tr>
+<tr>
+<td>Tiempo para llegar al 90 % de 2.5 MPa</td>
+<td>16 ms</td>
+<td>12 ms</td>
+</tr>
+<tr>
+<td><strong>Presión máxima</strong></td>
+<td><strong>2.50 MPa</strong></td>
+<td><strong>2.55 MPa</strong></td>
+</tr>
+<tr>
+<td>Cuándo ocurre</td>
+<td>0.58 s</td>
+<td>1.09 s</td>
+</tr>
+<tr>
+<td>Presión media (con $P$ &gt; 1.5 MPa)</td>
+<td>2.48 MPa</td>
+<td>2.48 MPa</td>
+</tr>
+<tr>
+<td>Tiempo con $P$ &gt; 1.5 MPa</td>
+<td>1.14 s</td>
+<td>1.13 s</td>
+</tr>
+<tr>
+<td>Duración total, hasta $P_{atm}$</td>
+<td>1.18 s</td>
+<td>1.39 s</td>
+</tr>
+</tbody>
+</table></div>
+<h4>5. Curva de presión (simulado)</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$t$</th>
+<th>BATES</th>
+<th>Finocyl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01 s</td>
+<td>1.90 MPa</td>
+<td>2.15 MPa</td>
+</tr>
+<tr>
+<td>0.02 s</td>
+<td>2.34 MPa</td>
+<td>2.45 MPa</td>
+</tr>
+<tr>
+<td>0.05 s</td>
+<td>2.47 MPa</td>
+<td>2.50 MPa</td>
+</tr>
+<tr>
+<td>0.20 s</td>
+<td>2.49 MPa</td>
+<td>2.49 MPa</td>
+</tr>
+<tr>
+<td>0.50 s</td>
+<td>2.50 MPa</td>
+<td>2.48 MPa</td>
+</tr>
+<tr>
+<td>0.80 s</td>
+<td>2.50 MPa</td>
+<td>2.47 MPa</td>
+</tr>
+<tr>
+<td>1.00 s</td>
+<td>2.48 MPa</td>
+<td>2.52 MPa</td>
+</tr>
+<tr>
+<td>1.10 s</td>
+<td>2.47 MPa</td>
+<td>2.53 MPa</td>
+</tr>
+<tr>
+<td>1.15 s</td>
+<td>1.35 MPa</td>
+<td>1.21 MPa</td>
+</tr>
+<tr>
+<td>1.20 s</td>
+<td>0.10 MPa</td>
+<td>0.76 MPa</td>
+</tr>
+<tr>
+<td>1.30 s</td>
+<td>0.10 MPa</td>
+<td>0.11 MPa</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Qué muestra la curva</h4>
+<ul>
+<li><strong>Los dos granos se quedan en la meseta:</strong> la presión va de 2.47 a 2.55 MPa durante toda la combustión principal.</li>
+<li><strong>El BATES es casi plano:</strong> su máximo está a la mitad (0.58 s), donde su área de quemado es mayor (ejemplo 1, paso 11).</li>
+<li><strong>El Finocyl sube al final:</strong> su máximo está a 1.09 s, cuando el área llega a su valor más alto (ejemplo 3, paso F3). Después viene la cola, que dura unos 0.2 s más.</li>
+</ul>
+<h4>S15.5 · Comprobaciones del cálculo (simulado)</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paso de tiempo de 5 µs en vez de 10 µs</td>
+<td>Presión máxima igual: 2.504 y 2.553 MPa</td>
+</tr>
+<tr>
+<td>Velocidad de regresión +10 %</td>
+<td>2.75 y 2.80 MPa; el paso 14 predecía 2.75 MPa</td>
+</tr>
+<tr>
+<td>$c^*$ +5 %</td>
+<td>2.63 y 2.68 MPa; el paso 14 predecía 2.62 MPa</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>La simulación coincide con la fórmula del paso 14 y no depende del paso de tiempo.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>presión máxima de <strong>2.50 MPa</strong> (BATES) y <strong>2.55 MPa</strong> (Finocyl), dentro de la meseta. La combustión principal dura 1.14 s en los dos.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 16 convierte la presión en empuje y revisa la salida del riel con la curva real.</p></div></div></article><article class="paso" id="paso-16"><div class="paso-cab"><div class="eyebrow">Paso 16</div><h2>Empuje y salida del riel</h2><p class="pregunta"><strong>Pregunta:</strong> ¿el empuje real, con su arranque y su cola, cumple la salida del riel a 30 m/s y entrega el impulso de la misión?</p><p class="viene"><strong>Viene de:</strong> la curva de presión (paso 15) y $C_F$ (paso 13).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la curva de empuje, el impulso total y la velocidad de salida del riel.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Empuje</h4>
+<p>$$F = C_F\,P\,A_t$$</p>
+<p>Con la presión de diseño, para el BATES: $F = 1.142 \times 2.5 \times 10^6 \times 5.599 \times 10^{-4} \approx 1598$ N.</p>
+<h4>2. Resultados (simulado)</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>BATES</th>
+<th>Finocyl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empuje máximo</td>
+<td>1601 N</td>
+<td>1608 N</td>
+</tr>
+<tr>
+<td>Empuje medio (con $P$ &gt; 1.5 MPa)</td>
+<td>1588 N</td>
+<td>1559 N</td>
+</tr>
+<tr>
+<td><strong>Impulso total</strong></td>
+<td><strong>1828 N·s</strong></td>
+<td><strong>1827 N·s</strong></td>
+</tr>
+<tr>
+<td><strong>Velocidad al salir del riel</strong></td>
+<td><strong>31.2 m/s</strong></td>
+<td><strong>31.0 m/s</strong></td>
+</tr>
+<tr>
+<td>Tiempo en el riel</td>
+<td>0.21 s</td>
+<td>0.21 s</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Impulso:</strong> los dos entregan los 1828 N·s de diseño (misión común, paso 5).</li>
+<li><strong>Riel:</strong> con la curva real, que incluye el arranque, los dos salen a más de 30 m/s (LASC, FLT 4.3.4).</li>
+</ul>
+<h4>3. Cómo se calcula la salida del riel</h4>
+<p>Se integra el movimiento del cohete en el riel con el empuje de cada instante y la masa que baja al quemar:</p>
+<p>$$m(t)\,\frac{dv}{dt} = F(t) - m(t)\,g$$</p>
+<p>hasta recorrer los 3.2 m guiados (misión común, paso 3).</p></div><div class="nota"><h4>S16.1 · El arranque cuesta poco</h4>
+<p><strong>Qué se revisa.</strong> En el paso 3 de la misión común se supuso empuje constante desde el primer instante. La curva real tarda unos 20 ms en llegar al empuje pleno.</p>
+<p><strong>Qué resulta.</strong> Con empuje constante se obtenían 31.0 m/s. Con la curva real salen <strong>31.2 m/s</strong> (BATES) y <strong>31.0 m/s</strong> (Finocyl): el arranque cuesta muy poco, y lo compensa que el cohete pierde masa al quemar.</p>
+<h4>S16.2 · Con velocidad de regresión +10 %</h4>
+<p>El motor quema más rápido (1.04 s en vez de 1.14 s) con más empuje. El impulso es el mismo y la salida del riel mejora: es el lado seguro.</p>
+<h4>S16.3 · Vuelo en vertical dentro del riel</h4>
+<p>Se supone el riel vertical. A 80° de elevación la componente del peso a lo largo del riel es $g\,\sin 80°$, un 1.5 % menor: la salida mejora un poco.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>empuje de ~1590 N, impulso de <strong>1828 N·s</strong> y salida del riel a <strong>31 m/s</strong> en los dos granos.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda la presión máxima que debe resistir la carcasa.</p></div></div></article><section class="resumen" id="resumen-para-la-carcasa"><h2>Resumen para la carcasa</h2><p>Lo que la etapa de carcasa necesita de este documento:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>BATES (ejemplos 1 y 2)</th>
+<th>Finocyl (ejemplo 3)</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diámetro de garganta</td>
+<td>26.7 mm</td>
+<td>26.5 mm</td>
+<td>Paso 14</td>
+</tr>
+<tr>
+<td>$K_n$</td>
+<td>206</td>
+<td>206</td>
+<td>Paso 14</td>
+</tr>
+<tr>
+<td><strong>Presión máxima de operación</strong></td>
+<td><strong>2.50 MPa</strong></td>
+<td><strong>2.55 MPa</strong></td>
+<td>Paso 15 (simulado)</td>
+</tr>
+<tr>
+<td>Presión máxima con regresión +10 % y $c^*$ +5 %</td>
+<td>2.88 MPa</td>
+<td>2.94 MPa</td>
+<td>Paso 14, fórmula sobre la presión máxima</td>
+</tr>
+<tr>
+<td>Empuje máximo</td>
+<td>1601 N</td>
+<td>1608 N</td>
+<td>Paso 16 (simulado)</td>
+</tr>
+<tr>
+<td>Impulso total</td>
+<td>1828 N·s</td>
+<td>1827 N·s</td>
+<td>Paso 16 (simulado)</td>
+</tr>
+<tr>
+<td>Salida del riel</td>
+<td>31.2 m/s</td>
+<td>31.0 m/s</td>
+<td>Paso 16 (simulado)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué sigue:</strong> con la presión máxima y un factor de seguridad de 1.5 a 2, calcular el espesor de pared del tubo de acero (ejemplos 1 y 3) y de aluminio (ejemplo 2). De ahí sale la masa real de la carcasa, que confirma o corrige la fracción de propelente $\zeta$ supuesta en cada ejemplo.</p>
+<p><strong>Pendiente de este modelo:</strong></p>
+<ol>
+<li>Confirmar $c^*$, $\gamma$ y $T_c$ con un cálculo de equilibrio químico y una prueba estática (S13.1).</li>
+<li>Diseñar la tobera (ángulos y relación de expansión), que define el $C_F$ real (S13.3).</li>
+<li>Modelar el encendedor y la combustión erosiva si las pruebas lo muestran necesario (S15.2 y S15.3).</li>
+</ol></section>
+</main>
+</body>
+</html>
