@@ -272,7 +272,7 @@ td strong { color: var(--acento); }
 </table></div></div><div class="nota"><h4>SD.1 · Una comparación justa</h4>
 <p><strong>Qué se supone.</strong> Que basta con fijar el material, el diámetro y $\zeta$ para que la única diferencia entre los dos ejemplos sea la forma del grano.</p>
 <p><strong>Por qué se acepta.</strong> Así cualquier diferencia en largo, neutralidad o flujo másico se debe al grano.</p>
-<p><strong>Qué no se compara aquí.</strong> La presión de cámara y la tobera, que dependen del área de quemado y se calculan en el modelo de cámara.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>misma misión, mismo material y mismo diámetro que el ejemplo 1.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 6 revisa el presupuesto de masa, que sale igual que en el ejemplo 1.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa con carcasa de acero</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cabe el cohete en 10 kg con una carcasa de acero?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 1.792 kg, $m_{resto}$ = 4.95 kg y $\zeta$ = 0.40 (misión común y datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el margen de masa, y cómo lo afecta el largo del tubo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. El mismo cálculo del ejemplo 1</h4>
+<p><strong>Qué no se compara aquí.</strong> La presión de cámara y la tobera, que dependen del área de quemado y se calculan en el modelo de cámara.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>misma misión, mismo material y mismo diámetro que el ejemplo 1.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 6 revisa el presupuesto de masa, que sale igual que en el ejemplo 1.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa con carcasa de acero</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cabe el cohete en 10 kg con una carcasa de acero?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 1.792 kg, $m_{resto}$ = 4.95 kg y $\zeta$ = 0.40 (misión común y datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el margen de masa con los mismos supuestos del ejemplo 1.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. El mismo cálculo del ejemplo 1</h4>
 <p>Con los mismos datos, las cuentas del paso 6 del <a href="ejemplo_1.html">ejemplo 1</a> dan lo mismo:</p>
 <div class="tabla"><table>
 <thead>
@@ -309,21 +309,9 @@ td strong { color: var(--acento); }
 <td>3.26 kg</td>
 </tr>
 </tbody>
-</table></div>
-<h4>2. Por qué el Finocyl podría mejorar este margen</h4>
-<p>La carcasa es un tubo: su masa crece con el largo. Como se verá en el paso F3, el grano Finocyl mide <strong>540 mm</strong>, frente a los <strong>637 mm</strong> del BATES. Un tubo más corto pesa menos, y la fracción de propelente real sería algo mayor que 0.40.</p></div><div class="nota"><h4>S6.1 · $\zeta$ = 0.40, como en el ejemplo 1</h4>
+</table></div></div><div class="nota"><h4>S6.1 · $\zeta$ = 0.40, como en el ejemplo 1</h4>
 <p><strong>Qué se supone.</strong> La misma fracción de propelente del ejemplo 1, para comparar con los mismos supuestos.</p>
-<p><strong>Por qué es conservador aquí.</strong> El tubo del Finocyl es más corto.</p>
-<h5>Estimación aproximada del efecto del largo</h5>
-<p>Si el tubo fuera ~60 % de la estructura (supuesto) y su masa creciera con el largo:</p>
-<ul>
-<li>Estructura: $2.69 - 1.61 + 1.61 \times 540/637 \approx 2.44$ kg</li>
-<li>$\zeta \approx 1.792/(1.792 + 2.44) \approx 0.42$</li>
-<li>Margen ≈ <strong>+0.82 kg</strong></li>
-</ul>
-<blockquote>
-<p>Es solo una indicación del sentido del efecto. El valor real sale de la etapa de carcasa.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (+0.57 kg), igual que en el ejemplo 1. Con el tubo más corto del Finocyl, el margen real sería algo mayor.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F1 define la forma del grano Finocyl. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).</p></div></div></article><article class="paso" id="paso-f1"><div class="paso-cab"><div class="eyebrow">Paso F1</div><h2>Forma del Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué es un grano Finocyl y con qué medidas se describe?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F1 a F3 de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las variables del grano y las fórmulas de sus áreas y su largo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué es un Finocyl</h4>
+<p><strong>Qué falta.</strong> La masa de la carcasa depende del largo del tubo, que todavía no se conoce: sale del diseño del grano.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>con $\zeta$ = 0.40 el presupuesto <strong>cierra</strong> (+0.57 kg), igual que en el ejemplo 1.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso F1 define la forma del grano Finocyl. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).</p></div></div></article><article class="paso" id="paso-f1"><div class="paso-cab"><div class="eyebrow">Paso F1</div><h2>Forma del Finocyl</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué es un grano Finocyl y con qué medidas se describe?</p><p class="viene"><strong>Viene de:</strong> las ecuaciones F1 a F3 de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/docs/03_geometria_finocyl.md"><code>docs/03_geometria_finocyl.md</code></a>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las variables del grano y las fórmulas de sus áreas y su largo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué es un Finocyl</h4>
 <p>Es <strong>un solo grano largo</strong> con un hueco central de forma especial: un cilindro con <strong>aletas</strong> (ranuras) que salen hacia afuera. El nombre viene del inglés <em>fin</em> (aleta) y <em>cylinder</em> (cilindro).</p>
 <p>A diferencia del BATES, no se corta en segmentos, y sus extremos se cubren (se inhiben) para que no quemen.</p>
 <h4>2. Variables</h4>
@@ -543,7 +531,7 @@ td strong { color: var(--acento); }
 </tr>
 </tbody>
 </table></div>
-<p>$G$ en kg/m²s.</p></div><div class="nota"><h4>SF3.1 · Por qué el 95 % y no el 100 %</h4>
+<p>$G$ en kg/m²s. La búsqueda usa una malla de 0.2 mm para ir rápido; el diseño elegido se recalcula después con 0.05 mm (fila 3), por eso algunas cifras cambian en el último decimal (943 → 944 kg/m²s, 1.13 → 1.11 s).</p></div><div class="nota"><h4>SF3.1 · Por qué el 95 % y no el 100 %</h4>
 <p><strong>Qué se supone.</strong> Que el tiempo de combustión útil es el que tarda en quemarse el 95 % del propelente.</p>
 <p><strong>Por qué se acepta.</strong> El último 5 % se quema entre las aletas, con área cada vez menor (la cola). Aporta poco empuje y no sirve para salir del riel.</p>
 <p><strong>Qué tolerancia.</strong> Se admite ±5 % sobre 1.14 s. Con la regresión de la meseta, eso es ±0.4 mm de espesor.</p>
@@ -703,11 +691,24 @@ td strong { color: var(--acento); }
 <h4>2. Largo del grano</h4>
 <p>Es un solo grano, sin separaciones entre segmentos:</p>
 <p>$$L_{grano} = 540\ \text{mm}$$</p>
-<p>A esto se suman las tapas y la tobera, que se diseñan en la etapa de carcasa.</p></div><div class="nota"><h4>S12.1 · Liner y holgura</h4>
+<p>A esto se suman las tapas y la tobera, que se diseñan en las etapas de carcasa y tobera.</p>
+<h4>3. Efecto del largo en la masa</h4>
+<p>La carcasa es un tubo: su masa crece con el largo. El grano Finocyl mide <strong>540 mm</strong>, frente a los <strong>637 mm</strong> del BATES (ejemplo 1, paso 12). Si el tubo fuera ~60 % de la estructura del paso 6 (2.69 kg) y su masa creciera con el largo:</p>
+<ul>
+<li>Estructura: $2.69 - 1.61 + 1.61 \times 540/637 \approx 2.44$ kg</li>
+<li>$\zeta \approx 1.792/(1.792 + 2.44) \approx 0.42$</li>
+<li>Margen ≈ <strong>+0.82 kg</strong>, frente a +0.57 kg del paso 6</li>
+</ul></div><div class="nota"><h4>S12.1 · Liner y holgura</h4>
 <p><strong>Qué se supone.</strong> Los mismos valores del ejemplo 1: liner de 1.0 mm y holgura de 0.25 mm.</p>
 <p><strong>Por qué se acepta.</strong> Se mantiene el mismo tubo para comparar solo el grano.</p>
 <h4>S12.2 · Un solo grano largo</h4>
-<p>Un grano de 540 mm de una sola pieza es más difícil de colar y de manipular que 5 segmentos de 126 mm. Se debe evaluar con el método de fabricación del equipo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tubo de <strong>69.9 mm</strong> de diámetro interior y <strong>540 mm</strong> de largo de grano, más tapas y tobera.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la geometría. Lo que sigue es comparar con el ejemplo 1.</p></div></div></article><section class="resumen" id="comparacion-con-el-ejemplo-1"><h2>Comparación con el ejemplo 1</h2><p>Los dos ejemplos tienen la misma misión, el mismo acero y el mismo diámetro de grano. Solo cambia la forma del grano.</p>
+<p>Un grano de 540 mm de una sola pieza es más difícil de colar y de manipular que 5 segmentos de 126 mm. Se debe evaluar con el método de fabricación del equipo.</p>
+<h4>S12.3 · Estimación gruesa del efecto del largo</h4>
+<p><strong>Qué se supone.</strong> Que el tubo es ~60 % de la estructura del motor y que su masa es proporcional al largo.</p>
+<p><strong>Por qué sirve.</strong> Da el sentido y el orden del efecto: el Finocyl, más corto, deja más margen de masa.</p>
+<blockquote>
+<p>El valor real sale de las etapas de carcasa y tobera.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tubo de <strong>69.9 mm</strong> de diámetro interior y <strong>540 mm</strong> de largo de grano, más tapas y tobera. Por el tubo más corto, el margen de masa sería de unos <strong>+0.82 kg</strong> (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la geometría. Lo que sigue es comparar con el ejemplo 1.</p></div></div></article><section class="resumen" id="comparacion-con-el-ejemplo-1"><h2>Comparación con el ejemplo 1</h2><p>Los dos ejemplos tienen la misma misión, el mismo acero y el mismo diámetro de grano. Solo cambia la forma del grano.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -824,19 +825,19 @@ td strong { color: var(--acento); }
 </tr>
 <tr>
 <td>Estructura del motor</td>
-<td>2.69 kg (≈ 2.44 kg por el tubo corto, S6.1)</td>
+<td>2.69 kg (≈ 2.44 kg por el tubo corto, S12.3)</td>
 <td>2.81 kg (tobera de acero) · <strong>2.46 kg</strong> (tobera de grafito)</td>
 <td>Tobera, paso 25</td>
 </tr>
 <tr>
 <td><strong>$\zeta$</strong></td>
-<td><strong>0.40</strong> (≈ 0.42, S6.1)</td>
+<td><strong>0.40</strong> (≈ 0.42, S12.3)</td>
 <td>0.39 · <strong>0.42</strong></td>
 <td>Tobera, paso 25</td>
 </tr>
 <tr>
 <td><strong>Margen de masa</strong></td>
-<td><strong>+0.57 kg</strong> (≈ +0.82 kg, S6.1)</td>
+<td><strong>+0.57 kg</strong> (≈ +0.82 kg, S12.3)</td>
 <td>+0.45 kg · <strong>+0.80 kg</strong></td>
 <td>Tobera, paso 25</td>
 </tr>
@@ -845,7 +846,7 @@ td strong { color: var(--acento); }
 <p><strong>Qué cambia</strong></p>
 <ul>
 <li><strong>El grano no cambia.</strong> La presión sube al final de la combustión, como se esperaba por la forma de la curva de área (paso F3), pero no pasa de 2.55 MPa.</li>
-<li><strong>La estimación de S6.1 resultó acertada</strong> con la tobera de grafito (+0.80 kg frente a +0.82 kg). Con tobera de acero el margen es menor, +0.45 kg.</li>
+<li><strong>La estimación de S12.3 resultó acertada</strong> con la tobera de grafito (+0.80 kg frente a +0.82 kg). Con tobera de acero el margen es menor, +0.45 kg.</li>
 <li><strong>El Finocyl sigue ganando en masa al BATES</strong> con acero: 300 g más de margen, por el tubo más corto.</li>
 </ul>
 <p>La cola del Finocyl alarga la combustión hasta 1.39 s (modelo de cámara, paso 15), pero el impulso total es el mismo: 1827 N·s.</p></section>

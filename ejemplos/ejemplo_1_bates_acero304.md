@@ -845,7 +845,7 @@ Cinco segmentos con cuatro separaciones entre ellos:
 
 $$L_{granos} = N\,L_0 + (N - 1)\,s = 5(125.84) + 4(2) = 637\ \text{mm}$$
 
-A este largo se suman las tapas y la tobera, que se diseñan en la etapa de carcasa.
+A este largo se suman las tapas y la tobera, que se diseñan en las etapas de carcasa y tobera.
 
 #### 3. Carga volumétrica
 
@@ -881,7 +881,7 @@ Un BATES suele tener entre 70 y 80 %. Este tiene **45 %**: es el precio del alma
 
 > **Resultado del paso 12:** tubo de **69.9 mm** de diámetro interior como mínimo y **637 mm** de largo de granos, más tapas y tobera.
 >
-> **Con este resultado →** termina la geometría. El siguiente paso es el modelo de cámara: presión, garganta de la tobera y espesor de la carcasa.
+> **Con este resultado →** termina la geometría. Lo que sigue es el modelo de cámara (presión y garganta), la carcasa (espesor de pared y $\zeta$ real) y la tobera.
 
 ---
 
@@ -933,6 +933,7 @@ Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la e
 - **El grano no cambia.** La presión queda en la meseta y el flujo másico por debajo del límite, como suponían S10.1 y S11.5.
 - **El presupuesto sigue cerrando, pero con menos margen.** Con tobera de acero sobran solo 150 g. Con tobera de grafito y aluminio, 500 g.
 - **El tubo es más delgado de lo supuesto:** la presión pide apenas ~1 mm de pared, y solo el tubo de 1.24 mm cierra la masa (carcasa, paso 21).
+- **El criterio de ajuste de S11.3 era conservador.** Con pared de 1.24 mm en vez de 3 mm, 4 segmentos también cabrían en el fuselaje (tubo de ~80 mm por fuera). N = 5 sigue siendo buena elección: con 4 segmentos el tubo necesitaría 77 mm de interior y ya no serviría el tubo comercial de 76.2 mm.
 
 Con esto quedan resueltos los tres pendientes de la lista anterior.
 

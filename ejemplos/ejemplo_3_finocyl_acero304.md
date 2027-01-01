@@ -79,7 +79,7 @@ Al final de cada paso se indica el **resultado** y qué permite calcular en el *
 
 **Viene de:** $m_p$ = 1.792 kg, $m_{resto}$ = 4.95 kg y $\zeta$ = 0.40 (misión común y datos de entrada).
 
-**Qué se obtiene:** el margen de masa, y cómo lo afecta el largo del tubo.
+**Qué se obtiene:** el margen de masa con los mismos supuestos del ejemplo 1.
 
 <table>
 <tr><th width="60%">Resolución</th><th width="40%">Suposición y análisis</th></tr>
@@ -98,10 +98,6 @@ Con los mismos datos, las cuentas del paso 6 del [ejemplo 1](ejemplo_1_bates_ace
 | **Margen** | 10 − 9.43 | **+0.57 kg** |
 | Estructura máxima | 10 − 4.95 − 1.792 | 3.26 kg |
 
-#### 2. Por qué el Finocyl podría mejorar este margen
-
-La carcasa es un tubo: su masa crece con el largo. Como se verá en el paso F3, el grano Finocyl mide **540 mm**, frente a los **637 mm** del BATES. Un tubo más corto pesa menos, y la fracción de propelente real sería algo mayor que 0.40.
-
 </td>
 <td valign="top">
 
@@ -109,23 +105,13 @@ La carcasa es un tubo: su masa crece con el largo. Como se verá en el paso F3, 
 
 **Qué se supone.** La misma fracción de propelente del ejemplo 1, para comparar con los mismos supuestos.
 
-**Por qué es conservador aquí.** El tubo del Finocyl es más corto.
-
-##### Estimación aproximada del efecto del largo
-
-Si el tubo fuera ~60 % de la estructura (supuesto) y su masa creciera con el largo:
-
-- Estructura: $2.69 - 1.61 + 1.61 \times 540/637 \approx 2.44$ kg
-- $\zeta \approx 1.792/(1.792 + 2.44) \approx 0.42$
-- Margen ≈ **+0.82 kg**
-
-> Es solo una indicación del sentido del efecto. El valor real sale de la etapa de carcasa.
+**Qué falta.** La masa de la carcasa depende del largo del tubo, que todavía no se conoce: sale del diseño del grano.
 
 </td>
 </tr>
 </table>
 
-> **Resultado del paso 6:** con $\zeta$ = 0.40 el presupuesto **cierra** (+0.57 kg), igual que en el ejemplo 1. Con el tubo más corto del Finocyl, el margen real sería algo mayor.
+> **Resultado del paso 6:** con $\zeta$ = 0.40 el presupuesto **cierra** (+0.57 kg), igual que en el ejemplo 1.
 >
 > **Con este resultado →** el paso F1 define la forma del grano Finocyl. La $\zeta$ supuesta se verifica en las etapas de carcasa y tobera (resumen al final).
 
@@ -304,7 +290,7 @@ Cumplen los dos criterios **161 combinaciones**. Las más parejas son:
 | 4.6 % | 12 | 5 mm | 22 mm | 25 mm | 551 mm | 1.13 s | 936 | 52 % |
 | 5.2 % | 12 | 3 mm | 22 mm | 25 mm | 530 mm | 1.13 s | 958 | 54 % |
 
-$G$ en kg/m²s.
+$G$ en kg/m²s. La búsqueda usa una malla de 0.2 mm para ir rápido; el diseño elegido se recalcula después con 0.05 mm (fila 3), por eso algunas cifras cambian en el último decimal (943 → 944 kg/m²s, 1.13 → 1.11 s).
 
 </td>
 <td valign="top">
@@ -443,7 +429,15 @@ Es un solo grano, sin separaciones entre segmentos:
 
 $$L_{grano} = 540\ \text{mm}$$
 
-A esto se suman las tapas y la tobera, que se diseñan en la etapa de carcasa.
+A esto se suman las tapas y la tobera, que se diseñan en las etapas de carcasa y tobera.
+
+#### 3. Efecto del largo en la masa
+
+La carcasa es un tubo: su masa crece con el largo. El grano Finocyl mide **540 mm**, frente a los **637 mm** del BATES (ejemplo 1, paso 12). Si el tubo fuera ~60 % de la estructura del paso 6 (2.69 kg) y su masa creciera con el largo:
+
+- Estructura: $2.69 - 1.61 + 1.61 \times 540/637 \approx 2.44$ kg
+- $\zeta \approx 1.792/(1.792 + 2.44) \approx 0.42$
+- Margen ≈ **+0.82 kg**, frente a +0.57 kg del paso 6
 
 </td>
 <td valign="top">
@@ -458,11 +452,19 @@ A esto se suman las tapas y la tobera, que se diseñan en la etapa de carcasa.
 
 Un grano de 540 mm de una sola pieza es más difícil de colar y de manipular que 5 segmentos de 126 mm. Se debe evaluar con el método de fabricación del equipo.
 
+#### S12.3 · Estimación gruesa del efecto del largo
+
+**Qué se supone.** Que el tubo es ~60 % de la estructura del motor y que su masa es proporcional al largo.
+
+**Por qué sirve.** Da el sentido y el orden del efecto: el Finocyl, más corto, deja más margen de masa.
+
+> El valor real sale de las etapas de carcasa y tobera.
+
 </td>
 </tr>
 </table>
 
-> **Resultado del paso 12:** tubo de **69.9 mm** de diámetro interior y **540 mm** de largo de grano, más tapas y tobera.
+> **Resultado del paso 12:** tubo de **69.9 mm** de diámetro interior y **540 mm** de largo de grano, más tapas y tobera. Por el tubo más corto, el margen de masa sería de unos **+0.82 kg** (estimación).
 >
 > **Con este resultado →** termina la geometría. Lo que sigue es comparar con el ejemplo 1.
 
@@ -510,14 +512,14 @@ Este ejemplo supuso la fracción de propelente $\zeta$ en el paso 6, porque la e
 | Liner | 1.0 mm | **2.94 mm** (el tubo delgado deja más espacio) | Carcasa, paso 18 |
 | Pernos M5 por tapa | — | 15 | Carcasa, paso 19 |
 | Largo del tubo | — | 600 mm (97 mm menos que el BATES) | Carcasa, paso 21 |
-| Estructura del motor | 2.69 kg (≈ 2.44 kg por el tubo corto, S6.1) | 2.81 kg (tobera de acero) · **2.46 kg** (tobera de grafito) | Tobera, paso 25 |
-| **$\zeta$** | **0.40** (≈ 0.42, S6.1) | 0.39 · **0.42** | Tobera, paso 25 |
-| **Margen de masa** | **+0.57 kg** (≈ +0.82 kg, S6.1) | +0.45 kg · **+0.80 kg** | Tobera, paso 25 |
+| Estructura del motor | 2.69 kg (≈ 2.44 kg por el tubo corto, S12.3) | 2.81 kg (tobera de acero) · **2.46 kg** (tobera de grafito) | Tobera, paso 25 |
+| **$\zeta$** | **0.40** (≈ 0.42, S12.3) | 0.39 · **0.42** | Tobera, paso 25 |
+| **Margen de masa** | **+0.57 kg** (≈ +0.82 kg, S12.3) | +0.45 kg · **+0.80 kg** | Tobera, paso 25 |
 
 **Qué cambia**
 
 - **El grano no cambia.** La presión sube al final de la combustión, como se esperaba por la forma de la curva de área (paso F3), pero no pasa de 2.55 MPa.
-- **La estimación de S6.1 resultó acertada** con la tobera de grafito (+0.80 kg frente a +0.82 kg). Con tobera de acero el margen es menor, +0.45 kg.
+- **La estimación de S12.3 resultó acertada** con la tobera de grafito (+0.80 kg frente a +0.82 kg). Con tobera de acero el margen es menor, +0.45 kg.
 - **El Finocyl sigue ganando en masa al BATES** con acero: 300 g más de margen, por el tubo más corto.
 
 La cola del Finocyl alarga la combustión hasta 1.39 s (modelo de cámara, paso 15), pero el impulso total es el mismo: 1827 N·s.

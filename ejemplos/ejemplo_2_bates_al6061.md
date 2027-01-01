@@ -384,7 +384,7 @@ Es un supuesto para comprobar que el tubo cabe en el fuselaje. El espesor real s
 
 > **Resultado del paso 12:** tubo de **69.9 mm** de diámetro interior con liner de 1 mm (71.9 mm con liner de 2 mm) y **637 mm** de largo de granos, más tapas y tobera.
 >
-> **Con este resultado →** termina la geometría. Lo que sigue es comparar con el ejemplo 1 y, más adelante, el modelo de cámara y la carcasa.
+> **Con este resultado →** termina la geometría. Lo que sigue es comparar con el ejemplo 1 y, más adelante, el modelo de cámara, la carcasa y la tobera.
 
 ---
 
