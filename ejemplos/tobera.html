@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tobera · Atlas X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
+html, body { margin: 0; }
+/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Suposición y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="intro">
+  <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
+  <h1>Tobera — pasos 22 a 25</h1>
+  <p>Este documento diseña la <strong>tobera</strong>: la pieza que acelera el gas de la cámara y lo convierte en empuje. Parte de la garganta calculada en el modelo de cámara y define la relación de expansión, el perfil, el material y la masa. Con esa masa actualiza la fracción de propelente de la etapa de carcasa.</p>
+<p>Sirve para los tres ejemplos, porque los tres tienen la misma garganta de 26.7 mm (el Finocyl, 26.5 mm).</p>
+<p>Cálculo: <code>python3 scripts/tobera.py</code>. Todas las cuentas son fórmulas de flujo isentrópico en una dimensión. <strong>No hay simulación.</strong></p>
+</header>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-22">Paso 22 (relación de expansión)</a><i>→</i><a href="#paso-23">Paso 23 (coeficiente de empuje)</a><i>→</i><a href="#paso-24">Paso 24 (perfil y erosión)</a><i>→</i><a href="#paso-25">Paso 25 (material, masa y $\zeta$)</a><i>→</i><a href="#resumen">Resumen</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De los documentos anteriores</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué datos necesita el diseño de la tobera?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la garganta, las propiedades del gas y el espacio disponible.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Valor</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$d_t$</td>
+<td>Diámetro de garganta</td>
+<td>26.7 mm</td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+<tr>
+<td>$P_c$</td>
+<td>Presión de cámara de diseño</td>
+<td>2.5 MPa</td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+<tr>
+<td>$\gamma$</td>
+<td>Relación de calores específicos</td>
+<td>1.135</td>
+<td>Modelo de cámara, paso 13</td>
+</tr>
+<tr>
+<td>$c^*$</td>
+<td>Velocidad característica</td>
+<td>893 m/s</td>
+<td>Modelo de cámara, paso 13</td>
+</tr>
+<tr>
+<td>$T_c$</td>
+<td>Temperatura de la cámara</td>
+<td>1634 K</td>
+<td>Modelo de cámara, paso 13</td>
+</tr>
+<tr>
+<td>$C_F$</td>
+<td>Coeficiente de empuje usado en la misión</td>
+<td>1.142</td>
+<td>Modelo de cámara, paso 13</td>
+</tr>
+<tr>
+<td>$D_i$</td>
+<td>Interior del tubo</td>
+<td>73.72 mm (acero), 69.84 mm (aluminio)</td>
+<td>Carcasa, paso 18</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Masa de tobera estimada en la carcasa</td>
+<td>0.69 kg (acero), 0.62 kg (aluminio)</td>
+<td>Carcasa, paso 20</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>SD.1 · Una tobera para los tres ejemplos</h4>
+<p><strong>Qué se supone.</strong> Se diseña con $d_t$ = 26.7 mm. El Finocyl necesita 26.5 mm.</p>
+<p><strong>Por qué se acepta.</strong> La diferencia es de 0.2 mm. La tobera se fabrica con la garganta de cada grano; el resto del perfil es igual.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>garganta de 26.7 mm, gas a 2.5 MPa y 1634 K, y un tubo de 69.84 a 73.72 mm de interior.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 22 elige cuánto se expande el gas.</p></div></div></article><article class="paso" id="paso-22"><div class="paso-cab"><div class="eyebrow">Paso 22</div><h2>Relación de expansión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué tan grande debe ser la salida de la tobera?</p><p class="viene"><strong>Viene de:</strong> $P_c$, $\gamma$ y $d_t$ (datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la relación de áreas óptima y la elegida, con el diámetro de salida.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Qué hace la tobera</h4>
+<p>El gas sale de la cámara lento y caliente. En la <strong>convergente</strong> se acelera hasta la velocidad del sonido, que alcanza justo en la <strong>garganta</strong>. En la <strong>divergente</strong> se sigue acelerando, ya a velocidad supersónica, mientras se enfría y pierde presión.</p>
+<h4>2. Variables</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\varepsilon = A_e/A_t$</td>
+<td>Relación de expansión: área de salida / área de garganta</td>
+</tr>
+<tr>
+<td>$p_e$</td>
+<td>Presión del gas a la salida</td>
+</tr>
+<tr>
+<td>$p_a$</td>
+<td>Presión del aire: 101.3 kPa al nivel del mar, 89.9 kPa a 1000 m</td>
+</tr>
+<tr>
+<td>$M_e$</td>
+<td>Número de Mach a la salida</td>
+</tr>
+</tbody>
+</table></div>
+<h4>3. Expansión óptima</h4>
+<p>El empuje es máximo cuando el gas sale a la presión del aire, $p_e = p_a$. Para eso, el Mach de salida debe ser:</p>
+<p>$$M_e = \sqrt{\frac{2}{\gamma - 1}\left[\left(\frac{p_c}{p_e}\right)^{\frac{\gamma-1}{\gamma}} - 1\right]}$$</p>
+<p>y la relación de áreas:</p>
+<p>$$\varepsilon = \frac{1}{M_e}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M_e^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Altura</th>
+<th>$p_a$</th>
+<th>$M_e$</th>
+<th>$\varepsilon$ óptima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nivel del mar</td>
+<td>101.3 kPa</td>
+<td>2.62</td>
+<td><strong>4.64</strong></td>
+</tr>
+<tr>
+<td>1000 m</td>
+<td>89.9 kPa</td>
+<td>2.68</td>
+<td>5.08</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>S22.1 · Expansión al nivel del mar</h4>
+<p><strong>Qué se supone.</strong> La tobera se optimiza para el aire del nivel del mar.</p>
+<p><strong>Por qué.</strong> El motor quema en los primeros ~70 m de vuelo (misión común, paso 4). A 1000 m ya no hay empuje.</p>
+<p><strong>Qué falta.</strong> Confirmar la altura del sitio de lanzamiento de LASC. Si está alto, la presión del aire es menor y conviene una $\varepsilon$ algo mayor.</p>
+<h4>S22.2 · Flujo isentrópico con $\gamma$ constante</h4>
+<p><strong>Qué se supone.</strong> Gas ideal sin fricción ni pérdida de calor, con $\gamma$ constante.</p>
+<p><strong>Qué no incluye.</strong> Las partículas de sales de potasio, que no se aceleran igual que el gas. Es una de las pérdidas que se revisan en el paso 23.</p></div></div><div class="fila"><div class="res"><h4>4. Qué pasa con otras relaciones de área</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$\varepsilon$</th>
+<th>$C_F$ ideal (0 m)</th>
+<th>$p_e$</th>
+<th>$d_e$</th>
+<th>Largo de divergente a 15°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1.389</td>
+<td>329 kPa</td>
+<td>37.8 mm</td>
+<td>21 mm</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.445</td>
+<td>183 kPa</td>
+<td>46.2 mm</td>
+<td>37 mm</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>1.465</strong></td>
+<td><strong>124 kPa</strong></td>
+<td><strong>53.4 mm</strong></td>
+<td><strong>50 mm</strong></td>
+</tr>
+<tr>
+<td>4.64</td>
+<td>1.468</td>
+<td>101 kPa</td>
+<td>57.5 mm</td>
+<td>57 mm</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.459</td>
+<td>72 kPa</td>
+<td>65.4 mm</td>
+<td>72 mm</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1.426</td>
+<td>50 kPa</td>
+<td>75.5 mm</td>
+<td>91 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>El coeficiente de empuje $C_F$ se define en el paso 23.</p>
+<h4>5. Elección: $\varepsilon$ = 4.0</h4>
+<p>$$d_e = d_t\sqrt{\varepsilon} = 26.7\sqrt{4.0} = 53.4\ \text{mm}$$</p></div><div class="nota"><h4>S22.3 · Por qué 4.0 y no la óptima</h4>
+<ul>
+<li><strong>El empuje casi no cambia:</strong> $C_F$ baja solo 0.2 % (de 1.468 a 1.465).</li>
+<li><strong>La tobera es 7 mm más corta</strong> y más liviana.</li>
+<li><strong>Sale con un poco de presión de más</strong> (124 kPa). Es más seguro que quedarse corto: con demasiada expansión, el chorro puede separarse de la pared.</li>
+</ul>
+<p><strong>Por qué estos valores en la tabla:</strong> de 2 a 8, para mostrar que el óptimo es plano y que la pérdida crece rápido con toberas demasiado grandes.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$\varepsilon$ = <strong>4.0</strong>, salida de <strong>53.4 mm</strong> de diámetro, con una pérdida de 0.2 % frente a la óptima.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 23 calcula el coeficiente de empuje y lo compara con el usado en la misión.</p></div></div></article><article class="paso" id="paso-23"><div class="paso-cab"><div class="eyebrow">Paso 23</div><h2>Coeficiente de empuje</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto empuje puede dar esta tobera y qué tan conservador es el $I_{sp}$ de 104 s usado en la misión?</p><p class="viene"><strong>Viene de:</strong> $\varepsilon$ = 4.0 (paso 22), $c^*$ y $C_F$ de la misión (datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el $C_F$ ideal, la pérdida por divergencia y la eficiencia que implica el $I_{sp}$ de la misión.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Coeficiente de empuje</h4>
+<p>Dice cuánto multiplica la tobera el empuje que daría la presión sola sobre la garganta:</p>
+<p>$$F = C_F\,P_c\,A_t$$</p>
+<p>$$C_F = \sqrt{\frac{2\gamma^2}{\gamma-1}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{\gamma-1}}\left[1 - \left(\frac{p_e}{p_c}\right)^{\frac{\gamma-1}{\gamma}}\right]} + \left(\frac{p_e - p_a}{p_c}\right)\varepsilon$$</p>
+<ul>
+<li>El primer término es el empuje por la <strong>velocidad</strong> del gas.</li>
+<li>El segundo es el empuje por la <strong>presión</strong> sobrante en la salida.</li>
+</ul>
+<p>Con $\varepsilon$ = 4.0 al nivel del mar: $C_F$ = <strong>1.465</strong>.</p>
+<h4>2. Pérdida por divergencia</h4>
+<p>El gas sale en forma de cono, no recto hacia atrás. Solo cuenta la parte del empuje alineada con el eje:</p>
+<p>$$\lambda = \frac{1 + \cos\alpha}{2}$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semiángulo $\alpha$</th>
+<th>$\lambda$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12°</td>
+<td>0.989</td>
+</tr>
+<tr>
+<td><strong>15°</strong></td>
+<td><strong>0.983</strong></td>
+</tr>
+<tr>
+<td>18°</td>
+<td>0.976</td>
+</tr>
+</tbody>
+</table></div>
+<p>$$C_F = 1.465 \times 0.983 = 1.440$$</p>
+<h4>3. Comparación con la misión</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>$C_F$</th>
+<th>$I_{sp} = c^*C_F/g_0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ideal</td>
+<td>1.465</td>
+<td>133 s</td>
+</tr>
+<tr>
+<td>Con divergencia de 15°</td>
+<td>1.440</td>
+<td>131 s</td>
+</tr>
+<tr>
+<td><strong>Usado en la misión</strong></td>
+<td><strong>1.142</strong></td>
+<td><strong>104 s</strong></td>
+</tr>
+<tr>
+<td>Eficiencia implícita</td>
+<td>1.142/1.440 = <strong>0.79</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>S23.1 · Por qué la misión usa 79 %</h4>
+<p>El $I_{sp}$ de 104 s viene del modelo termoquímico previo, que ya incluía pérdidas. Las pérdidas reales de un motor KNSB son:</p>
+<ul>
+<li><strong>Partículas:</strong> las sales de potasio no se aceleran tanto como el gas (flujo bifásico).</li>
+<li><strong>Combustión incompleta:</strong> el $c^*$ real es menor que el teórico.</li>
+<li><strong>Fricción y calor</strong> en la pared de la tobera.</li>
+</ul>
+<p>Una eficiencia del 79 % es <strong>conservadora</strong>.</p>
+<h4>S23.2 · Qué pasa si la tobera rinde más</h4>
+<p>Si el $I_{sp}$ real fuera 120 s, harían falta <strong>1.55 kg</strong> de propelente en vez de 1.79 kg (misión común, paso 5). Es decir, el diseño actual tiene margen de impulso.</p>
+<p><strong>Cómo se sabe.</strong> Con la prueba estática: empuje y presión medidos dan el $C_F$ y el $c^*$ reales.</p>
+<h4>S23.3 · Sensibilidad a la presión</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$P_c$</th>
+<th>$C_F$ ideal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0 MPa</td>
+<td>1.424</td>
+</tr>
+<tr>
+<td>2.5 MPa</td>
+<td>1.465</td>
+</tr>
+<tr>
+<td>3.0 MPa</td>
+<td>1.492</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Dentro de la meseta, $C_F$ cambia menos de 3 %.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$C_F$ = <strong>1.440</strong> con divergencia de 15°. El $I_{sp}$ de la misión (104 s) equivale a una eficiencia de <strong>79 %</strong>: es conservador.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 24 dibuja el perfil de la tobera.</p></div></div></article><article class="paso" id="paso-24"><div class="paso-cab"><div class="eyebrow">Paso 24</div><h2>Perfil y erosión de la garganta</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué forma y qué medidas tiene la tobera, y qué pasa si la garganta se desgasta?</p><p class="viene"><strong>Viene de:</strong> $d_t$, $d_e$ (paso 22), $\alpha$ = 15° (paso 23) y $D_i$ (datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> las medidas del perfil y el efecto de la erosión sobre la presión.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Perfil cónico</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tramo</th>
+<th>Medida</th>
+<th>Tubo de acero</th>
+<th>Tubo de aluminio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tapón (entra en el tubo)</td>
+<td>Largo</td>
+<td>25 mm</td>
+<td>25 mm</td>
+</tr>
+<tr>
+<td>Entrada de la convergente</td>
+<td>Diámetro ($D_i$ − 6 mm)</td>
+<td>67.7 mm</td>
+<td>63.8 mm</td>
+</tr>
+<tr>
+<td>Convergente a 45°</td>
+<td>Largo</td>
+<td>20.5 mm</td>
+<td>18.6 mm</td>
+</tr>
+<tr>
+<td>Garganta</td>
+<td>Diámetro / tramo recto</td>
+<td>26.7 mm / 2 mm</td>
+<td>26.7 mm / 2 mm</td>
+</tr>
+<tr>
+<td>Divergente a 15°</td>
+<td>Largo</td>
+<td>49.8 mm</td>
+<td>49.8 mm</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>Diámetro</td>
+<td>53.4 mm</td>
+<td>53.4 mm</td>
+</tr>
+<tr>
+<td><strong>Largo total</strong></td>
+<td></td>
+<td><strong>~77 mm</strong></td>
+<td><strong>~77 mm</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Largo de la divergente:</p>
+<p>$$L_{div} = \frac{(d_e - d_t)/2}{\tan 15°} = \frac{(53.4 - 26.7)/2}{0.268} = 49.8\ \text{mm}$$</p>
+<p>El escalón de 3 mm en la entrada sirve de apoyo para el liner y el grano.</p>
+<h4>2. Temperaturas del gas</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>Cálculo</th>
+<th>Temperatura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cámara</td>
+<td>—</td>
+<td>1634 K</td>
+</tr>
+<tr>
+<td>Garganta</td>
+<td>$T_c \cdot 2/(\gamma+1)$</td>
+<td>1531 K</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>$T_c\,(p_e/p_c)^{(\gamma-1)/\gamma}$</td>
+<td>1143 K</td>
+</tr>
+</tbody>
+</table></div>
+<p>La garganta es donde el gas está más caliente <strong>y</strong> va más rápido: es el punto de mayor desgaste.</p></div><div class="nota"><h4>S24.1 · Perfil cónico en vez de campana</h4>
+<p><strong>Qué se supone.</strong> Una divergente cónica de 15°.</p>
+<p><strong>Por qué.</strong> Es fácil de tornear y pierde solo 1.7 %. Una tobera de campana ganaría ~1 % pero necesita control numérico.</p>
+<h4>S24.2 · Convergente a 45°</h4>
+<p><strong>Por qué.</strong> Es corta y cabe dentro del tapón de 25 mm. La convergente casi no afecta el empuje; solo debe guiar el gas sin escalones bruscos.</p>
+<h4>S24.3 · Redondeo de la garganta</h4>
+<p><strong>Qué se recomienda.</strong> Redondear la unión de la convergente con la garganta, con un radio cercano al radio de garganta (~13 mm), y dejar un tramo recto corto de 2 mm.</p>
+<p><strong>Por qué.</strong> Evita que el flujo se despegue en la esquina y reduce la erosión.</p>
+<blockquote>
+<p>Es una práctica habitual, por confirmar al fabricar.</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>3. Erosión de la garganta</h4>
+<p>Si la garganta se agranda, el gas sale más fácil y la presión baja. Con la fórmula del modelo de cámara (paso 14), $P \propto A_t^{-1/(1-n)}$:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Aumento del diámetro de garganta</th>
+<th>Presión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2.50 MPa</td>
+</tr>
+<tr>
+<td>+0.25 mm</td>
+<td>2.45 MPa</td>
+</tr>
+<tr>
+<td>+0.50 mm</td>
+<td>2.41 MPa</td>
+</tr>
+<tr>
+<td>+1.00 mm</td>
+<td>2.32 MPa</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>S24.4 · La erosión no es crítica</h4>
+<p>Incluso con 1 mm de desgaste la presión sigue en la meseta (por encima de 1.5 MPa), y baja solo 7 %. El impulso casi no cambia, porque la masa de propelente es la misma.</p>
+<p><strong>Qué sí importa.</strong> Para una tobera <strong>reutilizable</strong>, medir la garganta después de cada prueba.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tobera cónica de <strong>~77 mm</strong> de largo: convergente a 45°, garganta de 26.7 mm, divergente a 15° y salida de 53.4 mm. Una erosión de 1 mm baja la presión solo a 2.32 MPa.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 25 elige el material y calcula la masa.</p></div></div></article><article class="paso" id="paso-25"><div class="paso-cab"><div class="eyebrow">Paso 25</div><h2>Material, masa y fracción de propelente</h2><p class="pregunta"><strong>Pregunta:</strong> ¿de qué se hace la tobera, cuánto pesa y cómo cambia la fracción de propelente?</p><p class="viene"><strong>Viene de:</strong> el perfil (paso 24) y la masa de la estructura sin tobera (carcasa, paso 21).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> dos opciones de material, sus masas y la $\zeta$ actualizada de cada ejemplo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Dos opciones</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Opción A</th>
+<th>Opción B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material</td>
+<td>Acero al carbono (p. ej. 1020 o 1045), una sola pieza</td>
+<td>Cuerpo de aluminio 6061-T6 con inserto de grafito</td>
+</tr>
+<tr>
+<td>Dónde va el grafito</td>
+<td>—</td>
+<td>Final de la convergente, garganta y toda la divergente</td>
+</tr>
+<tr>
+<td>Espesor de pared</td>
+<td>4 mm en la divergente</td>
+<td>Grafito: 8 mm en la garganta, 5 mm en la divergente; camisa de Al de 3 mm</td>
+</tr>
+<tr>
+<td>Fabricación</td>
+<td>Torno, una pieza</td>
+<td>Torno, dos piezas y ajuste</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Masas (tubo de acero / tubo de aluminio)</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Opción A: acero</th>
+<th>Opción B: grafito + aluminio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masa de la tobera</td>
+<td>0.64 / 0.57 kg</td>
+<td><strong>0.28 / 0.26 kg</strong></td>
+</tr>
+<tr>
+<td>Del cual, grafito</td>
+<td>—</td>
+<td>0.07 kg</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se calculan como piezas de revolución: cada tramo es un cono truncado, $V = \frac{\pi L}{3}(R_1^2 + R_1R_2 + R_2^2)$, y se resta el hueco por donde pasa el gas.</p>
+<h4>3. Fuerza sobre la tobera</h4>
+<p>La presión empuja la tobera hacia afuera con $P_{MEOP}(A_i - A_t)$:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tubo de acero</th>
+<th>Tubo de aluminio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuerza</td>
+<td>11.1 kN</td>
+<td>9.8 kN</td>
+</tr>
+<tr>
+<td>Con la que se calcularon los pernos</td>
+<td>12.8 kN</td>
+<td>11.5 kN</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los pernos de la carcasa (paso 19) se calcularon con la tapa completa, así que <strong>alcanzan</strong> para la tobera.</p></div><div class="nota"><h4>S25.1 · Opción A: acero</h4>
+<p><strong>A favor.</strong> Una sola pieza, barata, resistente al choque térmico. Es la práctica habitual en motores amateur de KNSB, cuya llama es relativamente fría (1634 K).</p>
+<p><strong>En contra.</strong> Es la más pesada.</p>
+<h4>S25.2 · Opción B: grafito y aluminio</h4>
+<p><strong>A favor.</strong> Pesa menos de la mitad. El grafito resiste muy bien la temperatura y casi no se erosiona en combustiones cortas.</p>
+<p><strong>En contra.</strong></p>
+<ul>
+<li>El grafito es frágil: hay que sostenerlo bien y protegerlo de golpes.</li>
+<li>El aluminio de la convergente, antes del grafito, queda expuesto al gas de la cámara. Necesita una capa protectora (por ejemplo, resina con carga cerámica), <strong>por verificar en la prueba estática</strong>.</li>
+<li>Hay que conseguir grafito de grado adecuado.</li>
+</ul>
+<h4>S25.3 · Densidades</h4>
+<p>Acero 7850, aluminio 2700 y grafito 1800 kg/m³ (valores típicos).</p></div></div><div class="fila"><div class="res"><h4>4. Fracción de propelente actualizada</h4>
+<p>Se reemplaza la tobera estimada en la carcasa (paso 20) por la de este paso:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tobera</th>
+<th>Ej. 1: BATES + acero</th>
+<th>Ej. 3: Finocyl + acero</th>
+<th>Ej. 2: BATES + aluminio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura</td>
+<td>A</td>
+<td>3.11 kg</td>
+<td>2.81 kg</td>
+<td>2.38 kg</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>B</strong></td>
+<td><strong>2.76 kg</strong></td>
+<td><strong>2.46 kg</strong></td>
+<td><strong>2.07 kg</strong></td>
+</tr>
+<tr>
+<td>$\zeta$</td>
+<td>A</td>
+<td>0.366</td>
+<td>0.389</td>
+<td>0.429</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>B</strong></td>
+<td><strong>0.394</strong></td>
+<td><strong>0.422</strong></td>
+<td><strong>0.464</strong></td>
+</tr>
+<tr>
+<td>Margen</td>
+<td>A</td>
+<td>+0.15 kg</td>
+<td>+0.45 kg</td>
+<td>+0.88 kg</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>B</strong></td>
+<td><strong>+0.50 kg</strong></td>
+<td><strong>+0.80 kg</strong></td>
+<td><strong>+1.19 kg</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Con la carcasa (paso 21) el margen era +0.10, +0.40 y +0.82 kg.</p></div><div class="nota"><h4>S25.4 · Qué se gana</h4>
+<ul>
+<li><strong>Con acero (opción A):</strong> la tobera es algo más corta que la estimada en la carcasa ($\varepsilon$ 4.0 en vez de 4.64) y gana ~50 g.</li>
+<li><strong>Con grafito (opción B):</strong> se ganan <strong>~0.35 kg</strong> en cualquier ejemplo.</li>
+</ul>
+<blockquote>
+<p>Para el acero, el margen del ejemplo 1 pasa de 100 g a <strong>500 g</strong>: es la diferencia entre un diseño justo y uno con holgura.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tobera de <strong>acero de ~0.64 kg</strong> o de <strong>grafito con aluminio de ~0.28 kg</strong>. Con la opción B, la $\zeta$ real es <strong>0.39, 0.42 y 0.46</strong> y los márgenes, <strong>+0.50, +0.80 y +1.19 kg</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda el resumen y lo que falta para fabricar.</p></div></div></article><section class="resumen" id="resumen-de-la-tobera"><h2>Resumen de la tobera</h2><div class="tabla"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garganta</td>
+<td>26.7 mm (26.5 mm para el Finocyl)</td>
+</tr>
+<tr>
+<td>Relación de expansión</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>53.4 mm</td>
+</tr>
+<tr>
+<td>Convergente / divergente</td>
+<td>45° / 15°, cónicas</td>
+</tr>
+<tr>
+<td>Largo total</td>
+<td>~77 mm, con un tapón de 25 mm</td>
+</tr>
+<tr>
+<td>$C_F$ ideal con divergencia</td>
+<td>1.440 (misión: 1.142, eficiencia 79 %)</td>
+</tr>
+<tr>
+<td>Presión con 1 mm de erosión</td>
+<td>2.32 MPa, dentro de la meseta</td>
+</tr>
+<tr>
+<td>Masa</td>
+<td>0.64 kg en acero; 0.28 kg en grafito + aluminio</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fracción de propelente y margen de masa, con la tobera B:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ej. 1: BATES + acero</th>
+<th>Ej. 2: BATES + aluminio</th>
+<th>Ej. 3: Finocyl + acero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\zeta$ supuesta en el ejemplo</td>
+<td>0.40</td>
+<td>0.55</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>$\zeta$ con carcasa y tobera B</td>
+<td>0.39</td>
+<td>0.46</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td>Margen</td>
+<td>+0.50 kg</td>
+<td>+1.19 kg</td>
+<td>+0.80 kg</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué se concluye</strong></p>
+<ul>
+<li><strong>El diseño de la tobera tiene poco riesgo:</strong> el empuje es poco sensible a $\varepsilon$, a la presión y a la erosión.</li>
+<li><strong>El $I_{sp}$ de la misión es conservador:</strong> la tobera podría rendir hasta ~131 s, frente a los 104 s supuestos.</li>
+<li><strong>El inserto de grafito vale la pena,</strong> sobre todo para la carcasa de acero.</li>
+</ul>
+<p><strong>Pendiente:</strong></p>
+<ol>
+<li><strong>Prueba estática:</strong> medir empuje y presión para obtener el $C_F$ y el $c^*$ reales.</li>
+<li><strong>Altura del sitio de lanzamiento de LASC,</strong> para ajustar $\varepsilon$.</li>
+<li><strong>Grafito:</strong> conseguir un proveedor y definir el ajuste del inserto en el cuerpo de aluminio.</li>
+<li><strong>Protección de la convergente de aluminio</strong> en la opción B.</li>
+</ol></section>
+</main>
+</body>
+</html>
