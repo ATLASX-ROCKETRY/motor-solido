@@ -152,14 +152,14 @@
   var DEF = [
     ["m0", "Masa al despegue m₀", 6, 14, 0.1, 10, "kg", 1, "Paso 1"],
     ["hap", "Apogeo objetivo h_ap", 500, 1500, 50, 1000, "m", 0, "Paso 1"],
-    ["D", "Diámetro del fuselaje", 100, 200, 5, 150, "mm", 0, "Paso 1"],
+    ["D", "Diámetro del fuselaje", 60, 200, 5, 100, "mm", 0, "Paso 1"],
     ["F", "Empuje medio F̄", 600, 2400, 50, 1600, "N", 0, "Paso 3"],
     ["Lef", "Recorrido guiado en el riel", 3, 4, 0.1, 3.2, "m", 1, "Paso 3"],
     ["cd", "Coeficiente de arrastre C_d", 0, 0.8, 0.05, 0.5, "", 2, "Paso 4 (0 = sin aire)"],
     ["rho0", "Densidad del aire ρ₀", 0.9, 1.25, 0.005, 1.225, "kg/m³", 3, "Paso 4"],
     ["isp", "Impulso específico I_sp", 90, 130, 1, 104, "s", 0, "Propelente"],
     ["mu", "Margen de diseño μ", 0, 40, 5, 20, "%", 0, "Paso 5"],
-    ["Iman", "Impulso manual", 800, 3500, 1, 2172, "N·s", 0, "Solo con 'Manual'"]
+    ["Iman", "Impulso manual", 800, 3500, 1, 1828, "N·s", 0, "Solo con 'Manual'"]
   ];
   var P = {};
   var cont = document.getElementById("deslizantes");
@@ -227,8 +227,10 @@
     var simReq = volar(Ir, false);
     var mp1 = Imano / (P.isp * G0), mm = P.m0 - mp1 / 2;
     var Imedia = P.F > mm * G ? mm * vb / (1 - mm * G / P.F) : Infinity;
+    var aQ = P.F / P.m0 - G;
+    var Ihb = aQ > 0 ? P.F * Math.sqrt(2 * P.hap / (1 / aQ + 1 / G)) / aQ : Infinity;   // S3.7
     var IrSA = Ireq(0);
-    R = { vb: vb, Imano: Imano, Imedia: Imedia, IrSA: IrSA, vrielMano: vrielMano, Ir: Ir, Id: Id,
+    R = { vb: vb, Imano: Imano, Imedia: Imedia, Ihb: Ihb, IrSA: IrSA, vrielMano: vrielMano, Ir: Ir, Id: Id,
           mpd: Id / (P.isp * G0), tbd: Id / P.F, vmaxReq: simReq.vmax, Ivuelo: Ivuelo,
           vuelo: vuelo, vueloSA: vueloSA, W: W };
     tray = vuelo.tr;
@@ -256,6 +258,7 @@
     var filas = [
       ["g", "Preliminar: sin aire"],
       ["mano", "Paso 3 · a mano, masa constante", R.Imano, "Fórmula del paso 3 con m₀ todo el tiempo"],
+      ["mano", "Paso 3 · a mano, con altura ganada al quemar", R.Ihb, "Quita el supuesto h_b ≈ 0 (S3.7)"],
       ["mano", "Paso 3 · a mano, masa media", R.Imedia, "Corrige la masa (S3.5)"],
       ["sim", "Paso 4 · simulado sin aire", R.IrSA, "Masa variable y altura ganada al quemar (C_d = 0)"],
       ["g", "Refinado: con aire"],
@@ -263,7 +266,7 @@
       ["g", "Diseño"],
       ["dis", "Paso 5 · con margen", R.Id, "I_dis = (1 + μ)·I_req"]
     ];
-    var max = Math.max(R.Imano, R.Imedia, R.IrSA, R.Ir, R.Id) * 1.02, prev = null;
+    var max = Math.max(R.Imano, R.Ihb, R.Imedia, R.IrSA, R.Ir, R.Id) * 1.02, prev = null;
     document.getElementById("escalera").innerHTML = filas.map(function (r) {
       if (r[0] === "g") return '<div class="grupo-esc">' + r[1] + '</div>';
       var d = "";

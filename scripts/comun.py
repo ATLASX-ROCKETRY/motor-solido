@@ -5,9 +5,9 @@ Pasos 1-5 de docs/01_mision_a_geometria.md (no dependen del grano ni del materia
 import math
 
 # --- Paso 1: misión ---
-M0 = 10.0            # masa al despegue, incluye motor cargado [kg]
+M0 = 10.0            # masa máxima al despegue, con motor cargado y carga útil [kg]
 H_AP = 1000.0        # apogeo objetivo [m]
-D_COHETE = 0.150     # diámetro del fuselaje [m]
+D_COHETE = 0.100     # diámetro exterior nominal del fuselaje [m] (10 cm)
 FW_MIN = 5.0         # relación empuje/peso mínima [-]
 
 # --- Supuestos de vuelo ---
@@ -27,9 +27,15 @@ VIEILLE = [(0.101, 0.807, 10.708, 0.625), (0.807, 1.503, 8.763, -0.314),
            (7.033, 10.67, 9.653, 0.064)]
 
 # --- Presupuesto del resto del cohete (paso 6) [kg] ---
-MASAS_RESTO = {"Tubo de fuselaje (~1.3 m, fibra de vidrio)": 1.75,
-               "Cono de nariz": 0.70, "Aletas": 0.60, "Soporte del motor": 0.50,
-               "Recuperación": 0.90, "Aviónica": 0.50}
+# Asignación de masa para todo lo que no es el motor: decisión del equipo.
+# Incluye la carga útil mínima de LASC (0.8 kg, RKT 1.1.2).
+M_RESTO = 4.95       # [kg]
+# Estimación de piezas para un fuselaje de 100 mm (no son masas medidas). Sirve
+# para comprobar que caben dentro de M_RESTO; no se usa en el presupuesto.
+MASAS_RESTO = {"Tubo de fuselaje (~1.35 m, fibra de vidrio)": 1.18,
+               "Cono de nariz": 0.40, "Aletas": 0.45, "Soporte del motor": 0.35,
+               "Recuperación": 0.85, "Aviónica": 0.50,
+               "Carga útil (mínimo LASC)": 0.80}
 V_DESC = 5.5         # velocidad de descenso [m/s]
 CD_PAR = 1.5         # coef. de arrastre del paracaídas [-]
 
@@ -93,7 +99,7 @@ def presupuesto(mp, zeta):
     """Paso 6."""
     m_motor = mp / zeta
     m_resto_disp = M0 - m_motor
-    m_resto_nec = sum(MASAS_RESTO.values())
+    m_resto_nec = M_RESTO
     m_desc = M0 - mp
     A_par = 2 * m_desc * G / (RHO0 * CD_PAR * V_DESC**2)
     return dict(m_motor=m_motor, m_estr=m_motor - mp, disp=m_resto_disp, nec=m_resto_nec,

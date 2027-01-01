@@ -39,6 +39,8 @@ CASOS = [
     (8, "Aire de sitio alto (rho0 = 1.0)", {"rho0": 1.0}),
     (9, "Paso de tiempo 0.2 ms", {"dt": 2e-4}),
 ]
+# Caso 10: apogeo con el impulso de diseño (paso 5).
+# Casos 11 a 13: vuelo en 2D con lanzamiento inclinado (ver apogeo_inclinado).
 
 
 def con_parametros(p, funcion, *args, **kw):
@@ -70,6 +72,69 @@ def estado_apagado(I, p):
     return h, v
 
 
+L_EF = 3.2            # recorrido guiado en el riel [m] (paso 3)
+
+
+def apogeo_inclinado(I, elev_grados, p):
+    """Vuelo en 2D lanzado con una elevación dada (LASC FLT 4.3.1: 80° ± 5°).
+
+    En el riel el cohete sigue la dirección del riel. Después se orienta con su
+    velocidad (giro por gravedad): empuje a lo largo de la velocidad y arrastre
+    en contra. Sin viento. Devuelve la altura máxima.
+    """
+    A = math.pi / 4 * comun.D_COHETE**2
+    mp = I / (p["isp"] * comun.G0)
+    tb = I / p["F"]
+    mdot = mp / tb
+    th = math.radians(elev_grados)
+    ux, uz = math.cos(th), math.sin(th)
+    x = z = vx = vz = t = s = 0.0
+    m = comun.M0
+    dt = p["dt"]
+    zmax = 0.0
+    while True:
+        quemando = t < tb
+        T = p["F"] if quemando else 0.0
+        if quemando:
+            m -= mdot * dt
+        v = math.hypot(vx, vz)
+        if s < L_EF:                       # guiado por el riel
+            dx, dz = ux, uz
+        elif v > 0:
+            dx, dz = vx / v, vz / v
+        else:
+            dx, dz = ux, uz
+        rho = p["rho0"] * math.exp(-max(z, 0.0) / comun.H_ESC)
+        FD = 0.5 * rho * p["cd"] * A * v * v
+        if s < L_EF:                       # en el riel solo cuenta la componente a lo largo del riel
+            a_riel = (T - FD) / m - comun.G * uz
+            vr = max(vx * ux + vz * uz + a_riel * dt, 0.0)
+            vx, vz = vr * ux, vr * uz
+            s += vr * dt
+        else:
+            ax = (T - FD) * dx / m
+            az = (T - FD) * dz / m - comun.G
+            vx += ax * dt
+            vz += az * dt
+        x += vx * dt
+        z += vz * dt
+        t += dt
+        zmax = max(zmax, z)
+        if not quemando and vz < 0:
+            return zmax
+
+
+def impulso_inclinado(elev_grados, p):
+    lo, hi = 100.0, 10000.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        if apogeo_inclinado(mid, elev_grados, p) < comun.H_AP:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def correr(cambios):
     p = dict(BASE, **cambios)
     kw = dict(F=p["F"], cd=p["cd"], dt=p["dt"])
@@ -93,3 +158,11 @@ if __name__ == "__main__":
     h = comun.apogeo(I_dis, F=BASE["F"], cd=BASE["cd"])[0]
     print()
     print(f"Caso 10  Paso 5: apogeo con I_dis = {I_dis:.0f} N·s  ->  {h:.0f} m")
+
+    # Casos 11 y 12: lanzamiento inclinado (LASC FLT 4.3.1: 80° ± 5°)
+    print()
+    print(f"Caso 11  Comprobación: vertical (90°) en 2D       I_req = {impulso_inclinado(90.0, BASE):.1f} N·s")
+    for n, elev in ((12, 80.0), (13, 75.0)):
+        I = impulso_inclinado(elev, BASE)
+        h = apogeo_inclinado(I_dis, elev, BASE)
+        print(f"Caso {n}  Lanzamiento a {elev:.0f}°                  I_req = {I:.1f} N·s ; apogeo con I_dis = {h:.0f} m")

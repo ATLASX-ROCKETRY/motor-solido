@@ -7,16 +7,15 @@ No hay simulación en este ejemplo.
 Uso:  python3 scripts/ejemplo1_bates.py
 """
 import math
-from comun import r_knsb, RHO_P, M0, MASAS_RESTO, ISP, G0, MARGEN
+from comun import r_knsb, RHO_P, M0, M_RESTO, ISP, G0, MARGEN
 
 # --- De la misión común ---
-I_REQ = 1809.6                    # paso 4 (simulado, caso 1) [N·s]
+I_REQ = 1809.6                    # paso 4, configuración de 150 mm (pendiente de actualizar a 100 mm) [N·s]
 I_DIS = (1 + MARGEN) * I_REQ      # paso 5 [N·s]
 F_MEDIO = 1600.0                  # paso 3 [N]
 MP = I_DIS / (ISP * G0)           # paso 5 [kg]
 VP = MP / RHO_P                   # paso 7 [m3]
 TB = I_DIS / F_MEDIO              # paso 5 [s]
-M_RESTO = sum(MASAS_RESTO.values())
 
 # --- Decisiones del ejemplo ---
 ZETA = 0.40                       # fracción de propelente supuesta, acero 304

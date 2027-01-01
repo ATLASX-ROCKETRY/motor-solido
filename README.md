@@ -36,7 +36,7 @@ Misión: 10 kg como máximo al despegue (con motor y carga útil), 1000 m de apo
 ```bash
 python3 scripts/comun.py                    # misión común
 python3 scripts/verificar_documento.py      # comprueba las cuentas de los pasos 1 a 3 y propelente
-python3 scripts/paso4_simulacion.py         # valores simulados del paso 4 (10 casos)
+python3 scripts/paso4_simulacion.py         # valores simulados del paso 4 (13 casos)
 python3 scripts/ejemplo1_bates.py           # ejemplo 1 (versión nueva)
 python3 scripts/ejemplo_bates.py al6061     # ejemplo 2
 python3 scripts/ejemplo_finocyl.py          # ejemplo 3 (~25 s, búsqueda de geometría)
@@ -51,23 +51,11 @@ python3 scripts/md_a_html.py ejemplos/ejemplo_1_bates_acero304.md ejemplos/ejemp
 
 ## Resumen de resultados
 
-> **Configuración anterior de 150 mm.** El paso 1 ya incorpora el nuevo diámetro. Los resultados, scripts y animaciones siguientes aún no se han revisado para 100 mm.
+Configuración de **100 mm**. Misión común (pasos 1 a 7): impulso requerido 1523 N·s (1554 N·s con lanzamiento a 80°), impulso de diseño **1828 N·s** (clase K), empuje de 1600 N (salida del riel a 30 m/s), **1.792 kg** de propelente, **1025 cm³**, tiempo de combustión de diseño 1.14 s.
 
-Común: impulso de diseño 2172 N·s (clase K), empuje de 1600 N (salida del riel a 30 m/s), 2.129 kg de propelente, 1217 cm³.
+El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de LASC (0.8 kg) incluida. Para que el cohete no supere 10 kg, el motor debe lograr **ζ ≥ 0.355** (estructura del motor ≤ 3.26 kg).
 
-> ⚠️ Los ejemplos 2 y 3 todavía usan la versión anterior de la misión común (2191 N·s, 2.148 kg) y deben revisarse. El ejemplo 1 ya está actualizado: el grano se rediseñó para quemar en 1.36 s (5 segmentos de 68.6 mm, alma de 10.5 mm).
-
-| | Ej. 1: BATES + 304 ✅ actualizado | Ej. 2: BATES + 6061 (versión anterior) | Ej. 3: Finocyl + 304 (versión anterior) |
-|---|---|---|---|
-| Grano | 5 × (D 68.6, d₀ 47.6, L₀ 126.7 mm) | 4 × (D 66.8, d₀ 33.4, L₀ 116.9 mm) | 1 × (D 66.8, r_c 20, 10 aletas 4×4 mm) |
-| Tubo: diámetro interior | 71.1 mm | 69.3 mm | 69.3 mm |
-| Largo de grano | 642 mm | 473 mm | 589 mm |
-| Neutralidad | 2.3 % | 7.5 % | 3.5 % |
-| ζ supuesto | 0.40 | 0.55 | 0.40 |
-| Margen de masa | **−0.27 kg ❌** | **+1.14 kg ✅** | **−0.32 kg ❌** (≈ −0.8 por el largo extra) |
-
-Para que el cohete no supere 10 kg, el motor debe lograr **ζ ≥ 0.422**
-(estructura ≤ 2.92 kg).
+> ⚠️ Los ejemplos 1, 2 y 3 todavía usan la misión común de la configuración anterior de 150 mm y deben rehacerse con estos valores.
 
 > ⚠️ ζ es un supuesto. Se verifica en la etapa siguiente (modelo de cámara →
 > P_max → espesor de pared con SF 1.5–2 → masa real de la carcasa).
@@ -75,7 +63,8 @@ Para que el cohete no supere 10 kg, el motor debe lograr **ζ ≥ 0.422**
 ## Estado
 
 - [x] Ecuaciones: misión → geometría (BATES y Finocyl)
-- [x] Ejemplos 1–3 hasta el paso 12
+- [x] Misión común recalculada para 100 mm (pasos 1 a 7)
+- [ ] Ejemplos 1–3 recalculados para 100 mm
 - [ ] Modelo de cámara: P(t), Kn, garganta
 - [ ] Carcasa: espesor de pared, tapas, ζ real
 - [ ] Tobera

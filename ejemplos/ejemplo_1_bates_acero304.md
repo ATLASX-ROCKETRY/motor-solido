@@ -6,6 +6,8 @@ Cálculo: `python3 scripts/ejemplo1_bates.py`. Todas las cuentas son fórmulas e
 
 **Versión web:** https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejemplo_1.html
 
+> ⚠️ **Pendiente de actualizar a 100 mm.** Este ejemplo se calculó con la misión común de la configuración anterior de 150 mm ($I_{dis}$ = 2172 N·s, $m_p$ = 2.129 kg, $V_p$ = 1217 cm³, $t_{b,dis}$ = 1.36 s, $\zeta_{min}$ = 0.422). Con el fuselaje de 100 mm, la misión común da $I_{dis}$ = **1828 N·s**, $m_p$ = **1.792 kg**, $V_p$ = **1025 cm³**, $t_{b,dis}$ = **1.14 s** y $\zeta_{min}$ = **0.355**. El método no cambia; los números de este ejemplo sí.
+
 ## Cómo leer este documento
 
 Cada paso es una hoja dividida en dos columnas:

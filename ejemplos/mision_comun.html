@@ -178,7 +178,7 @@ exigen la masa, el apogeo y el arrastre. Se calculan una vez y los usan los tres
 ejemplos.</p>
 <p>Valores simulados del paso 4: <code>python3 scripts/paso4_simulacion.py</code> (ver el recuadro del paso 4).</p>
 </header>
-<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#paso-1">Paso 1 (requisitos)</a><i>→</i><a href="#propelente">Propelente</a><i>→</i><a href="#paso-2">Paso 2 (velocidad)</a><i>→</i><a href="#paso-3">Paso 3 (impulso a mano)</a><i>→</i><a href="#paso-4">Paso 4 (impulso simulado)</a><i>→</i><a href="#paso-5">Paso 5 (margen y propelente)</a><i>→</i><a href="#resumen-de-estimaciones">Resumen de estimaciones</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto de masa común)</a><i>→</i><a href="#paso-7">Paso 7 (volumen de propelente)</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="paso-1"><div class="paso-cab"><div class="eyebrow">Paso 1</div><h2>Requisitos de la misión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué decidió el equipo y qué exige la competencia?</p><div class="aclara"><p><strong>Cambio de configuración.</strong> El equipo fijó el diámetro exterior nominal en <strong>10 cm (100 mm)</strong>. Los resultados posteriores y la animación corresponden a la versión anterior de 150 mm. No se han recalculado para esta configuración, salvo la estimación de arrastre del paso 2.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables de la misión</strong></p>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#paso-1">Paso 1 (requisitos)</a><i>→</i><a href="#propelente">Propelente</a><i>→</i><a href="#paso-2">Paso 2 (velocidad)</a><i>→</i><a href="#paso-3">Paso 3 (impulso a mano)</a><i>→</i><a href="#paso-4">Paso 4 (impulso simulado)</a><i>→</i><a href="#paso-5">Paso 5 (margen y propelente)</a><i>→</i><a href="#resumen-de-estimaciones">Resumen de estimaciones</a><i>→</i><a href="#paso-6">Paso 6 (presupuesto de masa común)</a><i>→</i><a href="#paso-7">Paso 7 (volumen de propelente)</a><i>→</i><a href="#animacion-interactiva">Animación interactiva</a></nav><article class="paso" id="paso-1"><div class="paso-cab"><div class="eyebrow">Paso 1</div><h2>Requisitos de la misión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué decidió el equipo y qué exige la competencia?</p><div class="aclara"><p><strong>Configuración.</strong> El equipo fijó el diámetro exterior nominal en <strong>10 cm (100 mm)</strong>. Todos los pasos de este documento están calculados para 100 mm. Los requisitos de LASC se cotejaron también con el informe del equipo <em>Diámetros usuales de motor para una misión de 1.000 m</em>.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables de la misión</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -246,6 +246,16 @@ ejemplos.</p>
 <td>Carga útil mínima de 800 g para 1 km con motor sólido</td>
 <td>RKT 1.1.2, tabla 1</td>
 </tr>
+<tr>
+<td>$\theta_{lanz}$</td>
+<td>Elevación de lanzamiento de 80° ± 5°</td>
+<td>FLT 4.3.1</td>
+</tr>
+<tr>
+<td>$SM$</td>
+<td>Margen de estabilidad estática entre 1.5 y 4 calibres durante el ascenso</td>
+<td>FLT 4.3.5 y 4.3.6</td>
+</tr>
 </tbody>
 </table></div>
 <p><strong>¿Qué significa la relación empuje/peso?</strong> El peso inicial es $W_0=m_0g$. Para distinguir el criterio reglamentario del comportamiento en cada instante, llamamos $F_{\mathrm{reg}}$ al mayor entre el empuje inicial y el empuje medio, según PRS 5.1.4.</p>
@@ -256,6 +266,8 @@ ejemplos.</p>
 <p><strong>Empuje y peso.</strong> La relación mínima es obligatoria en la edición citada. No demuestra por sí sola la estabilidad. El promedio durante un intervalo y el empuje en un instante son magnitudes distintas. Tampoco se puede deducir la aceleración instantánea a partir del cociente reglamentario. En mecánica newtoniana, para masa constante, una fuerza neta nula implica velocidad constante, que puede ser distinta de cero [3].</p>
 <p><strong>Riel.</strong> Para la categoría de propulsión sólida con apogeo objetivo de hasta 1500 m, FLT 4.4.1 identifica la base prevista. La sección de 40 × 40 mm se describe en FLT 4.4. La regla FLT 4.4.3 trata de las guías de sujeción. La longitud nominal del riel y el recorrido efectivo de guiado son conceptos distintos.</p>
 <p><strong>Salida.</strong> FLT 4.3.4 define la salida por el primer instante de libertad de giro. El criterio general no garantiza la estabilidad. La alternativa exige un análisis detallado que demuestre estabilidad y una velocidad estrictamente superior a 15 m/s. El valor de 15 m/s queda excluido.</p>
+<p><strong>Ángulo de lanzamiento.</strong> FLT 4.3.1 fija una elevación de 80° ± 5°, no un lanzamiento vertical. Su efecto sobre el impulso se calcula en el paso 4 (S4.1).</p>
+<p><strong>Estabilidad.</strong> FLT 4.3.5 y 4.3.6 piden un margen entre 1.5 y 4 calibres, donde un calibre es el diámetro exterior del fuselaje. No interviene en el impulso: se revisa al diseñar el cohete completo, con la posición del centro de gravedad y del centro de presión.</p>
 <p><strong>Carga útil.</strong> RKT 1.1.2 fija un mínimo y no un máximo. En el pesaje se aceptan hasta un 5 % menos, es decir 760 g. Se adopta 800 g y no se usa esa tolerancia como margen de diseño.</p></div></div><div class="fila"><div class="res"><p><strong>Área frontal de referencia</strong></p>
 <p>Para la sección circular del fuselaje, vista a lo largo de su eje,</p>
 <p>$$D_{cohete}=10\,\mathrm{cm}=100\,\mathrm{mm}=0.100\,\mathrm{m}.$$</p>
@@ -276,7 +288,7 @@ ejemplos.</p>
 <li>[3] Ling, S. J., Sanny, J. y Moebs, W. (2016). <a href="https://openstax.org/details/books/university-physics-volume-1">University Physics, Volume 1</a>. OpenStax, caps. 5 y 8. Leyes de Newton y energía potencial.</li>
 </ul></div><div class="nota"><p><strong>Alcance de la verificación</strong></p>
 <p>La edición se identificó en el <a href="https://www.lasc.space/documentation">portal oficial de LASC</a>. Las cláusulas citadas se cotejaron con el PDF oficial enlazado en ese portal. El equipo confirmó que la inscripción de ATLAS X se rige por la edición 7.</p>
-<p>Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>masa máxima de 10 kg con motor y carga útil, apogeo de 1000 m AGL y diámetro exterior nominal de <strong>100 mm (10 cm)</strong>. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N) y carga útil de 800 g o más. Riel de 4 m, con salida a 30 m/s o más.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda definida la configuración de referencia. Los cálculos de la versión de 150 mm quedan pendientes de revisión.</p></div></div></article><article class="paso" id="propelente"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>Propelente — KNSB (65 % KNO₃ / 35 % sorbitol)</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué propiedades del propelente entran en la cadena de cálculo, y de dónde salen?</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+<p>Las tres decisiones de misión proceden del equipo. Las referencias [1] a [3] documentan el reglamento y la física, no el origen de las decisiones internas.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>masa máxima de 10 kg con motor y carga útil, apogeo de 1000 m AGL y diámetro exterior nominal de <strong>100 mm (10 cm)</strong>. LASC exige empuje/peso de 5 a 1 o más ($F_{\mathrm{reg}} \ge$ 490.5 N), carga útil de 800 g o más, riel de 4 m a 80° ± 5° y salida a 30 m/s o más.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda definida la configuración de referencia de 100 mm. Antes de calcular cuánto impulso hace falta, se fija con qué propelente se va a lograr.</p></div></div></article><article class="paso" id="propelente"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>Propelente — KNSB (65 % KNO₃ / 35 % sorbitol)</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué propiedades del propelente entran en la cadena de cálculo, y de dónde salen?</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -548,6 +560,7 @@ ejemplos.</p>
 <li><strong>Qué se supone:</strong> el cohete sube recto.</li>
 <li><strong>Por qué se acepta:</strong> es el caso más simple y basta con una sola altura para describirlo.</li>
 <li><strong>Qué pasa si no se cumple:</strong> en el apogeo solo se anula la velocidad vertical [7]. Si el cohete va inclinado, conserva velocidad horizontal, y esa energía no se convierte en altura. Necesitaría apagarse más rápido.</li>
+<li><strong>Qué exige LASC:</strong> el lanzamiento es a 80° ± 5° (FLT 4.3.1). Cuánto cambia el impulso se calcula en el paso 4 (S4.1).</li>
 </ul>
 <p><strong>S2.6 · Apagado instantáneo</strong></p>
 <ul>
@@ -918,7 +931,46 @@ ejemplos.</p>
 <blockquote>
 <p>Con $m_p = I/(I_{sp}\,g_0)$ y $t_b = I/1600$, la ecuación se cumple con $I$ = 1382 N·s. La masa media daba 1376: la diferencia es menor al 1 %.</p>
 </blockquote>
-<p>Los 1491 y 1376 N·s son <strong>dos estimaciones de referencia</strong>, no los límites entre los que está el valor real: a las dos les falta el aire.</p></div></div><div class="fila"><div class="res"><p><strong>Referencias bibliográficas</strong></p>
+<p>Los 1491 y 1376 N·s son <strong>dos estimaciones de referencia</strong>, no los límites entre los que está el valor real: a las dos les falta el aire.</p></div></div><div class="fila"><div class="res"><p><strong>Corrección por la altura ganada al quemar</strong></p>
+<p>El despeje anterior supone $h_b \approx 0$ (S3.2). Con empuje y masa constantes se puede incluir la altura que el cohete gana mientras quema, sin cambiar de modelo. Es el método que usa el informe del equipo <em>Diámetros usuales de motor para una misión de 1.000 m</em> (sección 3.5), siguiendo a Nakka.</p>
+<p><strong>1. Aceleración durante la combustión.</strong> Con empuje y peso constantes, la aceleración es constante:</p>
+<p>$$a = \frac{\bar F}{m_0} - g = \frac{1600}{10} - 9.81 = 150.19\ \text{m/s}^2$$</p>
+<p><strong>2. Altura en cada fase.</strong> Con aceleración constante, la altura ganada al quemar es $h_b = v_b^2/(2a)$. Después del apagado, la subida libre es $v_b^2/(2g)$ (paso 2). La suma debe dar el apogeo:</p>
+<p>$$h_{ap} = \frac{v_b^2}{2a} + \frac{v_b^2}{2g} = \frac{v_b^2}{2}\left(\frac{1}{a} + \frac{1}{g}\right)$$</p>
+<p><strong>3. Despeje de la velocidad de apagado.</strong></p>
+<p>$$v_b = \sqrt{\frac{2\,h_{ap}}{\dfrac{1}{a} + \dfrac{1}{g}}} = \sqrt{\frac{2000}{0.006658 + 0.101937}} = \sqrt{18\,417} \approx 135.7\ \text{m/s}$$</p>
+<p><strong>4. Tiempo e impulso.</strong></p>
+<p>$$t_b = \frac{v_b}{a} = \frac{135.7}{150.19} = 0.904\ \text{s} \qquad I = \bar F\,t_b = 1600 \times 0.904 \approx 1446\ \text{N·s}$$</p>
+<p>El cohete sube $h_b = 135.7^2/(2 \times 150.19) \approx 61$ m mientras quema.</p></div><div class="nota"><p><strong>S3.7 · Qué cambia al incluir la altura ganada al quemar</strong></p>
+<ul>
+<li><strong>Qué se supone:</strong> lo mismo que en el despeje (masa constante de 10 kg, sin aire, empuje constante), pero sin $h_b \approx 0$.</li>
+<li><strong>Qué se obtiene:</strong> 1446 N·s en lugar de 1491 N·s, un 3 % menos. Como se anticipó en S3.2, suponer $h_b \approx 0$ sobrestima el impulso.</li>
+<li><strong>Cuándo importa más:</strong> con empuje bajo la combustión dura más y la altura ganada al quemar es mayor. Con el empuje mínimo de LASC (490.5 N), esta fórmula da <strong>1566 N·s</strong> con $h_b$ ≈ 200 m, el mismo valor del informe del equipo. La fórmula del despeje, con $h_b \approx 0$, daría 1751 N·s.</li>
+</ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$\bar F$</th>
+<th>$I$ con $h_b \approx 0$</th>
+<th>$I$ con altura ganada</th>
+<th>$h_b$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>490.5 N</td>
+<td>1751 N·s</td>
+<td>1566 N·s</td>
+<td>200 m</td>
+</tr>
+<tr>
+<td>1600 N</td>
+<td>1491 N·s</td>
+<td>1446 N·s</td>
+<td>61 m</td>
+</tr>
+</tbody>
+</table></div></div></div><div class="fila"><div class="res"><p><strong>Referencias bibliográficas</strong></p>
 <ul>
 <li>[10] Ling, S. J., Sanny, J. y Moebs, W. (2016). <a href="https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions">University Physics, Volume 1, sección 9.2</a>. OpenStax. Impulso, cantidad de movimiento y fuerza media.</li>
 <li>[11] NASA Glenn Research Center. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/">Specific Impulse</a>. Impulso total, empuje medio e impulso específico.</li>
@@ -929,11 +981,11 @@ ejemplos.</p>
 <li><strong>Recorrido guiado de 3.2 m:</strong> falta definir el centro de gravedad y las guías.</li>
 <li><strong>Empuje de 1600 N:</strong> falta el diseño del grano y la presión.</li>
 <li><strong>$I_{sp}$ = 104 s:</strong> valor provisional (ver Propelente).</li>
-</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I \approx$ <strong>1376 y 1491 N·s</strong>, dos estimaciones de referencia (unos 1400 N·s), con $\bar F$ = 1600 N y $t_b \approx$ <strong>0.9 s</strong>. Es un orden de magnitud: no incluye el aire.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>conocemos el orden de magnitud del impulso. El paso 4 agrega lo que aquí se simplificó (aire, masa que disminuye continuamente, altura ganada al quemar) y compara su resultado con estas dos estimaciones para explicar las diferencias.</p></div></div></article><article class="paso" id="paso-4"><div class="paso-cab"><div class="eyebrow">Paso 4</div><h2>Impulso requerido con vuelo simulado</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué impulso lleva al cohete <strong>exactamente</strong> a 1000 m, teniendo en cuenta el aire, la masa que disminuye y la altura ganada durante la combustión?</p><p class="viene"><strong>Viene de:</strong> $m_0$ y $D_{cohete}$ (paso 1), $\bar F$ = 1600 N y las estimaciones de 1376 y 1491 N·s (paso 3), $I_{sp}$ = 104 s (propelente).</p><div class="aclara"><p><strong>Valores simulados en este paso.</strong> Las ecuaciones de este paso no se pueden resolver a mano, así que se resuelven con un programa de computador.</p></div><div class="aclara"><ul>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I \approx$ <strong>1376 y 1491 N·s</strong>, dos estimaciones de referencia, y <strong>1446 N·s</strong> si se incluye la altura ganada al quemar (S3.7). Unos 1400 N·s, con $\bar F$ = 1600 N y $t_b \approx$ <strong>0.9 s</strong>. Es un orden de magnitud: no incluye el aire.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>conocemos el orden de magnitud del impulso. El paso 4 agrega lo que aquí se simplificó (aire, masa que disminuye continuamente, altura ganada al quemar) y compara su resultado con estas dos estimaciones para explicar las diferencias.</p></div></div></article><article class="paso" id="paso-4"><div class="paso-cab"><div class="eyebrow">Paso 4</div><h2>Impulso requerido con vuelo simulado</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué impulso lleva al cohete <strong>exactamente</strong> a 1000 m, teniendo en cuenta el aire, la masa que disminuye y la altura ganada durante la combustión?</p><p class="viene"><strong>Viene de:</strong> $m_0$ y $D_{cohete}$ = 100 mm (paso 1), $\bar F$ = 1600 N y las estimaciones de 1376, 1446 y 1491 N·s (paso 3), $I_{sp}$ = 104 s (propelente).</p><div class="aclara"><p><strong>Valores simulados en este paso.</strong> Las ecuaciones de este paso no se pueden resolver a mano, así que se resuelven con un programa de computador.</p></div><div class="aclara"><ul>
 <li><strong>Quién y con qué:</strong> un programa en Python escrito por Claude (asistente de IA) para este documento. Cualquiera puede ejecutarlo y obtener los mismos números.</li>
-<li><strong>Dónde está:</strong> en el repositorio, <code>scripts/paso4_simulacion.py</code>. Usa las funciones <code>apogeo</code> e <code>impulso_requerido</code> y los valores base definidos al inicio de <code>scripts/comun.py</code>.</li>
-<li><strong>Cómo se ejecuta:</strong> <code>python3 scripts/paso4_simulacion.py</code>. Imprime una tabla con 10 casos numerados.</li>
-<li><strong>Qué se varía:</strong> cada caso cambia <strong>una sola variable</strong> respecto del caso base ($C_d$ = 0.5, $\bar F$ = 1600 N, $I_{sp}$ = 104 s, $\rho_0$ = 1.225 kg/m³, paso de tiempo de 1 ms).</li>
+<li><strong>Dónde está:</strong> en el repositorio, <code>scripts/paso4_simulacion.py</code>. Usa las funciones <code>apogeo</code> e <code>impulso_requerido</code> y los valores base definidos al inicio de <code>scripts/comun.py</code>. Los casos inclinados usan la función <code>apogeo_inclinado</code> del mismo archivo.</li>
+<li><strong>Cómo se ejecuta:</strong> <code>python3 scripts/paso4_simulacion.py</code>. Imprime una tabla con 13 casos numerados.</li>
+<li><strong>Qué se varía:</strong> cada caso cambia <strong>una sola variable</strong> respecto del caso base ($D$ = 100 mm, $C_d$ = 0.5, $\bar F$ = 1600 N, $I_{sp}$ = 104 s, $\rho_0$ = 1.225 kg/m³, paso de tiempo de 1 ms, vuelo vertical).</li>
 </ul></div><div class="aclara"><table>
 <thead>
 <tr>
@@ -981,6 +1033,18 @@ ejemplos.</p>
 <tr>
 <td>10</td>
 <td>Apogeo con el impulso de diseño del paso 5</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Vuelo en 2D lanzado a 90° (comprobación del programa 2D)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Vuelo en 2D lanzado a 80° (LASC, FLT 4.3.1)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Vuelo en 2D lanzado a 75° (el extremo de 80° − 5°)</td>
 </tr>
 </tbody>
 </table></div><div class="aclara"><p>Todo valor marcado <strong>(simulado, caso N)</strong> sale de esa tabla.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
@@ -1070,17 +1134,51 @@ ejemplos.</p>
 <li>$F_D$: arrastre. Siempre se opone al movimiento.</li>
 <li>$m\,g$: peso. Disminuye a medida que se quema el propelente.</li>
 </ul></div><div class="nota"><p><strong>S4.1 · Vuelo vertical</strong></p>
-<p>Se supone que el cohete sube en línea recta.</p>
 <ul>
-<li><strong>En la práctica:</strong> el riel se inclina unos grados por seguridad y el viento desvía la trayectoria. El apogeo real es algo menor.</li>
-<li><strong>Cómo se maneja:</strong> no se cuantifica aquí. Es una de las razones para agregar un margen al impulso.</li>
+<li><strong>Qué se supone:</strong> el cohete sube en línea recta.</li>
+<li><strong>Qué exige LASC:</strong> el lanzamiento es a <strong>80° ± 5°</strong> de elevación (FLT 4.3.1) [1]. El cohete sale inclinado y parte de la velocidad se va en avanzar horizontalmente, no en subir.</li>
+<li><strong>Cómo se comprobó (simulado, casos 11 a 13):</strong> se agregó al programa un vuelo en 2D. En el riel, el cohete sigue la dirección del riel; al salir, se orienta con su velocidad (giro por gravedad). Sin viento.</li>
 </ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Elevación</th>
+<th>$I_{req}$ simulado</th>
+<th>Cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>90° (vertical)</td>
+<td>1523 N·s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>80°</td>
+<td>1554 N·s</td>
+<td>+2 %</td>
+</tr>
+<tr>
+<td>13</td>
+<td>75°</td>
+<td>1594 N·s</td>
+<td>+5 %</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>El caso 11 da lo mismo que el caso 1: el programa 2D reproduce el vertical. Lanzar a 80° exige un 2 % más de impulso, y en el extremo de 75°, un 5 % más. Lo cubre el margen del paso 5.</p>
+</blockquote>
+<p><strong>Qué no se incluye:</strong> el viento, que inclina aún más la trayectoria.</p>
 <p><strong>S4.2 · Empuje constante</strong></p>
-<p>Se supone que el motor empuja siempre $\bar F$ = 1600 N.</p>
 <ul>
+<li><strong>Qué se supone:</strong> el motor empuja siempre $\bar F$ = 1600 N.</li>
 <li><strong>En la práctica:</strong> el empuje real tiene un arranque, una zona casi constante y una cola.</li>
 <li><strong>Por qué se acepta:</strong> para el apogeo importa sobre todo el impulso total, no su forma.</li>
-<li><strong>Cómo se comprobó (simulado, casos 5, 1 y 6):</strong> en <code>scripts/paso4_simulacion.py</code> se cambió solo el empuje y se repitió la simulación completa (integración + bisección). Se usaron los mismos tres empujes que en S3.4: 1200 N (casi el mínimo con todo el riel), 1600 N (el elegido) y 2400 N (un motor 50 % más fuerte). Cada corrida devuelve su propio $I_{req}$:</li>
+<li><strong>Cómo se comprobó (simulado, casos 5, 1 y 6):</strong> se cambió solo el empuje y se repitió la simulación completa (integración + bisección). Se usaron los mismos tres empujes que en S3.4: 1200 N (no cumple la salida del riel), 1600 N (el elegido) y 2400 N (un motor 50 % más fuerte).</li>
 </ul>
 <div class="tabla"><table>
 <thead>
@@ -1094,57 +1192,63 @@ ejemplos.</p>
 <tr>
 <td>5</td>
 <td>1200 N</td>
-<td>1813 N·s</td>
+<td>1535 N·s</td>
 </tr>
 <tr>
 <td>1</td>
 <td>1600 N</td>
-<td>1810 N·s</td>
+<td>1523 N·s</td>
 </tr>
 <tr>
 <td>6</td>
 <td>2400 N</td>
-<td>1805 N·s</td>
+<td>1512 N·s</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p>La diferencia entre el empuje más bajo y el más alto es (1813 − 1805)/1813 = 0.4 %.</p>
+<p>La diferencia entre el empuje más bajo y el más alto es (1535 − 1512)/1535 = 1.5 %.</p>
 </blockquote>
-<p><strong>Por qué cambia menos que en el paso 3 (4 %):</strong> un motor más fuerte pierde menos contra la gravedad, como en S3.4. Pero también alcanza más velocidad cerca del suelo, donde el aire es más denso, y pierde más por arrastre. Los dos efectos casi se cancelan.</p></div></div><div class="fila"><div class="res"><p><strong>Ecuación 3: la masa disminuye</strong></p>
+<p><strong>Por qué cambia menos que en el paso 3:</strong> un motor más fuerte pierde menos contra la gravedad, como en S3.4. Pero también alcanza más velocidad cerca del suelo, donde el aire es más denso, y pierde más por arrastre. Los dos efectos se compensan en parte.</p></div></div><div class="fila"><div class="res"><p><strong>Ecuación 3: la masa disminuye</strong></p>
 <p>$$\frac{dm}{dt} = -\dot m = -\frac{F}{I_{sp}\,g_0} \;\; (t \lt  t_b), \qquad 0 \;\; (t \ge t_b)$$</p>
 <p><strong>De dónde sale:</strong> de la definición de impulso específico, $I_{sp} = F/(\dot m\,g_0)$, despejando $\dot m$. Un propelente con más $I_{sp}$ quema menos masa para el mismo empuje.</p>
 <p>Integrando durante toda la combustión:</p>
 <p>$$m_p = \frac{I}{I_{sp}\,g_0}$$</p></div><div class="nota"><p><strong>S4.3 · $I_{sp}$ = 104 s</strong></p>
-<p>En este paso, el $I_{sp}$ solo decide qué tan rápido se aliviana el cohete.</p>
-<p><strong>Simulado, caso 7:</strong> se cambió solo $I_{sp}$ a 120 s, el valor alto del rango de SP.1.</p>
+<ul>
+<li><strong>Qué se supone:</strong> el valor provisional del propelente (ver Propelente).</li>
+<li><strong>Qué papel tiene aquí:</strong> en este paso, el $I_{sp}$ solo decide qué tan rápido se aliviana el cohete.</li>
+<li><strong>Simulado, caso 7:</strong> se cambió solo $I_{sp}$ a 120 s, el valor alto del rango de SP.1.</li>
+</ul>
 <blockquote>
-<p>Con $I_{sp}$ = 120 s, $I_{req}$ = 1818 N·s (+0.5 %): efecto pequeño.</p>
+<p>Con $I_{sp}$ = 120 s, $I_{req}$ = 1536 N·s (+0.8 %): efecto pequeño.</p>
 </blockquote>
-<p>Donde sí influye mucho es en la masa de propelente, $m_p = I/(I_{sp}\,g_0)$.</p></div></div><div class="fila"><div class="res"><p><strong>El arrastre y la atmósfera</strong></p>
+<p>Donde sí influye mucho es en la masa de propelente, $m_p = I/(I_{sp}\,g_0)$ (paso 5).</p></div></div><div class="fila"><div class="res"><p><strong>El arrastre y la atmósfera</strong></p>
 <p>$$F_D = \tfrac{1}{2}\,\rho(h)\,v^2 \cdot C_d \cdot A_{ref}$$</p>
 <ul>
 <li>$\tfrac{1}{2}\rho v^2$: <strong>presión dinámica</strong>, la "presión" del aire que choca contra el cohete. Crece con el cuadrado de la velocidad.</li>
-<li><strong>Configuración anterior de 150 mm.</strong> $A_{ref}$: área frontal, $\pi D_{cohete}^2/4 = \pi (0.15)^2/4$ = 0.0177 m².</li>
+<li>$A_{ref}$: área frontal del paso 1, $\pi D_{cohete}^2/4 = \pi (0.100)^2/4$ = 0.00785 m².</li>
 <li>$C_d$: qué tan aerodinámica es la forma: cono, aletas, acabado superficial.</li>
 </ul>
 <p>En el código se escribe $v\,|v|$ en lugar de $v^2$ para que el arrastre cambie de sentido si el cohete baja.</p>
 <p>$$\rho(h) = \rho_0\,e^{-h/H}$$</p>
 <p>El aire es menos denso con la altura. La forma exponencial sale del equilibrio hidrostático con temperatura constante.</p>
-<p><strong>Orden de magnitud:</strong> a 181 m/s (la velocidad máxima simulada, caso 1), $F_D = \tfrac12 (1.225)(181)^2(0.5)(0.0177) \approx$ 177 N, que sobre unos 8 kg frena con ≈2.2 g adicionales.</p></div><div class="nota"><p><strong>S4.4 · $C_d$ = 0.5</strong></p>
-<p>Es un valor típico de cohetes amateur, que suelen estar entre 0.4 y 0.75. Sin túnel de viento ni CFD no se conoce mejor.</p>
+<p><strong>Orden de magnitud:</strong> a 154 m/s (la velocidad máxima simulada, caso 1), $F_D = \tfrac12 (1.225)(154)^2(0.5)(0.00785) \approx$ 57 N, que sobre unos 8.5 kg frena con ≈0.7 g adicionales.</p></div><div class="nota"><p><strong>S4.4 · $C_d$ = 0.5</strong></p>
 <ul>
-<li><strong>Cómo se maneja (simulado, casos 3, 1 y 4):</strong> se corre la simulación con tres valores: 0.5 y ±20 % (0.4 y 0.6). Ese ±20 % representa la incertidumbre típica de estimar $C_d$ sin ensayos. Los resultados están en la tabla de resultados.</li>
-<li><strong>Por qué la tabla incluye $C_d$ = 0 (simulado, caso 2):</strong> no es un valor posible; sirve para aislar el efecto del aire y compararlo con el cálculo a mano del paso 3, que no tenía aire.</li>
+<li><strong>Qué se supone:</strong> un valor típico de cohetes amateur, que suelen estar entre 0.4 y 0.75.</li>
+<li><strong>Por qué se acepta:</strong> sin túnel de viento ni CFD no se conoce mejor.</li>
+<li><strong>Cómo se maneja (simulado, casos 3, 1 y 4):</strong> se corre la simulación con 0.5 y ±20 % (0.4 y 0.6). Ese ±20 % representa la incertidumbre típica de estimar $C_d$ sin ensayos.</li>
+<li><strong>Por qué la tabla incluye $C_d$ = 0 (simulado, caso 2):</strong> no es un valor posible; sirve para aislar el efecto del aire y compararlo con el cálculo a mano del paso 3.</li>
 </ul>
 <blockquote>
-<p>±20 % en $C_d$ → −6 % / +7 % en $I_{req}$.</p>
+<p>±20 % en $C_d$ → −2.5 % / +2.6 % en $I_{req}$. Con 100 mm el arrastre pesa menos que con 150 mm, y un error en $C_d$ importa menos.</p>
 </blockquote>
 <p><strong>S4.5 · Aire a nivel del mar</strong></p>
-<p>Se usa $\rho_0$ = 1.225 kg/m³, el aire más denso posible: es el caso conservador.</p>
-<p><strong>Simulado, caso 8:</strong> para ver cuánto importa, se cambió solo $\rho_0$ a 1.0 kg/m³, que corresponde a un sitio de lanzamiento a unos 1700 m de altitud.</p>
+<ul>
+<li><strong>Qué se supone:</strong> $\rho_0$ = 1.225 kg/m³, el aire más denso posible. Es el caso conservador.</li>
+<li><strong>Simulado, caso 8:</strong> se cambió solo $\rho_0$ a 1.0 kg/m³, que corresponde a un sitio de lanzamiento a unos 1700 m de altitud.</li>
+</ul>
 <blockquote>
-<p>$\rho_0$ = 1.0 kg/m³: $I_{req}$ = 1706 N·s (−6 %).</p>
+<p>$\rho_0$ = 1.0 kg/m³: $I_{req}$ = 1488 N·s (−2.3 %).</p>
 </blockquote>
 <p><strong>S4.6 · Atmósfera exponencial</strong></p>
 <p>Es una aproximación de la atmósfera real.</p>
@@ -1160,12 +1264,38 @@ ejemplos.</p>
 <p>Con cada $I$: $t_b = I/\bar F$ y $\dot m = m_p/t_b$.</p></div><div class="nota"><p><strong>S4.7 · ¿Es suficientemente fino el paso de tiempo?</strong></p>
 <p>Un método numérico solo vale si el resultado no depende del paso de tiempo. <strong>Simulado, casos 1 y 9:</strong> se repitió con un paso 5 veces más chico.</p>
 <blockquote>
-<p>$\Delta t$ = 1 ms → 1809.6 N·s; $\Delta t$ = 0.2 ms → 1809.9 N·s. El resultado no cambia.</p>
+<p>$\Delta t$ = 1 ms → 1523.2 N·s; $\Delta t$ = 0.2 ms → 1524.2 N·s. La diferencia es 0.07 %: el resultado no depende del paso de tiempo.</p>
 </blockquote>
 <p><strong>Comprobación con el paso 3</strong></p>
 <p>Sin aire (<strong>simulado, caso 2</strong>) se obtiene 1346 N·s.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cálculo a mano del paso 3</th>
+<th>Valor</th>
+<th>Diferencia con 1346</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masa constante, $h_b \approx 0$</td>
+<td>1491 N·s</td>
+<td>+11 %</td>
+</tr>
+<tr>
+<td>Masa constante, con la altura ganada al quemar (S3.7)</td>
+<td>1446 N·s</td>
+<td>+7 %</td>
+</tr>
+<tr>
+<td>Masa media, $h_b \approx 0$</td>
+<td>1376 N·s</td>
+<td>+2 %</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>El paso 3 daba 1376 N·s con masa media. Queda solo un 2 % arriba, porque aún suponía $h_b \approx 0$ (S2.3).</li>
+<li>Cada corrección del paso 3 acerca el resultado a la simulación sin aire, en el sentido esperado.</li>
 <li>La simulación y el cálculo a mano coinciden en el orden de magnitud: el código es coherente.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Resultados</strong></p>
 <div class="tabla"><table>
@@ -1188,24 +1318,24 @@ ejemplos.</p>
 </tr>
 <tr>
 <td>0.4, caso 3</td>
-<td>1698</td>
-<td>170</td>
-<td>1.66</td>
-<td>1.06</td>
+<td>1485</td>
+<td>150</td>
+<td>1.46</td>
+<td>0.93</td>
 </tr>
 <tr>
 <td><strong>0.5, caso 1</strong></td>
-<td><strong>1810</strong></td>
-<td><strong>181</strong></td>
-<td><strong>1.77</strong></td>
-<td><strong>1.13</strong></td>
+<td><strong>1523</strong></td>
+<td><strong>154</strong></td>
+<td><strong>1.49</strong></td>
+<td><strong>0.95</strong></td>
 </tr>
 <tr>
 <td>0.6, caso 4</td>
-<td>1933</td>
-<td>192</td>
-<td>1.90</td>
-<td>1.21</td>
+<td>1563</td>
+<td>158</td>
+<td>1.53</td>
+<td>0.98</td>
 </tr>
 </tbody>
 </table></div>
@@ -1213,15 +1343,15 @@ ejemplos.</p>
 <ul>
 <li>$I_{req}$: impulso con el que el cohete llega justo a 1000 m (resultado de la bisección).</li>
 <li>$v_{max}$: velocidad máxima; ocurre al apagarse el motor.</li>
-<li>$m_p = I_{req}/(I_{sp}\,g_0)$. Ejemplo: 1810 / (104 × 9.80665) = 1.77 kg.</li>
-<li>$t_b = I_{req}/\bar F$. Ejemplo: 1810 / 1600 = 1.13 s.</li>
+<li>$m_p = I_{req}/(I_{sp}\,g_0)$. Ejemplo: 1523 / (104 × 9.80665) = 1.49 kg.</li>
+<li>$t_b = I_{req}/\bar F$. Ejemplo: 1523 / 1600 = 0.95 s.</li>
 </ul></div><div class="nota"><p><strong>Qué enseña la tabla</strong></p>
 <ul>
-<li><strong>El aire cuesta +34 %:</strong> sin aire bastan 1346 N·s; con aire hacen falta 1810.</li>
-<li><strong>Con aire, $v_{max}$ = 181 m/s y no 140:</strong> el aire frena al cohete en la subida libre, así que debe apagarse más rápido. Confirma S2.1.</li>
+<li><strong>El aire cuesta +13 %:</strong> sin aire bastan 1346 N·s; con aire hacen falta 1523. Con el fuselaje de 150 mm costaba +34 %, porque el área frontal era 2.25 veces mayor.</li>
+<li><strong>Con aire, $v_{max}$ = 154 m/s y no 140:</strong> el aire frena al cohete en la subida libre, así que debe apagarse más rápido. Confirma S2.1.</li>
 <li><strong>Sin aire, $v_{max}$ = 136 m/s y no 140:</strong> el cohete sube 56 m mientras quema (simulado, caso 2) y necesita menos velocidad. Confirma S2.3.</li>
 <li><strong>El supuesto más incierto ($C_d$) mueve poco el resultado:</strong> un error razonable en $C_d$ no compromete el diseño.</li>
-</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I_{req}$ = <strong>1810 N·s</strong> ($C_d$ = 0.5; $v_{max}$ = 181 m/s; $t_b$ = 1.13 s), simulado, caso 1.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>tenemos el impulso que la misión <strong>exige</strong>. El paso 5 le suma un <strong>margen de diseño</strong> para cubrir los supuestos de este paso y, con $I_{sp}$, obtiene la <strong>masa de propelente</strong> que debe cargar el motor.</p></div></div></article><article class="paso" id="paso-5"><div class="paso-cab"><div class="eyebrow">Paso 5</div><h2>Margen de diseño y masa de propelente</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto impulso debe tener realmente el motor, considerando que los supuestos de los pasos anteriores pueden fallar, y cuánto propelente hace falta para darlo?</p><p class="viene"><strong>Viene de:</strong> $I_{req}$ = 1810 N·s (paso 4) e $I_{sp}$ = 104 s (propelente).</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I_{req}$ = <strong>1523 N·s</strong> ($C_d$ = 0.5; $v_{max}$ = 154 m/s; $t_b$ = 0.95 s), simulado, caso 1. Con lanzamiento a 80°, 1554 N·s (caso 12).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>tenemos el impulso que la misión <strong>exige</strong>. El paso 5 le suma un <strong>margen de diseño</strong> para cubrir los supuestos de este paso y, con $I_{sp}$, obtiene la <strong>masa de propelente</strong> que debe cargar el motor.</p></div></div></article><article class="paso" id="paso-5"><div class="paso-cab"><div class="eyebrow">Paso 5</div><h2>Margen de diseño y masa de propelente</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto impulso debe tener realmente el motor, considerando que los supuestos de los pasos anteriores pueden fallar, y cuánto propelente hace falta para darlo?</p><p class="viene"><strong>Viene de:</strong> $I_{req}$ = 1523 N·s (paso 4) e $I_{sp}$ = 104 s (propelente).</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1278,12 +1408,35 @@ ejemplos.</p>
 <li>$I_{req}$: lo que la misión exige si todos los supuestos se cumplen.</li>
 <li>$(1+\mu)$: factor que agrega impulso para cubrir lo que salga peor de lo previsto.</li>
 </ul>
-<p><strong>Por qué hace falta:</strong> el paso 4 calculó $I_{req}$ con supuestos ($C_d$, vuelo vertical, sin viento, empuje constante). Si el motor se diseñara con exactamente 1810 N·s, cualquier desviación desfavorable dejaría el cohete por debajo de 1000 m.</p>
-<p>$$I_{dis} = 1.20 \times 1810 = 2172\ \text{N·s}$$</p></div><div class="nota"><p><strong>S5.1 · Margen del 20 %</strong></p>
-<p>Es una decisión de ingeniería: cuánta incertidumbre se quiere cubrir.</p>
+<p><strong>Por qué hace falta:</strong> el paso 4 calculó $I_{req}$ con supuestos ($C_d$, vuelo vertical, sin viento, empuje constante). Si el motor se diseñara con exactamente 1523 N·s, cualquier desviación desfavorable dejaría el cohete por debajo de 1000 m.</p>
+<p>$$I_{dis} = 1.20 \times 1523 = 1828\ \text{N·s}$$</p></div><div class="nota"><p><strong>S5.1 · Margen del 20 %</strong></p>
 <ul>
-<li><strong>Qué cubre:</strong> un $C_d$ peor ($C_d$ = 0.6 exige 1933 N·s, +7 %), la inclinación del riel, el viento y un cohete más pesado de lo previsto.</li>
-<li><strong>Con qué holgura:</strong> aun en el peor caso calculado, quedan 2172/1933 − 1 = 12 % de margen.</li>
+<li><strong>Qué se supone:</strong> un 20 % extra. Es una decisión de ingeniería: cuánta incertidumbre se quiere cubrir.</li>
+<li><strong>Qué cubre:</strong> un $C_d$ peor, el lanzamiento inclinado, el viento y un cohete más pesado de lo previsto.</li>
+<li><strong>Con qué holgura queda en los peores casos calculados:</strong></li>
+</ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso peor</th>
+<th>$I_{req}$</th>
+<th>Holgura con 1828 N·s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$C_d$ = 0.6 (caso 4)</td>
+<td>1563 N·s</td>
+<td>17 %</td>
+</tr>
+<tr>
+<td>Lanzamiento a 75° (caso 13)</td>
+<td>1594 N·s</td>
+<td>15 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
 <li><strong>Su costo:</strong> más margen exige más propelente y un motor más pesado, lo que aprieta el presupuesto de masa.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Masa de propelente</strong></p>
 <p>De la definición de $I_{sp}$, integrada durante toda la combustión:</p>
@@ -1292,9 +1445,9 @@ ejemplos.</p>
 <li>$I_{dis}$: impulso total a entregar.</li>
 <li>$I_{sp}\,g_0$: impulso que entrega cada kg de propelente (N·s/kg = m/s). Se llama <strong>velocidad efectiva de escape</strong>: 104 × 9.81 = 1020 m/s.</li>
 </ul>
-<p>$$m_p = \frac{2172}{104 \times 9.80665} = \frac{2172}{1020} = 2.129\ \text{kg}$$</p>
+<p>$$m_p = \frac{1828}{104 \times 9.80665} = \frac{1828}{1020} = 1.792\ \text{kg}$$</p>
 <p>Unidades: N·s / (m/s) = (kg·m/s) / (m/s) = kg.</p></div><div class="nota"><p><strong>S5.2 · Qué tanto depende de $I_{sp}$</strong></p>
-<p>La masa de propelente es inversamente proporcional al $I_{sp}$. Se usan los mismos tres valores de SP.1 (95, 104 y 120 s) y la misma fórmula, $m_p = 2172/(I_{sp} \times 9.81)$.</p>
+<p>La masa de propelente es inversamente proporcional al $I_{sp}$. Se usan los mismos tres valores de SP.1 (95, 104 y 120 s) y la misma fórmula, $m_p = 1828/(I_{sp} \times 9.81)$.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1305,15 +1458,15 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>95 s</td>
-<td>2.33 kg</td>
+<td>1.96 kg</td>
 </tr>
 <tr>
 <td><strong>104 s</strong></td>
-<td><strong>2.13 kg</strong></td>
+<td><strong>1.79 kg</strong></td>
 </tr>
 <tr>
 <td>120 s</td>
-<td>1.85 kg</td>
+<td>1.55 kg</td>
 </tr>
 </tbody>
 </table></div>
@@ -1321,7 +1474,7 @@ ejemplos.</p>
 <p>Un error de ±10 % en $I_{sp}$ cambia la masa de propelente ±10 %. Es la incertidumbre más importante de este paso.</p>
 </blockquote></div></div><div class="fila"><div class="res"><p><strong>Tiempo de combustión de diseño</strong></p>
 <p>Con la definición de empuje medio del paso 3, $t_b = I/\bar F$, aplicada al impulso de diseño:</p>
-<p>$$t_{b,dis} = \frac{I_{dis}}{\bar F} = \frac{2172\ \text{N·s}}{1600\ \text{N}} = 1.36\ \text{s}$$</p>
+<p>$$t_{b,dis} = \frac{I_{dis}}{\bar F} = \frac{1828\ \text{N·s}}{1600\ \text{N}} = 1.14\ \text{s}$$</p>
 <ul>
 <li>$I_{dis}$: impulso de diseño, de este paso.</li>
 <li>$\bar F$: empuje medio elegido en el paso 3 para salir del riel a 30 m/s.</li>
@@ -1330,10 +1483,10 @@ ejemplos.</p>
 <p>Unidades: N·s / N = s.</p></div><div class="nota"><p><strong>S5.4 · El margen se entrega quemando más tiempo</strong></p>
 <p>El empuje de 1600 N se mantiene porque lo fija la salida del riel (paso 3). Por eso el 20 % extra de impulso no se consigue empujando más fuerte, sino <strong>quemando más tiempo</strong>.</p>
 <ul>
-<li><strong>Comparación:</strong> para $I_{req}$ hacían falta $1810/1600$ = 1.13 s; con el margen, 1.36 s.</li>
+<li><strong>Comparación:</strong> para $I_{req}$ hacían falta $1523/1600$ = 0.95 s; con el margen, 1.14 s.</li>
 <li><strong>Supuesto heredado:</strong> empuje constante (S4.2). En el motor real el empuje variará y este tiempo es un valor medio.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Clase del motor</strong></p>
-<p>Los motores se clasifican por impulso total. Cada letra duplica el rango de la anterior:</p>
+<p>Los motores se clasifican por impulso total. Cada letra duplica el rango de la anterior [13]:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1344,26 +1497,36 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>J</td>
-<td>640–1280 N·s</td>
+<td>640.1–1280 N·s</td>
 </tr>
 <tr>
 <td><strong>K</strong></td>
-<td><strong>1280–2560 N·s</strong></td>
+<td><strong>1280.1–2560 N·s</strong></td>
 </tr>
 <tr>
 <td>L</td>
-<td>2560–5120 N·s</td>
+<td>2560.1–5120 N·s</td>
 </tr>
 </tbody>
 </table></div>
-<p>Con 2172 N·s el motor es <strong>clase K</strong>.</p>
-<p><strong>Apogeo con el margen (simulado, caso 10):</strong> con el mismo programa del paso 4 y el impulso $I_{dis}$, el cohete llega a <strong>1242 m</strong>. Los 242 m de exceso son el margen expresado en altura.</p></div><div class="nota"><p><strong>S5.3 · Qué implica un motor clase K</strong></p>
+<p>Con 1828 N·s el motor es <strong>clase K</strong>.</p>
+<p><strong>Apogeo con el margen (simulado, caso 10):</strong> con el mismo programa del paso 4 y el impulso $I_{dis}$, el cohete llega a <strong>1344 m</strong> en vuelo vertical. Los 344 m de exceso son el margen expresado en altura. Lanzado a 80°, llega a 1299 m (caso 12).</p></div><div class="nota"><p><strong>S5.3 · Qué implica un motor clase K</strong></p>
 <p>Es un motor de cohetería de <strong>alta potencia</strong>. Antes de volarlo hacen falta:</p>
 <ul>
 <li>pruebas estáticas en banco con distancia de seguridad,</li>
 <li>prueba hidrostática de la carcasa,</li>
 <li>los permisos que exija la normativa local.</li>
-</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I_{dis}$ = <strong>2172 N·s</strong> (clase K), $m_p$ = <strong>2.129 kg</strong> de propelente, $t_{b,dis}$ = <strong>1.36 s</strong> con 1600 N.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>sabemos cuánto propelente lleva el motor. El paso 6 verifica si <strong>cabe en el presupuesto de 10 kg</strong> junto con la estructura del motor y el resto del cohete.</p></div></div></article><section class="resumen" id="resumen-de-estimaciones"><h2>Resumen de estimaciones</h2><p>Pasos 1 a 5. Hasta aquí aparecieron varias cifras de impulso, empuje, tiempo y masa. Algunas son <strong>estimaciones intermedias</strong>, que sirvieron para entender el problema o comprobar el método. Otras son los <strong>valores de diseño</strong>, que pasan a los pasos siguientes. Este cuadro las reúne y dice para qué sirve cada una.</p>
+</ul>
+<p><strong>Diámetros usuales en clase K.</strong> Tripoli señala como típicos 54, 75 y 98 mm [13]. Es una convención del mercado: LASC no fija el diámetro del motor. El diámetro se decide en cada ejemplo, y debe caber en el fuselaje de 100 mm.</p></div></div><div class="fila"><div class="res"><p><strong>Referencias bibliográficas</strong></p>
+<ul>
+<li>[13] Tripoli Rocketry Association. <a href="https://tripoli.org/content.aspx?page_id=22&amp;club_id=795696&amp;module_id=755703">Getting Started</a>. Clases de motor por impulso total y diámetros típicos por clase. Citada según el informe del equipo <em>Diámetros usuales de motor para una misión de 1.000 m</em>; no se abrió desde esta sesión.</li>
+</ul>
+<p>Las reglas de LASC son las de [1], en el paso 1.</p></div><div class="nota"><p><strong>Qué falta confirmar</strong></p>
+<ul>
+<li><strong>$I_{sp}$ = 104 s:</strong> valor provisional; domina la incertidumbre de $m_p$.</li>
+<li><strong>Margen del 20 %:</strong> decisión de ingeniería; revisar cuando haya simulación con viento.</li>
+<li><strong>Diámetro del motor:</strong> se decide en cada ejemplo (54 o 75 mm, por ejemplo), dentro del fuselaje de 100 mm.</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$I_{dis}$ = <strong>1828 N·s</strong> (clase K), $m_p$ = <strong>1.792 kg</strong> de propelente, $t_{b,dis}$ = <strong>1.14 s</strong> con 1600 N.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>sabemos cuánto propelente lleva el motor. El paso 6 verifica si <strong>cabe en el presupuesto de 10 kg</strong> junto con la estructura del motor y el resto del cohete.</p></div></div></article><section class="resumen" id="resumen-de-estimaciones"><h2>Resumen de estimaciones</h2><p>Pasos 1 a 5. Hasta aquí aparecieron varias cifras de impulso, empuje, tiempo y masa. Algunas son <strong>estimaciones intermedias</strong>, que sirvieron para entender el problema o comprobar el método. Otras son los <strong>valores de diseño</strong>, que pasan a los pasos siguientes. Este cuadro las reúne y dice para qué sirve cada una.</p>
 <p><strong>Impulso</strong></p>
 <div class="tabla"><table>
 <thead>
@@ -1378,7 +1541,13 @@ ejemplos.</p>
 <tr>
 <td>1491 N·s</td>
 <td>Paso 3</td>
-<td>A mano, sin aire, masa constante de 10 kg</td>
+<td>A mano, sin aire, masa constante de 10 kg, $h_b \approx 0$</td>
+<td>Referencia</td>
+</tr>
+<tr>
+<td>1446 N·s</td>
+<td>Paso 3, S3.7</td>
+<td>A mano, sin aire, masa constante, con la altura ganada al quemar</td>
 <td>Referencia</td>
 </tr>
 <tr>
@@ -1394,21 +1563,27 @@ ejemplos.</p>
 <td>Comprobación del método</td>
 </tr>
 <tr>
-<td>1698–1933 N·s</td>
+<td>1485–1563 N·s</td>
 <td>Paso 4 (simulado, casos 3 y 4)</td>
 <td>Con $C_d$ entre 0.4 y 0.6</td>
 <td>Rango de incertidumbre</td>
 </tr>
 <tr>
-<td>1810 N·s</td>
+<td>1554 y 1594 N·s</td>
+<td>Paso 4 (simulado, casos 12 y 13)</td>
+<td>Lanzamiento a 80° y a 75°</td>
+<td>Efecto del ángulo de LASC</td>
+</tr>
+<tr>
+<td>1523 N·s</td>
 <td>Paso 4 (simulado, caso 1)</td>
 <td><strong>$I_{req}$</strong>: con $C_d$ = 0.5, justo para 1000 m</td>
 <td>Lo que exige la misión</td>
 </tr>
 <tr>
-<td><strong>2172 N·s</strong></td>
+<td><strong>1828 N·s</strong></td>
 <td>Paso 5</td>
-<td><strong>$I_{dis}$</strong> = 1.20 × 1810, con margen</td>
+<td><strong>$I_{dis}$</strong> = 1.20 × 1523, con margen</td>
 <td>✅ <strong>Diseño del motor</strong></td>
 </tr>
 </tbody>
@@ -1462,15 +1637,15 @@ ejemplos.</p>
 <td>Referencia</td>
 </tr>
 <tr>
-<td>1.13 s</td>
+<td>0.95 s</td>
 <td>Paso 4 (simulado, caso 1)</td>
-<td>1810 / 1600</td>
+<td>1523 / 1600</td>
 <td>Lo que exige la misión</td>
 </tr>
 <tr>
-<td><strong>1.36 s</strong></td>
+<td><strong>1.14 s</strong></td>
 <td>Paso 5</td>
-<td>2172 / 1600, con el impulso de diseño</td>
+<td>1828 / 1600, con el impulso de diseño</td>
 <td>✅ <strong>Diseño</strong></td>
 </tr>
 </tbody>
@@ -1493,7 +1668,13 @@ ejemplos.</p>
 <td>Estimación de referencia</td>
 </tr>
 <tr>
-<td>181 m/s</td>
+<td>136 m/s</td>
+<td>Paso 3, S3.7</td>
+<td>Velocidad de apagado sin aire, con la altura ganada al quemar</td>
+<td>Referencia</td>
+</tr>
+<tr>
+<td>154 m/s</td>
 <td>Paso 4 (simulado, caso 1)</td>
 <td>Velocidad máxima con aire</td>
 <td>Resultado del vuelo</td>
@@ -1520,7 +1701,7 @@ ejemplos.</p>
 <tr>
 <td>10 kg</td>
 <td>Paso 1</td>
-<td>Masa al despegue $m_0$</td>
+<td>Masa máxima al despegue $m_0$</td>
 <td>Requisito</td>
 </tr>
 <tr>
@@ -1536,20 +1717,20 @@ ejemplos.</p>
 <td>Referencia</td>
 </tr>
 <tr>
-<td>1.77 kg</td>
+<td>1.49 kg</td>
 <td>Paso 4 (simulado, caso 1)</td>
 <td>Propelente para $I_{req}$, sin margen</td>
 <td>Referencia</td>
 </tr>
 <tr>
-<td><strong>2.129 kg</strong></td>
+<td><strong>1.792 kg</strong></td>
 <td>Paso 5</td>
 <td>Propelente para $I_{dis}$</td>
 <td>✅ <strong>Diseño del motor</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Los valores marcados con ✅ son los que usan los pasos 6 y 7 y los ejemplos. Los marcados como <strong>simulado</strong> salen de <code>scripts/paso4_simulacion.py</code> (caso indicado); el resto sale de cálculos escritos en cada paso.</p></section><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa (parte común)</h2><p class="pregunta"><strong>Pregunta:</strong> si el propelente pesa 2.129 kg, ¿cuánto puede pesar como máximo la estructura del motor para que el cohete completo no supere los 10 kg?</p><p class="viene"><strong>Viene de:</strong> $m_0$ = 10 kg (paso 1) y $m_p$ = 2.129 kg (paso 5).</p><div class="aclara"><p>La parte que depende del material de la carcasa ($\zeta$ supuesto y margen final) está en cada ejemplo. Aquí se calcula lo común a los tres.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+<p>Los valores marcados con ✅ son los que usan los pasos 6 y 7 y los ejemplos. Los marcados como <strong>simulado</strong> salen de <code>scripts/paso4_simulacion.py</code> (caso indicado); el resto sale de cálculos escritos en cada paso.</p></section><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa (parte común)</h2><p class="pregunta"><strong>Pregunta:</strong> si el propelente pesa 1.792 kg, ¿cuánto puede pesar como máximo la estructura del motor para que el cohete completo no supere los 10 kg?</p><p class="viene"><strong>Viene de:</strong> $m_0$ = 10 kg y carga útil ≥ 0.8 kg (paso 1), y $m_p$ = 1.792 kg (paso 5).</p><div class="aclara"><p>La parte que depende del material de la carcasa ($\zeta$ supuesto y margen final) está en cada ejemplo. Aquí se calcula lo común a los tres.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1561,7 +1742,7 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>$m_{resto}$</td>
-<td>Masa de todo lo que no es el motor</td>
+<td>Masa asignada a todo lo que no es el motor, con la carga útil</td>
 <td>kg</td>
 </tr>
 <tr>
@@ -1596,59 +1777,71 @@ ejemplos.</p>
 </tr>
 </tbody>
 </table></div></div><div class="nota sin"><p class="vacia"><em>Fila de definiciones: no hay suposiciones.</em></p></div></div><div class="fila"><div class="res"><p><strong>Masa del resto del cohete</strong></p>
+<p>El equipo asignó <strong>4.95 kg</strong> a todo lo que no es el motor, <strong>con la carga útil incluida</strong>. Para comprobar que esa asignación alcanza con el fuselaje de 100 mm, se estiman las piezas:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>Componente</th>
-<th>Masa</th>
+<th>Masa estimada</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Tubo de fuselaje (~1.3 m, fibra de vidrio)</td>
-<td>1.75 kg</td>
+<td>Tubo de fuselaje (~1.35 m, fibra de vidrio)</td>
+<td>1.18 kg</td>
 </tr>
 <tr>
 <td>Cono de nariz</td>
-<td>0.70 kg</td>
+<td>0.40 kg</td>
 </tr>
 <tr>
 <td>Aletas</td>
-<td>0.60 kg</td>
+<td>0.45 kg</td>
 </tr>
 <tr>
 <td>Soporte del motor</td>
-<td>0.50 kg</td>
+<td>0.35 kg</td>
 </tr>
 <tr>
 <td>Recuperación</td>
-<td>0.90 kg</td>
+<td>0.85 kg</td>
 </tr>
 <tr>
 <td>Aviónica</td>
 <td>0.50 kg</td>
 </tr>
 <tr>
-<td><strong>$m_{resto}$</strong></td>
+<td>Carga útil (mínimo de LASC, RKT 1.1.2)</td>
+<td>0.80 kg</td>
+</tr>
+<tr>
+<td><strong>Total estimado</strong></td>
+<td><strong>4.53 kg</strong></td>
+</tr>
+<tr>
+<td><strong>Asignación del equipo, $m_{resto}$</strong></td>
 <td><strong>4.95 kg</strong></td>
 </tr>
 </tbody>
-</table></div></div><div class="nota"><p><strong>S6.1 · Masas estimadas, no medidas</strong></p>
-<p><strong>Estimaciones de la configuración anterior.</strong> Son valores típicos para un cohete de 150 mm de unos 1.7 m de largo (relación largo/diámetro ≈ 11).</p>
+</table></div>
+<p>La estimación cabe en la asignación con <strong>0.42 kg</strong> de holgura. El cálculo sigue con la asignación de 4.95 kg, que es la decisión del equipo.</p></div><div class="nota"><p><strong>S6.1 · Masas estimadas, no medidas</strong></p>
 <ul>
-<li><strong>Ejemplo de cómo se estimó:</strong> el tubo de fibra de vidrio con 1.5 mm de pared pesa ≈1.33 kg/m.</li>
-<li><strong>Carga útil:</strong> el equipo decidió que los 0.8 kg (paso 1) van dentro de los 4.95 kg. Las demás piezas pueden sumar como máximo $4.95 - 0.80 = 4.15$ kg.</li>
-<li><strong>Qué falta:</strong> las seis piezas de la tabla ya suman 4.95 kg sin carga útil. Hay que reducirlas 0.80 kg en total. Las masas se reemplazan por masas reales cuando el equipo de estructuras defina materiales.</li>
+<li><strong>Qué se supone:</strong> valores típicos para un cohete de 100 mm de unos 1.75 m de largo. Se escalaron desde la versión de 150 mm.</li>
+<li><strong>Ejemplo de cómo se estimó:</strong> un tubo de fibra de vidrio de 100 mm con 1.5 mm de pared tiene una sección de $\pi \times 0.100 \times 0.0015 = 4.7 \times 10^{-4}$ m². Con 1850 kg/m³ pesa ≈0.87 kg por metro, y 1.35 m dan ≈1.18 kg.</li>
+<li><strong>Carga útil:</strong> los 0.8 kg son el mínimo de LASC y van dentro de los 4.95 kg, por decisión del equipo.</li>
+<li><strong>Qué falta:</strong> reemplazar las estimaciones por masas reales cuando el equipo de estructuras defina materiales.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Verificación del paracaídas</strong></p>
 <p>En el descenso, a velocidad constante, el arrastre del paracaídas iguala al peso:</p>
 <p>$$\tfrac{1}{2}\,\rho_0\, v_{desc}^2\, C_{D,par}\, A_{par} = m_{desc}\, g \;\Longrightarrow\; A_{par} = \frac{2\, m_{desc}\, g}{\rho_0\, C_{D,par}\, v_{desc}^2}$$</p>
 <ul>
 <li>Lado izquierdo: arrastre (misma forma que en el paso 4).</li>
-<li>Lado derecho: peso del cohete vacío, $m_{desc} = 10 - 2.129 = 7.87$ kg.</li>
+<li>Lado derecho: peso del cohete vacío, $m_{desc} = 10 - 1.792 = 8.21$ kg.</li>
 </ul>
-<p>$$A_{par} = \frac{2 \times 7.87 \times 9.81}{1.225 \times 1.5 \times 5.5^2} = 2.78\ \text{m}^2 \;\Rightarrow\; \varnothing = \sqrt{\frac{4 A_{par}}{\pi}} = 1.88\ \text{m}$$</p></div><div class="nota"><p><strong>S6.2 · Descenso a 5.5 m/s</strong></p>
-<p>Es una velocidad de aterrizaje segura habitual. Equivale a dejar caer el cohete desde ≈1.5 m.</p>
-<p><strong>Por qué estos valores:</strong> se varía ±1 m/s alrededor de 5.5 m/s para ver cuánto cambia el tamaño del paracaídas si el equipo decide bajar más lento (más seguro) o más rápido (paracaídas más chico).</p>
+<p>$$A_{par} = \frac{2 \times 8.21 \times 9.81}{1.225 \times 1.5 \times 5.5^2} = 2.90\ \text{m}^2 \;\Rightarrow\; \varnothing = \sqrt{\frac{4 A_{par}}{\pi}} = 1.92\ \text{m}$$</p></div><div class="nota"><p><strong>S6.2 · Descenso a 5.5 m/s</strong></p>
+<ul>
+<li><strong>Qué se supone:</strong> una velocidad de aterrizaje segura habitual. Equivale a dejar caer el cohete desde ≈1.5 m.</li>
+<li><strong>Por qué estos valores en la tabla:</strong> se varía ±1 m/s alrededor de 5.5 m/s, para ver cuánto cambia el paracaídas si el equipo decide bajar más lento o más rápido.</li>
+</ul>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1659,22 +1852,22 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>4.5 m/s</td>
-<td>2.30 m</td>
+<td>2.35 m</td>
 </tr>
 <tr>
 <td><strong>5.5 m/s</strong></td>
-<td><strong>1.88 m</strong></td>
+<td><strong>1.92 m</strong></td>
 </tr>
 <tr>
 <td>6.5 m/s</td>
-<td>1.59 m</td>
+<td>1.63 m</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>S6.3 · $C_{D,par}$ = 1.5 y masa del paracaídas</strong></p>
 <ul>
 <li>El coeficiente depende del tipo de paracaídas y del área que se tome como referencia. Debe salir del fabricante o de pruebas.</li>
-<li>Se estima que un paracaídas de 1.9 m pesa ≈0.4 kg, así que cabe en los 0.90 kg de recuperación.</li>
+<li>Se estima que un paracaídas de 1.9 m pesa ≈0.4 kg, así que cabe en los 0.85 kg de recuperación.</li>
 </ul></div></div><div class="fila"><div class="res"><p><strong>Fracción de propelente mínima</strong></p>
 <p>La masa total es la suma del motor y del resto. El motor pesa $m_p/\zeta$:</p>
 <p>$$m_0 = \frac{m_p}{\zeta} + m_{resto} \quad\Longrightarrow\quad \boxed{\zeta_{min} = \frac{m_p}{m_0 - m_{resto}}}$$</p>
@@ -1682,10 +1875,10 @@ ejemplos.</p>
 <li>$m_0 - m_{resto}$: masa máxima disponible para el motor completo.</li>
 <li>$\zeta_{min}$: la menor fracción de propelente que aún cabe en 10 kg.</li>
 </ul>
-<p>$$\zeta_{min} = \frac{2.129}{10 - 4.95} = \frac{2.129}{5.05} = 0.422$$</p>
-<p>Masa máxima de la estructura del motor: $5.05 - 2.129 = 2.92$ kg.</p></div><div class="nota"><p><strong>S6.4 · Qué tanto depende de $m_{resto}$</strong></p>
+<p>$$\zeta_{min} = \frac{1.792}{10 - 4.95} = \frac{1.792}{5.05} = 0.355$$</p>
+<p>Masa máxima de la estructura del motor: $5.05 - 1.792 = 3.26$ kg.</p></div><div class="nota"><p><strong>S6.4 · Qué tanto depende de $m_{resto}$</strong></p>
 <p>Si el resto del cohete pesa más, queda menos masa para el motor y este tiene que ser más eficiente.</p>
-<p><strong>Por qué estos valores:</strong> las masas del resto son estimaciones. Se prueba 200 g menos y 200 g más (error típico de estimación) y 500 g más (por ejemplo, si las piezas no se reducen lo suficiente para incluir la carga útil).</p>
+<p><strong>Por qué estos valores:</strong> 4.53 kg es la estimación de piezas de este paso; 4.75 y 5.15 kg son la asignación con 200 g menos y más (error típico de estimación); 5.45 kg es un caso en que el resto se pasa 500 g.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1695,26 +1888,30 @@ ejemplos.</p>
 </thead>
 <tbody>
 <tr>
-<td>4.75 kg</td>
-<td>0.406</td>
+<td>4.53 kg (estimación)</td>
+<td>0.328</td>
 </tr>
 <tr>
-<td><strong>4.95 kg</strong></td>
-<td><strong>0.422</strong></td>
+<td>4.75 kg</td>
+<td>0.341</td>
+</tr>
+<tr>
+<td><strong>4.95 kg (asignación)</strong></td>
+<td><strong>0.355</strong></td>
 </tr>
 <tr>
 <td>5.15 kg</td>
-<td>0.439</td>
+<td>0.370</td>
 </tr>
 <tr>
 <td>5.45 kg</td>
-<td>0.468</td>
+<td>0.394</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p>Cada 100 g extra en el resto del cohete suben $\zeta_{min}$ unos 0.008: el motor tiene que ser un 2 % más eficiente en masa.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$\zeta_{min}$ = <strong>0.422</strong>. La estructura del motor (carcasa + tapas + tobera + liner) no puede pesar más de <strong>2.92 kg</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>tenemos el límite de masa que cada ejemplo debe respetar según su material. El paso 7 calcula <strong>cuánto espacio</strong> ocupa el propelente, que es el dato con el que empieza la geometría del grano.</p></div></div></article><article class="paso" id="paso-7"><div class="paso-cab"><div class="eyebrow">Paso 7</div><h2>Volumen de propelente</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto espacio ocupan los 2.129 kg de propelente?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 2.129 kg (paso 5) y $\rho_p$ = 1749 kg/m³ (propelente).</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
+<p>Cada 100 g extra en el resto del cohete suben $\zeta_{min}$ unos 0.007.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$\zeta_{min}$ = <strong>0.355</strong>. La estructura del motor (carcasa + tapas + tobera + liner) no puede pesar más de <strong>3.26 kg</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>tenemos el límite de masa que cada ejemplo debe respetar según su material. El paso 7 calcula <strong>cuánto espacio</strong> ocupa el propelente, que es el dato con el que empieza la geometría del grano.</p></div></div></article><article class="paso" id="paso-7"><div class="paso-cab"><div class="eyebrow">Paso 7</div><h2>Volumen de propelente</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto espacio ocupan los 1.792 kg de propelente?</p><p class="viene"><strong>Viene de:</strong> $m_p$ = 1.792 kg (paso 5) y $\rho_p$ = 1749 kg/m³ (propelente).</p></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><p><strong>Variables</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1742,14 +1939,14 @@ ejemplos.</p>
 </tbody>
 </table></div>
 <p><strong>Ecuación</strong></p>
-<p>$$V_p = \frac{m_p}{\rho_p} = \frac{2.129\ \text{kg}}{1749\ \text{kg/m}^3} = 1.217 \times 10^{-3}\ \text{m}^3 = 1217\ \text{cm}^3$$</p>
-<p>Es la definición de densidad: masa por unidad de volumen. 1217 cm³ es casi lo que cabe en una botella de 1.25 L.</p></div><div class="nota"><p><strong>S7.1 · Hereda la densidad del 95 %</strong></p>
+<p>$$V_p = \frac{m_p}{\rho_p} = \frac{1.792\ \text{kg}}{1749\ \text{kg/m}^3} = 1.025 \times 10^{-3}\ \text{m}^3 = 1025\ \text{cm}^3$$</p>
+<p>Es la definición de densidad: masa por unidad de volumen. 1025 cm³ es un poco más de un litro.</p></div><div class="nota"><p><strong>S7.1 · Hereda la densidad del 95 %</strong></p>
 <p>El volumen depende directamente de la densidad supuesta (SP.2). Se prueba un colado peor (90 %) y uno mejor (98 %) que el supuesto.</p>
 <blockquote>
-<p>Con 90 %: 1285 cm³ (+5.6 %). Con 98 %: 1180 cm³ (−3 %).</p>
+<p>Con 90 %: 1082 cm³ (+5.6 %). Con 98 %: 993 cm³ (−3 %).</p>
 </blockquote>
 <p><strong>S7.2 · Es solo el propelente</strong></p>
-<p>El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por donde salen los gases. La relación entre ambos (carga volumétrica) depende de la geometría del grano y se calcula en cada ejemplo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$V_p$ = <strong>1217 cm³</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la parte común. Cada ejemplo toma $V_p$ y lo convierte en medidas reales: diámetro del grano, núcleo, largo y número de segmentos (pasos 8 a 12), con su propio material y geometría.</p></div></div></article><section class="resumen" id="resumen-de-la-cadena-comun"><h2>Resumen de la cadena común</h2><div class="tabla"><table>
+<p>El motor ocupa más espacio que esto, porque el grano tiene un núcleo hueco por donde salen los gases. La relación entre ambos (carga volumétrica) depende de la geometría del grano y se calcula en cada ejemplo.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$V_p$ = <strong>1025 cm³</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>termina la parte común. Cada ejemplo toma $V_p$ y lo convierte en medidas reales: diámetro del grano, núcleo, largo y número de segmentos (pasos 8 a 12), con su propio material y geometría.</p></div></div></article><section class="resumen" id="resumen-de-la-cadena-comun"><h2>Resumen de la cadena común</h2><div class="tabla"><table>
 <thead>
 <tr>
 <th>Paso</th>
@@ -1760,7 +1957,7 @@ ejemplos.</p>
 <tbody>
 <tr>
 <td>1 · Requisitos</td>
-<td>$m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm (los cálculos siguientes conservan 150 mm, salvo la estimación de arrastre del paso 2), riel de 4 m, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg</td>
+<td>$m_0$ = 10 kg como máximo, $h_{ap}$ = 1000 m, $D$ = 100 mm, riel de 4 m a 80° ± 5°, salida a 30 m/s, $F/W \ge 5$, carga útil ≥ 0.8 kg</td>
 <td>todos</td>
 </tr>
 <tr>
@@ -1775,27 +1972,27 @@ ejemplos.</p>
 </tr>
 <tr>
 <td>3 · Impulso a mano</td>
-<td>$\bar F$ = 1600 N; $I \approx$ 1376 y 1491 N·s (estimaciones de referencia)</td>
+<td>$\bar F$ = 1600 N; $I \approx$ 1376, 1446 y 1491 N·s (estimaciones de referencia)</td>
 <td>4</td>
 </tr>
 <tr>
 <td>4 · Impulso simulado</td>
-<td>$I_{req}$ = 1810 N·s</td>
+<td>$I_{req}$ = 1523 N·s (1554 N·s a 80°)</td>
 <td>5</td>
 </tr>
 <tr>
 <td>5 · Margen</td>
-<td>$I_{dis}$ = 2172 N·s, $m_p$ = 2.129 kg</td>
+<td>$I_{dis}$ = 1828 N·s, $m_p$ = 1.792 kg, $t_{b,dis}$ = 1.14 s</td>
 <td>6, 7</td>
 </tr>
 <tr>
 <td>6 · Masa</td>
-<td>$\zeta_{min}$ = 0.422 (estructura ≤ 2.92 kg)</td>
+<td>$\zeta_{min}$ = 0.355 (estructura ≤ 3.26 kg)</td>
 <td>cada ejemplo</td>
 </tr>
 <tr>
 <td>7 · Volumen</td>
-<td>$V_p$ = 1217 cm³</td>
+<td>$V_p$ = 1025 cm³</td>
 <td>cada ejemplo</td>
 </tr>
 </tbody>
@@ -1953,14 +2150,14 @@ ejemplos.</p>
   var DEF = [
     ["m0", "Masa al despegue m₀", 6, 14, 0.1, 10, "kg", 1, "Paso 1"],
     ["hap", "Apogeo objetivo h_ap", 500, 1500, 50, 1000, "m", 0, "Paso 1"],
-    ["D", "Diámetro del fuselaje", 100, 200, 5, 150, "mm", 0, "Paso 1"],
+    ["D", "Diámetro del fuselaje", 60, 200, 5, 100, "mm", 0, "Paso 1"],
     ["F", "Empuje medio F̄", 600, 2400, 50, 1600, "N", 0, "Paso 3"],
     ["Lef", "Recorrido guiado en el riel", 3, 4, 0.1, 3.2, "m", 1, "Paso 3"],
     ["cd", "Coeficiente de arrastre C_d", 0, 0.8, 0.05, 0.5, "", 2, "Paso 4 (0 = sin aire)"],
     ["rho0", "Densidad del aire ρ₀", 0.9, 1.25, 0.005, 1.225, "kg/m³", 3, "Paso 4"],
     ["isp", "Impulso específico I_sp", 90, 130, 1, 104, "s", 0, "Propelente"],
     ["mu", "Margen de diseño μ", 0, 40, 5, 20, "%", 0, "Paso 5"],
-    ["Iman", "Impulso manual", 800, 3500, 1, 2172, "N·s", 0, "Solo con 'Manual'"]
+    ["Iman", "Impulso manual", 800, 3500, 1, 1828, "N·s", 0, "Solo con 'Manual'"]
   ];
   var P = {};
   var cont = document.getElementById("deslizantes");
@@ -2028,8 +2225,10 @@ ejemplos.</p>
     var simReq = volar(Ir, false);
     var mp1 = Imano / (P.isp * G0), mm = P.m0 - mp1 / 2;
     var Imedia = P.F > mm * G ? mm * vb / (1 - mm * G / P.F) : Infinity;
+    var aQ = P.F / P.m0 - G;
+    var Ihb = aQ > 0 ? P.F * Math.sqrt(2 * P.hap / (1 / aQ + 1 / G)) / aQ : Infinity;   // S3.7
     var IrSA = Ireq(0);
-    R = { vb: vb, Imano: Imano, Imedia: Imedia, IrSA: IrSA, vrielMano: vrielMano, Ir: Ir, Id: Id,
+    R = { vb: vb, Imano: Imano, Imedia: Imedia, Ihb: Ihb, IrSA: IrSA, vrielMano: vrielMano, Ir: Ir, Id: Id,
           mpd: Id / (P.isp * G0), tbd: Id / P.F, vmaxReq: simReq.vmax, Ivuelo: Ivuelo,
           vuelo: vuelo, vueloSA: vueloSA, W: W };
     tray = vuelo.tr;
@@ -2057,6 +2256,7 @@ ejemplos.</p>
     var filas = [
       ["g", "Preliminar: sin aire"],
       ["mano", "Paso 3 · a mano, masa constante", R.Imano, "Fórmula del paso 3 con m₀ todo el tiempo"],
+      ["mano", "Paso 3 · a mano, con altura ganada al quemar", R.Ihb, "Quita el supuesto h_b ≈ 0 (S3.7)"],
       ["mano", "Paso 3 · a mano, masa media", R.Imedia, "Corrige la masa (S3.5)"],
       ["sim", "Paso 4 · simulado sin aire", R.IrSA, "Masa variable y altura ganada al quemar (C_d = 0)"],
       ["g", "Refinado: con aire"],
@@ -2064,7 +2264,7 @@ ejemplos.</p>
       ["g", "Diseño"],
       ["dis", "Paso 5 · con margen", R.Id, "I_dis = (1 + μ)·I_req"]
     ];
-    var max = Math.max(R.Imano, R.Imedia, R.IrSA, R.Ir, R.Id) * 1.02, prev = null;
+    var max = Math.max(R.Imano, R.Ihb, R.Imedia, R.IrSA, R.Ir, R.Id) * 1.02, prev = null;
     document.getElementById("escalera").innerHTML = filas.map(function (r) {
       if (r[0] === "g") return '<div class="grupo-esc">' + r[1] + '</div>';
       var d = "";

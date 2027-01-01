@@ -227,6 +227,18 @@ def revisar(texto):
         i_var = ve * m0 * (1 - math.exp(-(vb + g * i_var / empuje) / ve))
     comprobar("Impulso con masa que baja poco a poco", p3, r"se cumple con \$I\$ = NUM N·s", i_var, "N·s")
     comprobar("Tiempo en el resultado", p3, r"\$t_b \\approx\$ \*\*NUM s\*\*", i_mano / empuje, "s")
+    # S3.7: altura ganada al quemar, con masa y empuje constantes
+    def impulso_con_hb(f):
+        a_q = f / m0 - g
+        v_q = math.sqrt(2 * h_ap / (1 / a_q + 1 / g))
+        return f * v_q / a_q, v_q, v_q**2 / (2 * a_q), a_q
+    i_hb, v_hb, h_b, a_q = impulso_con_hb(empuje)
+    comprobar("S3.7 aceleración al quemar", p3, r"- 9\.81 = NUM\\ \\text\{m/s\}\^2", a_q, "m/s²")
+    comprobar("S3.7 velocidad de apagado", p3, r"\\sqrt\{18\\,417\} \\approx NUM\\ \\text\{m/s\}", v_hb, "m/s")
+    comprobar("S3.7 impulso", p3, r"1600 \\times 0\.904 \\approx NUM\\ \\text\{N·s\}", i_hb, "N·s")
+    comprobar("S3.7 altura al quemar", p3, r"\\approx NUM\$ m mientras quema", h_b, "m")
+    comprobar("S3.7 impulso con 490.5 N", p3, r"esta fórmula da \*\*NUM N·s\*\*", impulso_con_hb(490.5)[0], "N·s")
+    comprobar("S3.7 resultado", p3, r"y \*\*NUM N·s\*\* si se incluye", i_hb, "N·s")
 
     print("\n--- Datos del documento y del código ---")
     comparar_codigo("Masa al despegue [kg]", m0, comun.M0)
@@ -234,8 +246,7 @@ def revisar(texto):
     comparar_codigo("Empuje/peso mínimo", fw, comun.FW_MIN)
     comparar_codigo("Impulso específico [s]", isp, comun.ISP)
     comparar_codigo("Densidad estimada [kg/m³]", rho_p, comun.RHO_P)
-    comparar_codigo("Diámetro [m]", d, comun.D_COHETE,
-                    "Se cambia al recalcular desde el paso 4.")
+    comparar_codigo("Diámetro [m]", d, comun.D_COHETE)
     comparar_codigo("Empuje elegido [N]", empuje, comun.F_MEDIO)
 
 
