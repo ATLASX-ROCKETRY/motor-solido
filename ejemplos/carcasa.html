@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carcasa · Atlas X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
+html, body { margin: 0; }
+/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Suposición y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="intro">
+  <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
+  <h1>Carcasa — pasos 17 a 21</h1>
+  <p>Este documento diseña la <strong>estructura del motor</strong>: el tubo, los pernos que sujetan las tapas, la tapa delantera y una primera estimación de la tobera. Con esas masas calcula la <strong>fracción de propelente real</strong> $\zeta$, que en los ejemplos 1, 2 y 3 era un supuesto.</p>
+<p>Se aplica a los dos materiales:</p>
+<ul>
+<li><strong>Acero AISI 304</strong>, para los ejemplos 1 (BATES) y 3 (Finocyl).</li>
+<li><strong>Aluminio 6061-T6</strong>, para el ejemplo 2 (BATES).</li>
+</ul>
+<p>Cálculo: <code>python3 scripts/carcasa.py</code>. Todas las cuentas son fórmulas escritas en cada paso. <strong>No hay simulación</strong>; la presión llega del modelo de cámara (paso 15, simulado).</p>
+</header>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#datos-de-entrada">Datos de entrada</a><i>→</i><a href="#paso-17">Paso 17 (presión de diseño)</a><i>→</i><a href="#paso-18">Paso 18 (pared del tubo)</a><i>→</i><a href="#paso-19">Paso 19 (pernos de las tapas)</a><i>→</i><a href="#paso-20">Paso 20 (tapa delantera y tobera)</a><i>→</i><a href="#paso-21">Paso 21 (masa del motor y $\zeta$ real)</a><i>→</i><a href="#resumen">Resumen</a></nav><article class="paso" id="datos-de-entrada"><div class="paso-cab"><div class="eyebrow">Datos de entrada</div><h2>De los documentos anteriores</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué datos necesita el diseño de la carcasa?</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la presión, las medidas de los granos y las propiedades de los materiales.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>Valores heredados</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Valor</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$m_0$</td>
+<td>Masa máxima del cohete</td>
+<td>10 kg</td>
+<td>Misión común, paso 1</td>
+</tr>
+<tr>
+<td>$m_p$</td>
+<td>Masa de propelente</td>
+<td>1.792 kg</td>
+<td>Misión común, paso 5</td>
+</tr>
+<tr>
+<td>$m_{resto}$</td>
+<td>Resto del cohete, con la carga útil</td>
+<td>4.95 kg</td>
+<td>Misión común, paso 6</td>
+</tr>
+<tr>
+<td>$m_{estr,max}$</td>
+<td>Estructura máxima del motor</td>
+<td>3.26 kg</td>
+<td>Ejemplo 1, paso 6</td>
+</tr>
+<tr>
+<td>$D$</td>
+<td>Diámetro del grano</td>
+<td>67.35 mm</td>
+<td>Ejemplos 1 a 3</td>
+</tr>
+<tr>
+<td>$L_{grano}$</td>
+<td>Largo de propelente</td>
+<td>637 mm (BATES), 540 mm (Finocyl)</td>
+<td>Ejemplos 1 y 3</td>
+</tr>
+<tr>
+<td>$P_{max}$</td>
+<td>Presión máxima de la cámara</td>
+<td>2.50 MPa (BATES), 2.55 MPa (Finocyl)</td>
+<td>Modelo de cámara, paso 15 (simulado)</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Presión con regresión +10 % y $c^*$ +5 %</td>
+<td>2.88 y 2.94 MPa</td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+<tr>
+<td>$d_t$</td>
+<td>Diámetro de garganta</td>
+<td>26.7 mm</td>
+<td>Modelo de cámara, paso 14</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Materiales</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Acero AISI 304</th>
+<th>Aluminio 6061-T6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Límite elástico $\sigma_y$</td>
+<td>205 MPa</td>
+<td>276 MPa (214 MPa a ~150 °C)</td>
+</tr>
+<tr>
+<td>Resistencia última $\sigma_u$</td>
+<td>515 MPa</td>
+<td>310 MPa</td>
+</tr>
+<tr>
+<td>Densidad $\rho$</td>
+<td>8000 kg/m³</td>
+<td>2700 kg/m³</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>SD.1 · Propiedades de catálogo</h4>
+<p><strong>Qué se supone.</strong> Valores típicos de catálogo: acero 304 recocido y aluminio 6061 en estado T6.</p>
+<p><strong>Por qué se acepta.</strong> Sirven para dimensionar. Antes de fabricar hay que usar el certificado del material que se compre.</p>
+<p><strong>El aluminio caliente.</strong> El valor a ~150 °C es una referencia general de la pérdida de resistencia del 6061-T6 con la temperatura. Está <strong>por verificar</strong> con la ficha técnica del proveedor.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>presión máxima de 2.55 MPa (2.94 MPa en el caso desfavorable) y las propiedades de los dos materiales.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 17 fija la presión de diseño.</p></div></div></article><article class="paso" id="paso-17"><div class="paso-cab"><div class="eyebrow">Paso 17</div><h2>Presión de diseño</h2><p class="pregunta"><strong>Pregunta:</strong> ¿para qué presión se diseña la carcasa?</p><p class="viene"><strong>Viene de:</strong> $P_{max}$ = 2.55 MPa y el caso desfavorable de 2.94 MPa (datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la presión máxima de operación, el factor de seguridad y la presión de la prueba hidrostática.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Variables</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nombre</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P_{MEOP}$</td>
+<td>Presión máxima de operación esperada</td>
+<td><strong>3.0 MPa</strong></td>
+</tr>
+<tr>
+<td>$FS$</td>
+<td>Factor de seguridad sobre el límite elástico</td>
+<td><strong>2.0</strong></td>
+</tr>
+<tr>
+<td>$P_{dis}$</td>
+<td>Presión a la que el material llega al límite elástico</td>
+<td>$FS \cdot P_{MEOP}$ = 6.0 MPa</td>
+</tr>
+<tr>
+<td>$P_{hidro}$</td>
+<td>Presión de la prueba hidrostática</td>
+<td>$1.5\,P_{MEOP}$ = <strong>4.5 MPa</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Por qué 3.0 MPa</h4>
+<p>Es el caso desfavorable del modelo de cámara (2.94 MPa, con regresión +10 % y $c^*$ +5 % a la vez) redondeado hacia arriba. Queda un 18 % por encima de la presión máxima simulada.</p>
+<h4>3. Qué significa el factor de seguridad</h4>
+<p>Con $FS$ = 2, la carcasa solo llegaría a deformarse de forma permanente al <strong>doble</strong> de la presión máxima esperada, es decir, a 6 MPa.</p></div><div class="nota"><h4>S17.1 · Por qué $FS$ = 2</h4>
+<p><strong>Qué se supone.</strong> Un factor de 2 sobre el límite elástico.</p>
+<p><strong>Por qué se acepta.</strong> En cohetería amateur se usan valores de 1.5 a 2. Se toma el mayor porque $c^*$ y la velocidad de regresión son provisionales.</p>
+<p><strong>Qué cubre.</strong> Errores en las propiedades del propelente y del material, defectos de fabricación y pequeños picos de presión.</p>
+<p><strong>Qué no cubre.</strong> Un bloqueo de la tobera o una grieta en el grano, que pueden subir la presión mucho más. Se evitan con control de calidad de los granos.</p>
+<h4>S17.2 · Prueba hidrostática</h4>
+<p><strong>Qué se supone.</strong> 1.5 veces la presión máxima de operación, con agua, antes de cualquier encendido.</p>
+<p><strong>Por qué se acepta.</strong> Es la práctica habitual para carcasas reutilizables. <strong>Hay que verificar</strong> si el reglamento de LASC pide otro valor o un procedimiento específico.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$P_{MEOP}$ = <strong>3.0 MPa</strong>, $FS$ = 2 y prueba hidrostática a <strong>4.5 MPa</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 18 calcula el espesor de pared del tubo.</p></div></div></article><article class="paso" id="paso-18"><div class="paso-cab"><div class="eyebrow">Paso 18</div><h2>Pared del tubo</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué espesor de pared necesita el tubo para resistir la presión, y qué tubo comercial se elige?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$ = 3.0 MPa y $FS$ = 2 (paso 17), y el diámetro interior mínimo de 69.85 mm (ejemplos, paso 12).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el espesor mínimo por presión, los tubos comerciales posibles y la comprobación térmica del aluminio.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Esfuerzo en la pared</h4>
+<p>La presión empuja la pared hacia afuera. En un tubo de pared delgada el esfuerzo mayor es el <strong>circunferencial</strong> (el que tiende a abrir el tubo a lo largo):</p>
+<p>$$\sigma_h = \frac{P\,D_i}{2\,t}$$</p>
+<ul>
+<li>$\sigma_h$: esfuerzo circunferencial en la pared.</li>
+<li>$D_i$: diámetro interior del tubo.</li>
+<li>$t$: espesor de pared.</li>
+</ul>
+<p>El esfuerzo <strong>axial</strong> (el que tiende a arrancar las tapas) es la mitad: $\sigma_a = P\,D_i/(4t)$.</p>
+<h4>2. Espesor mínimo por presión</h4>
+<p>Se despeja $t$ con $\sigma_h = \sigma_y/FS$:</p>
+<p>$$t_{min} = \frac{FS\cdot P_{MEOP}\cdot D_i}{2\,\sigma_y}$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>$\sigma_y$</th>
+<th>$t_{min}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acero 304</td>
+<td>205 MPa</td>
+<td>$2 \times 3.0 \times 69.85/(2 \times 205)$ = <strong>1.02 mm</strong></td>
+</tr>
+<tr>
+<td>Aluminio 6061-T6, a 150 °C</td>
+<td>214 MPa</td>
+<td><strong>0.98 mm</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>La presión pide apenas <strong>1 mm</strong> de pared. El espesor real lo deciden la disponibilidad comercial y los pernos de las tapas (paso 19).</p>
+</blockquote></div><div class="nota"><h4>S18.1 · Pared delgada</h4>
+<p><strong>Qué se supone.</strong> La fórmula $\sigma_h = PD_i/2t$ vale si la pared es delgada frente al diámetro.</p>
+<p><strong>Se verifica.</strong> $t/D_i$ &lt; 0.05 en todos los tubos de este paso (el más grueso, 3.18/69.84 = 0.046).</p>
+<h4>S18.2 · Diseño con el aluminio caliente</h4>
+<p><strong>Qué se supone.</strong> Para el aluminio se usa el límite elástico a ~150 °C (214 MPa), no el de temperatura ambiente.</p>
+<p><strong>Por qué.</strong> El aluminio pierde resistencia con el calor (SD.1). El diseño debe valer aunque la pared se caliente. La comprobación térmica está en la fila 5.</p></div></div><div class="fila"><div class="res"><h4>3. Tubos comerciales de 76.2 mm (3″) de diámetro exterior</h4>
+<p>Si el tubo es más delgado, su interior es más grande que el mínimo de 69.85 mm. Como el grano sigue siendo de 67.35 mm, el espacio sobrante se llena con un <strong>liner más grueso</strong>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Pared</th>
+<th>$D_i$</th>
+<th>Liner</th>
+<th>$FS$ fluencia</th>
+<th>$FS$ rotura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acero 304</td>
+<td><strong>1.24 mm</strong></td>
+<td>73.72 mm</td>
+<td>2.94 mm</td>
+<td><strong>2.3</strong></td>
+<td>5.8</td>
+</tr>
+<tr>
+<td>Acero 304</td>
+<td>1.65 mm</td>
+<td>72.90 mm</td>
+<td>2.53 mm</td>
+<td>3.1</td>
+<td>7.8</td>
+</tr>
+<tr>
+<td>Acero 304</td>
+<td>2.11 mm</td>
+<td>71.98 mm</td>
+<td>2.07 mm</td>
+<td>4.0</td>
+<td>10.1</td>
+</tr>
+<tr>
+<td>Acero 304</td>
+<td>3.05 mm</td>
+<td>70.10 mm</td>
+<td>1.13 mm</td>
+<td>5.9</td>
+<td>14.9</td>
+</tr>
+<tr>
+<td>Aluminio 6061-T6</td>
+<td>1.65 mm</td>
+<td>72.90 mm</td>
+<td>2.53 mm</td>
+<td>3.2</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>Aluminio 6061-T6</td>
+<td>2.11 mm</td>
+<td>71.98 mm</td>
+<td>2.07 mm</td>
+<td>4.2</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>Aluminio 6061-T6</td>
+<td><strong>3.18 mm</strong></td>
+<td>69.84 mm</td>
+<td><strong>1.00 mm</strong></td>
+<td><strong>6.5</strong></td>
+<td>9.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los factores se calculan como $\sigma_y/\sigma_h$ (fluencia) y $\sigma_u/\sigma_h$ (rotura), con $\sigma_h$ a 3.0 MPa. Para el aluminio, el de fluencia usa 214 MPa.</p></div><div class="nota"><h4>S18.3 · Por qué tubos de 3″</h4>
+<p><strong>Qué se supone.</strong> Tubos de 76.2 mm de diámetro exterior, con los espesores típicos de catálogo (calibres BWG y 1/8″).</p>
+<p><strong>Por qué.</strong> Es la medida comercial más cercana al tubo de ~76 mm calculado en los ejemplos (paso 12), y cabe en el fuselaje de 100 mm.</p>
+<p><strong>Qué falta.</strong> <strong>Confirmar con proveedores</strong> qué medidas se consiguen en Colombia, en qué estado del material y con qué certificado.</p>
+<blockquote>
+<p>El tubo de aluminio de 3.18 mm da exactamente el interior de 69.84 mm con el liner de 1 mm de los ejemplos.</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>4. Tubos elegidos</h4>
+<p>La elección se hace en el paso 21, con la masa. Se adelanta aquí el resultado para seguir el cálculo con dos tubos concretos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Acero 304 (ejemplos 1 y 3)</th>
+<th>Aluminio 6061-T6 (ejemplo 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tubo</td>
+<td>76.2 × <strong>1.24 mm</strong></td>
+<td>76.2 × <strong>3.18 mm</strong></td>
+</tr>
+<tr>
+<td>$D_i$</td>
+<td>73.72 mm</td>
+<td>69.84 mm</td>
+</tr>
+<tr>
+<td>$\sigma_h$ a 3.0 MPa</td>
+<td>89 MPa</td>
+<td>33 MPa</td>
+</tr>
+<tr>
+<td>$\sigma_h$ en la prueba hidrostática (4.5 MPa)</td>
+<td>134 MPa (65 % de $\sigma_y$)</td>
+<td>49 MPa</td>
+</tr>
+</tbody>
+</table></div>
+<p>El acero usa el tubo más delgado porque es el único que cierra el presupuesto de masa (paso 21).</p></div><div class="nota"><h4>S18.4 · Por qué se adelanta la elección</h4>
+<p>El espesor afecta a los pernos (paso 19) y a la masa (paso 21). Se muestran los cálculos de los pasos 19 y 20 para los tubos elegidos, y el paso 21 compara todos los espesores y justifica la elección.</p></div></div><div class="fila"><div class="res"><h4>5. Comprobación térmica del aluminio (orden de magnitud)</h4>
+<p>Se comprueba si el calor cruza el liner de 1 mm durante la combustión.</p>
+<p><strong>¿Hasta dónde penetra el calor en el liner?</strong> Se usa la profundidad de penetración térmica:</p>
+<p>$$\delta \approx \sqrt{\alpha\,t}$$</p>
+<ul>
+<li>$\alpha$ ≈ $1.2\times10^{-7}$ m²/s: difusividad térmica del cartón fenólico.</li>
+<li>$t$ = 1.4 s: duración total de la combustión (modelo de cámara, paso 15).</li>
+</ul>
+<p>$$\delta \approx \sqrt{1.2\times10^{-7}\times 1.4} = 0.41\ \text{mm}$$</p>
+<blockquote>
+<p>Durante la combustión el calor recorre <strong>menos de la mitad del liner</strong>.</p>
+</blockquote>
+<p><strong>¿Cuánto se calienta la pared después?</strong> Si todo el calor que guarda esa capa pasara al aluminio:</p>
+<p>$$\Delta T \approx \frac{\rho_l\,c_l\,\delta\,\overline{\Delta T_l}}{\rho_{Al}\,c_{Al}\,t_{Al}} = \frac{1100 \times 1500 \times 0.0004 \times 700}{2700 \times 900 \times 0.00318} \approx 60\ \text{K}$$</p>
+<p>La pared llegaría a unos <strong>85 °C</strong>, por debajo de ~150 °C.</p></div><div class="nota"><h4>S18.5 · Una estimación gruesa</h4>
+<p><strong>Qué se supone.</strong></p>
+<ul>
+<li>Propiedades aproximadas del cartón fenólico: $\rho$ ≈ 1100 kg/m³, $c$ ≈ 1500 J/(kg·K), $\alpha$ ≈ $1.2\times10^{-7}$ m²/s.</li>
+<li>Temperatura media de la capa calentada ≈ 700 K por encima del ambiente.</li>
+<li>El liner no se quema ni se carboniza.</li>
+</ul>
+<p><strong>Por qué sirve.</strong> Solo da el orden de magnitud: el margen es de unos 65 °C.</p>
+<p><strong>Qué falta.</strong> Medir la temperatura de la pared con termopares en la prueba estática. Es el dato que decide si el aluminio sirve.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>la presión pide ~1 mm de pared. Se eligen tubos de 76.2 mm: <strong>acero 304 de 1.24 mm</strong> y <strong>aluminio 6061-T6 de 3.18 mm</strong>. La pared de aluminio se calentaría a ~85 °C (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 19 calcula los pernos que sujetan las tapas.</p></div></div></article><article class="paso" id="paso-19"><div class="paso-cab"><div class="eyebrow">Paso 19</div><h2>Pernos de las tapas</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuántos pernos hacen falta para que la presión no arranque las tapas?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$, $FS$ (paso 17) y los tubos elegidos (paso 18).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la fuerza sobre cada tapa y el número de pernos radiales.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Fuerza sobre cada tapa</h4>
+<p>La presión empuja la tapa delantera y la tobera hacia afuera con:</p>
+<p>$$F_{tapa} = P_{MEOP}\,\frac{\pi}{4}D_i^2$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Acero ($D_i$ = 73.72 mm)</th>
+<th>Aluminio ($D_i$ = 69.84 mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$F_{tapa}$</td>
+<td><strong>12.8 kN</strong></td>
+<td><strong>11.5 kN</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Es como sostener unos 1300 kg en cada tapa.</p>
+<h4>2. Tres maneras de fallar</h4>
+<p>Cada tapa se sujeta con pernos radiales M5 que atraviesan la pared. Un perno puede fallar de tres formas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Falla</th>
+<th>Capacidad de un perno</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corte del perno</td>
+<td>$0.6\,\sigma_{u,perno}\,A_s$</td>
+<td>El perno se parte</td>
+</tr>
+<tr>
+<td>Aplastamiento de la pared</td>
+<td>$1.4\,\sigma_y\,d\,t$</td>
+<td>El agujero se ovala</td>
+</tr>
+<tr>
+<td>Desgarro hacia el borde</td>
+<td>$2\,(e - d/2)\,t \cdot 0.6\,\sigma_u$</td>
+<td>La pared se rasga hasta el extremo del tubo</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>$A_s$ = 14.2 mm²: área resistente del perno M5.</li>
+<li>$\sigma_{u,perno}$ = 700 MPa: perno de acero inoxidable A2-70.</li>
+<li>$d$ = 5 mm: diámetro del perno.</li>
+<li>$e$ = 10 mm: distancia del centro del agujero al borde del tubo.</li>
+</ul></div><div class="nota"><h4>S19.1 · Pernos radiales</h4>
+<p><strong>Qué se supone.</strong> Tapas sujetas con pernos que atraviesan la pared del tubo y se roscan en la tapa.</p>
+<p><strong>Por qué se acepta.</strong> Es el método más común en motores amateur: no necesita roscar el tubo ni ranuras para anillos.</p>
+<p><strong>Alternativas.</strong> Anillos de retención o rosca en el tubo. Con pared de 1.24 mm no hay espesor para roscar.</p>
+<h4>S19.2 · Factores aproximados</h4>
+<p><strong>Qué se supone.</strong></p>
+<ul>
+<li>Corte = 0.6 × resistencia última.</li>
+<li>Aplastamiento = 1.4 × límite elástico. Para el 6061-T6 coincide con el valor de tablas (~386 MPa).</li>
+<li>$e$ = 2 $d$: la regla habitual para la distancia al borde.</li>
+</ul>
+<blockquote>
+<p>Son factores de diseño preliminar. Por verificar con normas de uniones (por ejemplo, MMPDS para aluminio).</p>
+</blockquote></div></div><div class="fila"><div class="res"><h4>3. Número de pernos</h4>
+<p>$$n = \left\lceil \frac{FS\cdot F_{tapa}}{\min(\text{capacidades})} \right\rceil$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Acero 1.24 mm</th>
+<th>Aluminio 3.18 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corte del perno</td>
+<td>5.96 kN</td>
+<td>5.96 kN</td>
+</tr>
+<tr>
+<td>Aplastamiento de la pared</td>
+<td><strong>1.78 kN</strong> (manda)</td>
+<td>6.14 kN</td>
+</tr>
+<tr>
+<td>Desgarro hacia el borde</td>
+<td>5.75 kN</td>
+<td>8.87 kN</td>
+</tr>
+<tr>
+<td>Mínimo</td>
+<td>1.78 kN</td>
+<td>5.96 kN</td>
+</tr>
+<tr>
+<td>$n$ calculado</td>
+<td>$\lceil 2 \times 12.8/1.78 \rceil$ = <strong>15</strong></td>
+<td>$\lceil 2 \times 11.5/5.96 \rceil$ = 4 → se usan <strong>6</strong></td>
+</tr>
+<tr>
+<td>Distancia entre pernos</td>
+<td>15.4 mm (3.1 $d$)</td>
+<td>36.6 mm</td>
+</tr>
+<tr>
+<td>$FS$ real de la unión</td>
+<td>2.1</td>
+<td>3.1</td>
+</tr>
+</tbody>
+</table></div>
+<h4>4. Sección neta del tubo</h4>
+<p>Los agujeros quitan material. Se revisa el esfuerzo axial en la fila de pernos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Acero</th>
+<th>Aluminio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área neta</td>
+<td>199 mm²</td>
+<td>634 mm²</td>
+</tr>
+<tr>
+<td>Esfuerzo</td>
+<td>64 MPa</td>
+<td>18 MPa</td>
+</tr>
+<tr>
+<td>$FS$</td>
+<td>3.2</td>
+<td>11.8</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>S19.3 · El acero delgado necesita muchos pernos</h4>
+<p>Con 1.24 mm de pared, lo que falla primero es el <strong>agujero de la pared</strong>, no el perno. Por eso hacen falta 15 pernos por tapa, separados apenas 3 diámetros (el mínimo habitual).</p>
+<p><strong>Alternativas, por evaluar:</strong></p>
+<ul>
+<li>Pernos M6: se necesitan 12.</li>
+<li>Un anillo de refuerzo soldado o pegado en cada extremo del tubo.</li>
+</ul>
+<h4>S19.4 · Por qué 6 en el aluminio</h4>
+<p>El cálculo pide 4, pero se usan 6: así la carga se reparte de forma más pareja y la unión resiste aunque un agujero quede mal hecho.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p><strong>15 pernos M5</strong> por tapa en el tubo de acero y <strong>6 pernos M5</strong> en el de aluminio. En el acero manda el aplastamiento de la pared delgada.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 20 estima la tapa delantera y la tobera.</p></div></div></article><article class="paso" id="paso-20"><div class="paso-cab"><div class="eyebrow">Paso 20</div><h2>Tapa delantera y tobera</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesan la tapa delantera y la tobera?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$ y $FS$ (paso 17), $D_i$ (paso 18) y la garganta de 26.7 mm (modelo de cámara, paso 14).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el espesor mínimo de la tapa y una estimación de las dos masas.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Tapa delantera</h4>
+<p>Es un disco de aluminio 6061-T6 que cierra el extremo superior. Como placa circular apoyada en el borde y con presión uniforme, el esfuerzo máximo está en el centro:</p>
+<p>$$\sigma_{max} = \frac{3(3+\nu)}{8}\,\frac{P\,a^2}{t^2} \quad\Longrightarrow\quad t_{min} = \sqrt{\frac{3(3+\nu)\,P_{MEOP}\,a^2}{8\,\sigma_y/FS}}$$</p>
+<ul>
+<li>$a$ = $D_i/2$: radio de la tapa.</li>
+<li>$\nu$ = 0.33: coeficiente de Poisson del aluminio.</li>
+</ul>
+<p>$$t_{min} = \sqrt{\frac{3(3.33)(3.0\times10^6)(0.0349)^2}{8 \times 138\times10^6}} = 5.7\ \text{mm}$$</p>
+<p>La tapa real es más larga, <strong>25 mm</strong>, porque debe alojar las ranuras de los O-rings y los agujeros roscados de los pernos. Aligerada por dentro en un 25 %, pesa <strong>~0.20 kg</strong>.</p>
+<h4>2. Tobera (estimación preliminar)</h4>
+<p>Relación de áreas para expansión óptima a 2.5 MPa con $\gamma$ = 1.135: $\varepsilon$ = 4.64. Diámetro de salida: $26.7\sqrt{4.64}$ = <strong>57.5 mm</strong>.</p>
+<p>Pieza de acero al carbono:</p>
+<ul>
+<li>tapón de 25 mm que aloja la convergente a 45°;</li>
+<li>garganta de 3 mm de largo;</li>
+<li>divergente a 15° y 57 mm de largo, con pared de 4 mm.</li>
+</ul>
+<p>Masa estimada: <strong>~0.62 kg</strong> (aluminio) y <strong>~0.69 kg</strong> (acero, tubo más ancho).</p></div><div class="nota"><h4>S20.1 · Placa apoyada</h4>
+<p><strong>Qué se supone.</strong> La tapa está apoyada en el borde, no empotrada.</p>
+<p><strong>Por qué.</strong> Es el caso más desfavorable: una placa empotrada tiene un esfuerzo máximo menor.</p>
+<h4>S20.2 · La tobera todavía no está diseñada</h4>
+<p><strong>Qué se supone.</strong> Una geometría cónica típica y acero al carbono.</p>
+<p><strong>Qué falta.</strong> El diseño de la tobera: ángulos, material de la garganta (acero o grafito) y si se recorta la divergente.</p>
+<p><strong>Por qué importa.</strong> Es la pieza más pesada después del tubo. Con un inserto de grafito en un cuerpo de aluminio podría pesar la mitad.</p>
+<p><strong>S20.3 · Expansión óptima.</strong> Supone que el gas sale a la presión atmosférica. Da una relación de áreas de referencia; el valor final sale del diseño de la tobera.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tapa delantera de aluminio de <strong>~0.20 kg</strong> (espesor mínimo 5.7 mm) y tobera de acero de <strong>~0.62–0.69 kg</strong> (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 21 suma todas las piezas y calcula la fracción de propelente real.</p></div></div></article><article class="paso" id="paso-21"><div class="paso-cab"><div class="eyebrow">Paso 21</div><h2>Masa del motor y fracción de propelente real</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesa el motor completo, qué $\zeta$ resulta y cierra el presupuesto de 10 kg?</p><p class="viene"><strong>Viene de:</strong> los tubos (paso 18), los pernos (paso 19), la tapa y la tobera (paso 20) y los largos de grano de los ejemplos.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la masa de la estructura, la $\zeta$ real y el margen para cada ejemplo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Piezas que se suman</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Cómo se calcula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tubo</td>
+<td>$\rho\,\frac{\pi}{4}(D_e^2 - D_i^2)\,L_{tubo}$, con $L_{tubo} = L_{grano} + 2(25) + 10$ mm</td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>$\rho_l\,\pi\,\bar D_l\,e_{liner}\,L_{grano}$</td>
+</tr>
+<tr>
+<td>Tapa delantera</td>
+<td>Paso 20</td>
+</tr>
+<tr>
+<td>Tobera</td>
+<td>Paso 20</td>
+</tr>
+<tr>
+<td>Pernos, O-rings y otros</td>
+<td>4 g por perno + 50 g</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Fracción de propelente real</h4>
+<p>$$\zeta = \frac{m_p}{m_p + m_{estr}} \qquad \text{margen} = m_0 - m_p - m_{estr} - m_{resto}$$</p>
+<h4>3. Resultados para los tubos elegidos</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ej. 1: BATES + acero</th>
+<th>Ej. 3: Finocyl + acero</th>
+<th>Ej. 2: BATES + aluminio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tubo</td>
+<td>1.63 kg</td>
+<td>1.40 kg</td>
+<td>1.37 kg</td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>0.46 kg</td>
+<td>0.39 kg</td>
+<td>0.15 kg</td>
+</tr>
+<tr>
+<td>Tapa delantera</td>
+<td>0.22 kg</td>
+<td>0.22 kg</td>
+<td>0.19 kg</td>
+</tr>
+<tr>
+<td>Tobera</td>
+<td>0.69 kg</td>
+<td>0.69 kg</td>
+<td>0.62 kg</td>
+</tr>
+<tr>
+<td>Pernos y otros</td>
+<td>0.17 kg</td>
+<td>0.17 kg</td>
+<td>0.10 kg</td>
+</tr>
+<tr>
+<td><strong>Estructura</strong></td>
+<td><strong>3.16 kg</strong></td>
+<td><strong>2.86 kg</strong></td>
+<td><strong>2.43 kg</strong></td>
+</tr>
+<tr>
+<td><strong>$\zeta$ real</strong></td>
+<td><strong>0.362</strong></td>
+<td><strong>0.385</strong></td>
+<td><strong>0.424</strong></td>
+</tr>
+<tr>
+<td>$\zeta$ supuesta en el ejemplo</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td><strong>Margen</strong></td>
+<td><strong>+0.10 kg</strong></td>
+<td><strong>+0.40 kg</strong></td>
+<td><strong>+0.82 kg</strong></td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>S21.1 · Qué se incluye</h4>
+<p><strong>Se incluye:</strong> tubo, liner, tapa delantera, tobera, pernos, O-rings y otros.</p>
+<p><strong>No se incluye:</strong> el soporte del motor en el fuselaje. Está dentro de $m_{resto}$ (misión común, paso 6, <em>motor mount</em>).</p>
+<h4>S21.2 · La $\zeta$ supuesta para el aluminio era optimista</h4>
+<p>El ejemplo 2 supuso $\zeta$ = 0.55. La real sale <strong>0.43</strong>: la tobera de acero y la tapa pesan casi lo mismo con cualquier tubo. En un motor tan liviano, esas piezas fijas pesan mucho en proporción.</p>
+<blockquote>
+<p>El margen baja de +1.79 kg (ejemplo 2) a <strong>+0.82 kg</strong>. Sigue cerrando.</p>
+</blockquote>
+<h4>S21.3 · El acero cierra por poco</h4>
+<p>Con el tubo de 1.24 mm, el ejemplo 1 sobra solo <strong>100 g</strong>. Cualquier pieza más pesada de lo estimado lo deja fuera.</p></div></div><div class="fila"><div class="res"><h4>4. Todos los espesores</h4>
+<p>Margen de masa para cada tubo comercial del paso 18:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tubo</th>
+<th>Pernos por tapa</th>
+<th>BATES</th>
+<th>Finocyl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acero 1.24 mm</td>
+<td>15</td>
+<td><strong>+0.10 kg</strong></td>
+<td><strong>+0.40 kg</strong></td>
+</tr>
+<tr>
+<td>Acero 1.65 mm</td>
+<td>11</td>
+<td>−0.31 kg</td>
+<td>+0.05 kg</td>
+</tr>
+<tr>
+<td>Acero 2.11 mm</td>
+<td>9</td>
+<td>−0.78 kg</td>
+<td>−0.35 kg</td>
+</tr>
+<tr>
+<td>Acero 3.05 mm</td>
+<td>6</td>
+<td>−1.74 kg</td>
+<td>−1.17 kg</td>
+</tr>
+<tr>
+<td>Aluminio 1.65 mm</td>
+<td>8</td>
+<td>+1.14 kg</td>
+<td>+1.30 kg</td>
+</tr>
+<tr>
+<td>Aluminio 2.11 mm</td>
+<td>6</td>
+<td>+1.06 kg</td>
+<td>+1.23 kg</td>
+</tr>
+<tr>
+<td><strong>Aluminio 3.18 mm</strong></td>
+<td>4 → 6</td>
+<td><strong>+0.82 kg</strong></td>
+<td>+1.04 kg</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>S21.4 · Por qué se eligieron esos tubos</h4>
+<ul>
+<li><strong>Acero:</strong> solo el de 1.24 mm cierra con el BATES. El de 1.65 mm cierra por 50 g con el Finocyl.</li>
+<li><strong>Aluminio:</strong> el de 3.18 mm no es el más liviano, pero:</li>
+<li>usa el liner de 1 mm de los ejemplos, sin cambiar el tubo del paso 12;</li>
+<li>necesita menos pernos;</li>
+<li>tiene más masa de pared para absorber calor (paso 18, fila 5).</li>
+</ul>
+<blockquote>
+<p>Los tubos de aluminio más delgados dan más margen, pero con un liner de 2 a 2.5 mm. Es una alternativa si la prueba térmica lo permite.</p>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$\zeta$ real de <strong>0.36</strong> (ejemplo 1), <strong>0.39</strong> (ejemplo 3) y <strong>0.43</strong> (ejemplo 2). Los tres cierran el presupuesto, con márgenes de <strong>+0.10</strong>, <strong>+0.40</strong> y <strong>+0.82 kg</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda el resumen y lo que falta para fabricar.</p></div></div></article><section class="resumen" id="resumen-de-la-carcasa"><h2>Resumen de la carcasa</h2><div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ej. 1: BATES + acero</th>
+<th>Ej. 2: BATES + aluminio</th>
+<th>Ej. 3: Finocyl + acero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tubo</td>
+<td>76.2 × 1.24 mm, acero 304</td>
+<td>76.2 × 3.18 mm, 6061-T6</td>
+<td>76.2 × 1.24 mm, acero 304</td>
+</tr>
+<tr>
+<td>Largo del tubo</td>
+<td>697 mm</td>
+<td>697 mm</td>
+<td>600 mm</td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>2.94 mm</td>
+<td>1.00 mm</td>
+<td>2.94 mm</td>
+</tr>
+<tr>
+<td>$FS$ de la pared (fluencia)</td>
+<td>2.3</td>
+<td>6.5 (a 150 °C)</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>Pernos M5 por tapa</td>
+<td>15</td>
+<td>6</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Estructura del motor</td>
+<td>3.16 kg</td>
+<td>2.43 kg</td>
+<td>2.86 kg</td>
+</tr>
+<tr>
+<td>Motor completo</td>
+<td>4.95 kg</td>
+<td>4.22 kg</td>
+<td>4.65 kg</td>
+</tr>
+<tr>
+<td><strong>$\zeta$ real</strong></td>
+<td><strong>0.36</strong></td>
+<td><strong>0.43</strong></td>
+<td><strong>0.39</strong></td>
+</tr>
+<tr>
+<td><strong>Margen de masa</strong></td>
+<td><strong>+0.10 kg</strong></td>
+<td><strong>+0.82 kg</strong></td>
+<td><strong>+0.40 kg</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué se concluye</strong></p>
+<ul>
+<li><strong>La presión no es el problema:</strong> pide solo ~1 mm de pared. Lo que decide el tubo es la masa, la unión con pernos y, en el aluminio, la temperatura.</li>
+<li><strong>El aluminio es la opción más holgada:</strong> casi 1 kg de margen, pocos pernos y un factor de seguridad alto. Su riesgo es térmico, y se resuelve con la prueba estática.</li>
+<li><strong>El acero cierra, pero sin margen:</strong> necesita el tubo más delgado y 15 pernos por tapa. Con el Finocyl, más corto, el margen sube a 400 g.</li>
+<li><strong>La tobera es la pieza a mejorar:</strong> pesa ~0.65 kg. Un diseño con inserto de grafito podría ahorrar 0.3 kg en cualquiera de los tres motores.</li>
+</ul>
+<p><strong>Pendiente:</strong></p>
+<ol>
+<li><strong>Tobera:</strong> diseño completo y material de la garganta.</li>
+<li><strong>Proveedores:</strong> confirmar los tubos de 76.2 mm disponibles, con certificado del material.</li>
+<li><strong>Reglamento:</strong> verificar en LASC los requisitos de la prueba hidrostática y del diseño de la carcasa.</li>
+<li><strong>Prueba hidrostática</strong> a 4.5 MPa y <strong>prueba estática</strong> con termopares en la pared.</li>
+</ol></section>
+</main>
+</body>
+</html>

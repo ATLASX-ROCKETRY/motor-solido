@@ -10,6 +10,7 @@ Diseño de un motor cohete de propelente sólido para el cohete Atlas X.
 - **Ejemplo 2 (BATES + aluminio 6061-T6):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejemplo_2.html
 - **Ejemplo 3 (Finocyl + acero 304):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejemplo_3.html
 - **Modelo de cámara (pasos 13 a 16):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/modelo_camara.html
+- **Carcasa (pasos 17 a 21):** https://atlasx-rocketry.github.io/motor-solido/ejemplos/carcasa.html
 
 Publicada con GitHub Pages desde la rama `main`.
 
@@ -44,6 +45,7 @@ python3 scripts/ejemplo1_bates.py           # ejemplo 1 (versión nueva)
 python3 scripts/ejemplo2_bates.py           # ejemplo 2
 python3 scripts/ejemplo3_finocyl.py         # ejemplo 3 (~60 s, búsqueda de geometría)
 python3 scripts/camara.py                   # modelo de cámara (pasos 13 a 16)
+python3 scripts/carcasa.py                  # carcasa (pasos 17 a 21)
 ```
 
 Para regenerar la página HTML después de editar el `.md` (requiere `pip install markdown`):
@@ -54,6 +56,7 @@ python3 scripts/md_a_html.py ejemplos/ejemplo_1_bates_acero304.md ejemplos/ejemp
 python3 scripts/md_a_html.py ejemplos/ejemplo_2_bates_al6061.md ejemplos/ejemplo_2.html ejemplos/ejemplo_1_animacion.html
 python3 scripts/md_a_html.py ejemplos/ejemplo_3_finocyl_acero304.md ejemplos/ejemplo_3.html
 python3 scripts/md_a_html.py ejemplos/04_modelo_camara.md ejemplos/modelo_camara.html
+python3 scripts/md_a_html.py ejemplos/05_carcasa.md ejemplos/carcasa.html
 ```
 
 ## Resumen de resultados
@@ -73,6 +76,8 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 
 **Modelo de cámara (pasos 13 a 16):** garganta de **26.7 mm** (BATES) y 26.5 mm (Finocyl), $K_n$ ≈ 206. Presión máxima simulada de **2.50 MPa** y 2.55 MPa, dentro de la meseta del KNSB; con regresión +10 % y $c^*$ +5 % llega a ~2.9 MPa. Impulso de 1828 N·s y salida del riel a 31 m/s con la curva de empuje real. $c^*$, $\gamma$ y $T_c$ son provisionales.
 
+**Carcasa (pasos 17 a 21):** presión de diseño 3.0 MPa con FS = 2; la presión pide solo ~1 mm de pared. Tubos de 76.2 mm: acero 304 de 1.24 mm (15 pernos M5 por tapa) y aluminio 6061-T6 de 3.18 mm (6 pernos). ζ real: **0.36** (ej. 1), **0.43** (ej. 2) y **0.39** (ej. 3); márgenes de +0.10, +0.82 y +0.40 kg. La ζ supuesta para aluminio (0.55) era optimista. Tobera estimada, pendiente de diseño.
+
 ## Estado
 
 - [x] Ecuaciones: misión → geometría (BATES y Finocyl)
@@ -81,7 +86,7 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 - [x] Ejemplo 2 recalculado para 100 mm
 - [x] Ejemplo 3 recalculado para 100 mm
 - [x] Modelo de cámara: P(t), Kn, garganta (pasos 13 a 16)
-- [ ] Carcasa: espesor de pared, tapas, ζ real
+- [x] Carcasa: espesor de pared, tapas, ζ real (pasos 17 a 21)
 - [ ] Tobera
 
 ## Seguridad
