@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "ATLAS X",
+	"description": {
+		"": "Construye el motor KNSB de los ejemplos de la guía (tubo, liner, granos, tapa y tobera)."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

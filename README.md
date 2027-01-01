@@ -93,6 +93,7 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 - [x] Modelo de cámara: P(t), Kn, garganta (pasos 13 a 16)
 - [x] Carcasa: espesor de pared, tapas, ζ real (pasos 17 a 21)
 - [x] Tobera (pasos 22 a 25)
+- [x] Modelo 3D: script de Fusion 360 y archivos STEP (`fusion/`)
 - [ ] Prueba hidrostática y prueba estática
 
 ## Seguridad
