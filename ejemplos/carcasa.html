@@ -280,6 +280,63 @@ a[href^="https://colab.research.google.com"]::before { content: "▶"; font-size
 a[href^="https://colab.research.google.com"]:hover { background: var(--acento); }
 :root[data-theme="dark"] a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); } }
+
+/* ---- Aprendizaje: glosario, repaso, calculadoras e índice lateral ---- */
+.glos { border-bottom: 2px dotted var(--acento); cursor: help; position: relative; }
+.glos-tip { position: fixed; z-index: 60; width: min(320px, calc(100vw - 24px)); padding: 10px 12px; background: var(--logo-n); color: #fff; font: 400 .88rem/1.45 var(--font-texto);
+  border-radius: 8px; box-shadow: 0 10px 24px rgba(6, 13, 51, .3); pointer-events: none; opacity: 0; transition: opacity .12s; }
+.glos-tip.ver { opacity: 1; }
+.glos-tip b { display: block; font-family: var(--font-dato); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: #ffd6d4; margin-bottom: 2px; }
+:root[data-theme="dark"] .glos-tip { background: #1d2a5c; }
+.glos:focus { outline: none; background: var(--acento-suave); }
+.repaso { border-top: 1px solid var(--linea); padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; background: color-mix(in srgb, var(--acento-suave) 35%, var(--hoja)); }
+.repaso-cab .etq { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--marca); font-weight: 600; }
+.preg, .calc { background: var(--hoja); border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.preg-t, .calc-t { margin: 0; font-size: 1.02rem; }
+.preg-t b, .calc-t b { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--acento); }
+.op { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; }
+.op:hover { border-color: var(--acento); }
+.op input { margin-top: 5px; accent-color: var(--acento); }
+.op-exp { display: none; grid-column: 2; font-size: .92rem; color: var(--tenue); }
+.op.elegida .op-exp { display: block; }
+.op.elegida.bien { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--hoja)); }
+.op.elegida.mal { border-color: var(--marca); background: color-mix(in srgb, var(--marca) 8%, var(--hoja)); }
+.op.elegida.bien .op-exp { color: var(--tinta); }
+.calc-n { margin: 0; color: var(--tenue); font-size: .94rem; }
+.calc-g { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+.ents { display: flex; flex-direction: column; gap: 8px; }
+.ent { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 80px 44px; gap: 8px; align-items: center; font-size: .92rem; }
+.ent input[type=range] { width: 100%; accent-color: var(--acento); }
+.ent input[type=number] { width: 100%; padding: 4px 6px; border: 1px solid var(--linea); border-radius: 6px; background: var(--papel); color: var(--tinta); font: inherit; font-variant-numeric: tabular-nums; }
+.ent small, .res-c small { color: var(--tenue); }
+.ress { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 8px; background: var(--acento-suave); }
+.res-c { display: grid; grid-template-columns: 1fr auto 44px; gap: 8px; align-items: baseline; font-size: .92rem; }
+.res-c b { font-family: var(--font-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.cri { display: flex; gap: 8px; align-items: center; font-size: .9rem; font-weight: 600; }
+.cri i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .75rem; color: #fff; background: var(--tenue); }
+.cri.si i { background: var(--ok); } .cri.si i::before { content: "✓"; }
+.cri.no i { background: var(--marca); } .cri.no i::before { content: "✕"; }
+.cri.no { color: var(--marca); }
+.repaso-pie { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.proponer { font-size: .88rem; color: var(--tenue); }
+.entendi { display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: 8px; border: 2px solid var(--acento); background: var(--hoja); color: var(--acento); font: 700 1rem var(--font-display); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
+.entendi:hover { background: var(--acento-suave); }
+.entendi.hecho { background: var(--ok); border-color: var(--ok); color: #fff; }
+.indice-lat { display: none; }
+@media (min-width: 1380px) {
+  .indice-lat { display: flex; flex-direction: column; gap: 6px; position: fixed; top: 76px; left: 16px; width: 236px; max-height: calc(100vh - 96px); overflow-y: auto; padding: 14px; border: 1px solid var(--linea); border-radius: 12px; background: var(--hoja); }
+  .doc, .barra-in { margin-left: max(272px, calc((100vw - 1212px) / 2)); margin-right: auto; }
+  .indice-lat .cab { font-family: var(--font-dato); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); display: flex; justify-content: space-between; }
+  .indice-lat .cab b { color: var(--ok); }
+  .indice-lat ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .indice-lat a { display: grid; grid-template-columns: 18px 1fr; gap: 0 6px; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--tinta); font-size: .86rem; line-height: 1.3; border-left: 3px solid transparent; }
+  .indice-lat a b { font-weight: 600; grid-column: 2; } .indice-lat a span { grid-column: 2; color: var(--tenue); font-size: .8rem; }
+  .indice-lat a::before { content: "○"; grid-row: 1; color: var(--tenue); }
+  .indice-lat a.entendido::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .indice-lat a.activo { background: var(--acento-suave); border-left-color: var(--acento); }
+  .indice-lat a:hover { background: var(--papel); }
+}
+@media (max-width: 780px) { .calc-g { grid-template-columns: 1fr; } .ent { grid-template-columns: 1fr 70px 40px; } .ent span { grid-column: 1 / -1; } .repaso { padding: 16px; } }
 </style>
 </head>
 <body>
@@ -299,6 +356,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
   </div>
   <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
 </header>
+<nav class="indice-lat" aria-label="Índice del documento"><div class="cab">Índice <b id="cuenta-entendidos"></b></div><ol><li><a href="#datos-de-entrada" data-paso="datos-de-entrada"><b>Datos de entrada</b><span>De los documentos anteriores</span></a></li><li><a href="#paso-17" data-paso="paso-17"><b>Paso 17</b><span>Presión de diseño</span></a></li><li><a href="#paso-18" data-paso="paso-18"><b>Paso 18</b><span>Pared del tubo</span></a></li><li><a href="#paso-19" data-paso="paso-19"><b>Paso 19</b><span>Pernos de las tapas</span></a></li><li><a href="#paso-20" data-paso="paso-20"><b>Paso 20</b><span>Tapa delantera y tobera</span></a></li><li><a href="#paso-21" data-paso="paso-21"><b>Paso 21</b><span>Masa del motor y fracción de propelente real</span></a></li><li><a href="#resumen-de-la-carcasa"><b>Resumen de la carcasa</b></a></li></ol></nav>
 <main class="doc" id="contenido" tabindex="-1">
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
@@ -389,12 +447,12 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </thead>
 <tbody>
 <tr>
-<td>Límite elástico $\sigma_y$</td>
+<td><span class="glos" tabindex="0" data-def="El esfuerzo a partir del cual el material queda deformado para siempre. Por debajo de él, la pieza vuelve a su forma al quitar la carga. Símbolo σy.">Límite elástico</span> $\sigma_y$</td>
 <td>205 MPa</td>
 <td>276 MPa (214 MPa a ~150 °C)</td>
 </tr>
 <tr>
-<td>Resistencia última $\sigma_u$</td>
+<td><span class="glos" tabindex="0" data-def="El esfuerzo máximo que soporta el material antes de romperse. Siempre es mayor que el límite elástico. Símbolo σu.">Resistencia última</span> $\sigma_u$</td>
 <td>515 MPa</td>
 <td>310 MPa</td>
 </tr>
@@ -407,7 +465,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </table></div></div><div class="nota"><h4>SD.1 · Propiedades de catálogo</h4>
 <p><strong>Qué se supone.</strong> Valores típicos de catálogo: acero 304 recocido y aluminio 6061 en estado T6.</p>
 <p><strong>Por qué se acepta.</strong> Sirven para dimensionar. Antes de fabricar hay que usar el certificado del material que se compre.</p>
-<p><strong>El aluminio caliente.</strong> El valor a ~150 °C es una referencia general de la pérdida de resistencia del 6061-T6 con la temperatura. Está <strong>por verificar</strong> con la ficha técnica del proveedor.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>presión máxima de 2.55 MPa (2.94 MPa en el caso desfavorable) y las propiedades de los dos materiales.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 17 fija la presión de diseño.</p></div></div></article><article class="paso" id="paso-17"><div class="paso-cab"><div class="eyebrow">Paso 17</div><h2>Presión de diseño</h2><p class="pregunta"><strong>Pregunta:</strong> ¿para qué presión se diseña la carcasa?</p><p class="viene"><strong>Viene de:</strong> $P_{max}$ = 2.55 MPa y el caso desfavorable de 2.94 MPa (datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la presión máxima de operación, el factor de seguridad y la presión de la prueba hidrostática.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Variables</h4>
+<p><strong>El aluminio caliente.</strong> El valor a ~150 °C es una referencia general de la pérdida de resistencia del 6061-T6 con la temperatura. Está <strong>por verificar</strong> con la ficha técnica del proveedor.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>presión máxima de 2.55 MPa (2.94 MPa en el caso desfavorable) y las propiedades de los dos materiales.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 17 fija la presión de diseño.</p></div></div><section class="repaso" aria-label="Comprueba lo que entendiste"><div class="repaso-cab"><span class="etq">Comprueba lo que entendiste</span></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> El aluminio 6061-T6 tiene 276 MPa de límite elástico en catálogo. ¿Por qué la pared se diseña con 214 MPa?</p><label class="op"><input type="radio" name="datos-de-entrada-0" data-ok="0"><span class="op-t">Porque se le aplica un factor de seguridad extra al aluminio</span><span class="op-exp">No. El factor de seguridad va aparte (paso 17). El 214 MPa es una propiedad del material, no un margen.</span></label><label class="op"><input type="radio" name="datos-de-entrada-0" data-ok="1"><span class="op-t">Porque a ~150 °C el 6061-T6 pierde resistencia, y la pared puede calentarse durante el vuelo</span><span class="op-exp">Correcto. El diseño debe valer en el peor estado del material. Por eso en el paso 18 hay una comprobación térmica.</span></label><label class="op"><input type="radio" name="datos-de-entrada-0" data-ok="0"><span class="op-t">Porque el tubo comercial es de menor calidad que el de catálogo</span><span class="op-exp">No es la razón del cálculo. La calidad real se verifica con el certificado del material (SD.1), no bajando el valor a ojo.</span></label></div><div class="repaso-pie"><button class="entendi" type="button" data-entendi="datos-de-entrada"><span class="ico">✓</span> <span class="txt">Lo entendí</span></button><a class="proponer" href="https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/05_carcasa.md">¿Se te ocurre una pregunta mejor? Propónla</a></div></section></article><article class="paso" id="paso-17"><div class="paso-cab"><div class="eyebrow">Paso 17</div><h2>Presión de diseño</h2><p class="pregunta"><strong>Pregunta:</strong> ¿para qué presión se diseña la carcasa?</p><p class="viene"><strong>Viene de:</strong> $P_{max}$ = 2.55 MPa y el caso desfavorable de 2.94 MPa (datos de entrada).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la presión máxima de operación, el factor de seguridad y la presión de la prueba hidrostática.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Variables</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -424,7 +482,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </tr>
 <tr>
 <td>$FS$</td>
-<td>Factor de seguridad sobre el límite elástico</td>
+<td><span class="glos" tabindex="0" data-def="Cuántas veces cabe la carga de operación en la carga que daña la pieza. FS = 2 significa que la carcasa aguanta el doble de la presión esperada antes de deformarse.">Factor de seguridad</span> sobre el <span class="glos" tabindex="0" data-def="El esfuerzo a partir del cual el material queda deformado para siempre. Por debajo de él, la pieza vuelve a su forma al quitar la carga. Símbolo σy.">límite elástico</span></td>
 <td><strong>2.0</strong></td>
 </tr>
 <tr>
@@ -434,7 +492,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </tr>
 <tr>
 <td>$P_{hidro}$</td>
-<td>Presión de la prueba hidrostática</td>
+<td>Presión de la <span class="glos" tabindex="0" data-def="Llenar la carcasa de agua y subirle la presión por encima de la de operación, antes de cualquier encendido, para comprobar que no fuga ni se deforma.">prueba hidrostática</span></td>
 <td>$1.5\,P_{MEOP}$ = <strong>4.5 MPa</strong></td>
 </tr>
 </tbody>
@@ -449,11 +507,11 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <p><strong>Qué no cubre.</strong> Un bloqueo de la tobera o una grieta en el grano, que pueden subir la presión mucho más. Se evitan con control de calidad de los granos.</p>
 <h4>S17.2 · Prueba hidrostática</h4>
 <p><strong>Qué se supone.</strong> 1.5 veces la presión máxima de operación, con agua, antes de cualquier encendido.</p>
-<p><strong>Por qué se acepta.</strong> Es la práctica habitual para carcasas reutilizables. <strong>Hay que verificar</strong> si el reglamento de LASC pide otro valor o un procedimiento específico.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$P_{MEOP}$ = <strong>3.0 MPa</strong>, $FS$ = 2 y prueba hidrostática a <strong>4.5 MPa</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 18 calcula el espesor de pared del tubo.</p></div></div></article><article class="paso" id="paso-18"><div class="paso-cab"><div class="eyebrow">Paso 18</div><h2>Pared del tubo</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué espesor de pared necesita el tubo para resistir la presión, y qué tubo comercial se elige?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$ = 3.0 MPa y $FS$ = 2 (paso 17), y el diámetro interior mínimo de 69.85 mm (ejemplos, paso 12).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el espesor mínimo por presión, los tubos comerciales posibles y la comprobación térmica del aluminio.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Esfuerzo en la pared</h4>
-<p>La presión empuja la pared hacia afuera. En un tubo de pared delgada el esfuerzo mayor es el <strong>circunferencial</strong> (el que tiende a abrir el tubo a lo largo):</p>
+<p><strong>Por qué se acepta.</strong> Es la práctica habitual para carcasas reutilizables. <strong>Hay que verificar</strong> si el reglamento de LASC pide otro valor o un procedimiento específico.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$P_{MEOP}$ = <strong>3.0 MPa</strong>, $FS$ = 2 y prueba hidrostática a <strong>4.5 MPa</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 18 calcula el espesor de pared del tubo.</p></div></div><section class="repaso" aria-label="Comprueba lo que entendiste"><div class="repaso-cab"><span class="etq">Comprueba lo que entendiste</span></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> Una grieta en el grano sube la presión a 8 MPa en una carcasa diseñada con MEOP 3.0 MPa y FS = 2. ¿Qué le pasa?</p><label class="op"><input type="radio" name="paso-17-0" data-ok="0"><span class="op-t">Nada: el factor de seguridad la protege</span><span class="op-exp">No. FS = 2 cubre hasta 6 MPa en el límite elástico. A 8 MPa ya lo pasó. Además, el FS no está pensado para grietas (S17.1).</span></label><label class="op"><input type="radio" name="paso-17-0" data-ok="1"><span class="op-t">La pared pasa el límite elástico y queda deformada para siempre, aunque no necesariamente reviente</span><span class="op-exp">Correcto. A 6 MPa empieza la fluencia; la rotura depende de la resistencia última, que es mayor. Pero la carcasa ya no es segura ni reutilizable.</span></label><label class="op"><input type="radio" name="paso-17-0" data-ok="0"><span class="op-t">Revienta justo al llegar a 6 MPa</span><span class="op-exp">No. A 6 MPa llega al límite elástico, que es deformación permanente, no rotura. Confundir fluencia con rotura es un error común.</span></label></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> ¿Por qué la prueba hidrostática se hace con agua y no con aire comprimido?</p><label class="op"><input type="radio" name="paso-17-1" data-ok="0"><span class="op-t">Porque el agua reproduce mejor los gases de la combustión</span><span class="op-exp">No. La prueba no reproduce la temperatura ni los gases; solo la presión.</span></label><label class="op"><input type="radio" name="paso-17-1" data-ok="1"><span class="op-t">Porque el agua casi no se comprime: guarda muy poca energía, y si la carcasa falla la presión cae al instante sin explosión</span><span class="op-exp">Correcto. El aire a la misma presión guarda muchísima más energía, y una falla lanza fragmentos. Es una decisión de seguridad.</span></label><label class="op"><input type="radio" name="paso-17-1" data-ok="0"><span class="op-t">Porque con aire la presión no llega a 4.5 MPa</span><span class="op-exp">No. Con un compresor se puede llegar; el problema es la energía almacenada, no la presión.</span></label></div><div class="calc"><p class="calc-t"><b>Prueba tú.</b> la presión de diseño</p><p class="calc-n">Mueve la MEOP y el factor de seguridad. Busca el FS más bajo con el que la prueba hidrostática todavía no deforma la carcasa.</p><div class="calc-g"><div class="ents"><label class="ent"><span>$P_{MEOP}$</span><input type="range" min="1" max="6" step="0.1" value="3.0" data-var="P"><input type="number" min="1" max="6" step="0.1" value="3.0" data-var="P" aria-label="P_{MEOP}"><small>MPa</small></label><label class="ent"><span>$FS$</span><input type="range" min="1" max="3" step="0.1" value="2.0" data-var="FS"><input type="number" min="1" max="3" step="0.1" value="2.0" data-var="FS" aria-label="FS"><small>—</small></label></div><div class="ress"><div class="res-c"><span>Presión de fluencia $P_{dis}$</span><b data-res="Pdis" data-expr="FS*P">—</b><small>MPa</small></div><div class="res-c"><span>Prueba hidrostática $P_{hidro}$</span><b data-res="Ph" data-expr="1.5*P">—</b><small>MPa</small></div><div class="cri" data-cri="P &gt;= 2.94"><i></i>La MEOP cubre el caso desfavorable del modelo de cámara (2.94 MPa)</div><div class="cri" data-cri="Ph &lt; Pdis"><i></i>La prueba hidrostática queda por debajo de la fluencia</div></div></div></div><div class="repaso-pie"><button class="entendi" type="button" data-entendi="paso-17"><span class="ico">✓</span> <span class="txt">Lo entendí</span></button><a class="proponer" href="https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/05_carcasa.md">¿Se te ocurre una pregunta mejor? Propónla</a></div></section></article><article class="paso" id="paso-18"><div class="paso-cab"><div class="eyebrow">Paso 18</div><h2>Pared del tubo</h2><p class="pregunta"><strong>Pregunta:</strong> ¿qué espesor de pared necesita el tubo para resistir la presión, y qué tubo comercial se elige?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$ = 3.0 MPa y $FS$ = 2 (paso 17), y el diámetro interior mínimo de 69.85 mm (ejemplos, paso 12).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el espesor mínimo por presión, los tubos comerciales posibles y la comprobación térmica del aluminio.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Esfuerzo en la pared</h4>
+<p>La presión empuja la pared hacia afuera. En un tubo de <span class="glos" tabindex="0" data-def="Un tubo cuya pared es mucho menor que su diámetro (t/D menor que 0.05). Permite suponer que el esfuerzo es igual en todo el espesor.">pared delgada</span> el esfuerzo mayor es el <strong>circunferencial</strong> (el que tiende a abrir el tubo a lo largo):</p>
 <p>$$\sigma_h = \frac{P\,D_i}{2\,t}$$</p>
 <ul>
-<li>$\sigma_h$: esfuerzo circunferencial en la pared.</li>
+<li>$\sigma_h$: <span class="glos" tabindex="0" data-def="El esfuerzo que tiende a abrir el tubo a lo largo, como cuando una salchicha se revienta por el costado. Es el doble del axial.">esfuerzo circunferencial</span> en la pared.</li>
 <li>$D_i$: diámetro interior del tubo.</li>
 <li>$t$: espesor de pared.</li>
 </ul>
@@ -488,9 +546,9 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <p><strong>Qué se supone.</strong> La fórmula $\sigma_h = PD_i/2t$ vale si la pared es delgada frente al diámetro.</p>
 <p><strong>Se verifica.</strong> $t/D_i$ &lt; 0.05 en todos los tubos de este paso (el más grueso, 3.18/69.84 = 0.046).</p>
 <h4>S18.2 · Diseño con el aluminio caliente</h4>
-<p><strong>Qué se supone.</strong> Para el aluminio se usa el límite elástico a ~150 °C (214 MPa), no el de temperatura ambiente.</p>
+<p><strong>Qué se supone.</strong> Para el aluminio se usa el <span class="glos" tabindex="0" data-def="El esfuerzo a partir del cual el material queda deformado para siempre. Por debajo de él, la pieza vuelve a su forma al quitar la carga. Símbolo σy.">límite elástico</span> a ~150 °C (214 MPa), no el de temperatura ambiente.</p>
 <p><strong>Por qué.</strong> El aluminio pierde resistencia con el calor (SD.1). El diseño debe valer aunque la pared se caliente. La comprobación térmica está en la fila 5.</p></div></div><div class="fila"><div class="res"><h4>3. Tubos comerciales de 76.2 mm (3″) de diámetro exterior</h4>
-<p>Si el tubo es más delgado, su interior es más grande que el mínimo de 69.85 mm. Como el grano sigue siendo de 67.35 mm, el espacio sobrante se llena con un <strong>liner más grueso</strong>.</p>
+<p>Si el tubo es más delgado, su interior es más grande que el mínimo de 69.85 mm. Como el grano sigue siendo de 67.35 mm, el espacio sobrante se llena con un <strong><span class="glos" tabindex="0" data-def="Tubo de cartón fenólico entre el grano y la carcasa. Aísla la pared del calor de la combustión.">liner</span> más grueso</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -561,7 +619,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </tr>
 </tbody>
 </table></div>
-<p>Los factores se calculan como $\sigma_y/\sigma_h$ (fluencia) y $\sigma_u/\sigma_h$ (rotura), con $\sigma_h$ a 3.0 MPa. Para el aluminio, el de fluencia usa 214 MPa.</p></div><div class="nota"><h4>S18.3 · Por qué tubos de 3″</h4>
+<p>Los factores se calculan como $\sigma_y/\sigma_h$ (<span class="glos" tabindex="0" data-def="Deformación permanente que empieza cuando el esfuerzo llega al límite elástico.">fluencia</span>) y $\sigma_u/\sigma_h$ (rotura), con $\sigma_h$ a 3.0 MPa. Para el aluminio, el de fluencia usa 214 MPa.</p></div><div class="nota"><h4>S18.3 · Por qué tubos de 3″</h4>
 <p><strong>Qué se supone.</strong> Tubos de 76.2 mm de diámetro exterior, con los espesores típicos de catálogo (calibres BWG y 1/8″).</p>
 <p><strong>Por qué.</strong> Es la medida comercial más cercana al tubo de ~76 mm calculado en los ejemplos (paso 12), y cabe en el fuselaje de 100 mm.</p>
 <p><strong>Qué falta.</strong> <strong>Confirmar con proveedores</strong> qué medidas se consiguen en Colombia, en qué estado del material y con qué certificado.</p>
@@ -594,7 +652,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <td>33 MPa</td>
 </tr>
 <tr>
-<td>$\sigma_h$ en la prueba hidrostática (4.5 MPa)</td>
+<td>$\sigma_h$ en la <span class="glos" tabindex="0" data-def="Llenar la carcasa de agua y subirle la presión por encima de la de operación, antes de cualquier encendido, para comprobar que no fuga ni se deforma.">prueba hidrostática</span> (4.5 MPa)</td>
 <td>134 MPa (65 % de $\sigma_y$)</td>
 <td>49 MPa</td>
 </tr>
@@ -606,7 +664,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <p><strong>¿Hasta dónde penetra el calor en el liner?</strong> Se usa la profundidad de penetración térmica:</p>
 <p>$$\delta \approx \sqrt{\alpha\,t}$$</p>
 <ul>
-<li>$\alpha$ ≈ $1.2\times10^{-7}$ m²/s: difusividad térmica del cartón fenólico.</li>
+<li>$\alpha$ ≈ $1.2\times10^{-7}$ m²/s: <span class="glos" tabindex="0" data-def="Qué tan rápido avanza el calor dentro de un material. Un valor bajo, como el del cartón fenólico, significa que el calor tarda en atravesarlo.">difusividad térmica</span> del cartón fenólico.</li>
 <li>$t$ = 1.4 s: duración total de la combustión (modelo de cámara, paso 15).</li>
 </ul>
 <p>$$\delta \approx \sqrt{1.2\times10^{-7}\times 1.4} = 0.41\ \text{mm}$$</p>
@@ -623,7 +681,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <li>El liner no se quema ni se carboniza.</li>
 </ul>
 <p><strong>Por qué sirve.</strong> Solo da el orden de magnitud: el margen es de unos 65 °C.</p>
-<p><strong>Qué falta.</strong> Medir la temperatura de la pared con termopares en la prueba estática. Es el dato que decide si el aluminio sirve.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>la presión pide ~1 mm de pared. Se eligen tubos de 76.2 mm: <strong>acero 304 de 1.24 mm</strong> y <strong>aluminio 6061-T6 de 3.18 mm</strong>. La pared de aluminio se calentaría a ~85 °C (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 19 calcula los pernos que sujetan las tapas.</p></div></div></article><article class="paso" id="paso-19"><div class="paso-cab"><div class="eyebrow">Paso 19</div><h2>Pernos de las tapas</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuántos pernos hacen falta para que la presión no arranque las tapas?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$, $FS$ (paso 17) y los tubos elegidos (paso 18).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la fuerza sobre cada tapa y el número de pernos radiales.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Fuerza sobre cada tapa</h4>
+<p><strong>Qué falta.</strong> Medir la temperatura de la pared con termopares en la prueba estática. Es el dato que decide si el aluminio sirve.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>la presión pide ~1 mm de pared. Se eligen tubos de 76.2 mm: <strong>acero 304 de 1.24 mm</strong> y <strong>aluminio 6061-T6 de 3.18 mm</strong>. La pared de aluminio se calentaría a ~85 °C (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 19 calcula los pernos que sujetan las tapas.</p></div></div><section class="repaso" aria-label="Comprueba lo que entendiste"><div class="repaso-cab"><span class="etq">Comprueba lo que entendiste</span></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> Un tubo cerrado con presión por dentro, ¿por dónde tiende a abrirse primero?</p><label class="op"><input type="radio" name="paso-18-0" data-ok="0"><span class="op-t">Alrededor, separándose en dos mitades (se arranca una tapa)</span><span class="op-exp">No. Ese es el esfuerzo axial, y es la mitad del circunferencial.</span></label><label class="op"><input type="radio" name="paso-18-0" data-ok="1"><span class="op-t">A lo largo, con una grieta paralela al eje del tubo</span><span class="op-exp">Correcto. El esfuerzo circunferencial es PD/2t, el doble del axial. Por eso es el que dimensiona la pared.</span></label><label class="op"><input type="radio" name="paso-18-0" data-ok="0"><span class="op-t">Por igual en todas las direcciones</span><span class="op-exp">No. En un cilindro los dos esfuerzos son distintos; solo en una esfera son iguales.</span></label></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> A la misma presión y con el mismo material, el diámetro interior se duplica. ¿Qué espesor mínimo hace falta?</p><label class="op"><input type="radio" name="paso-18-1" data-ok="0"><span class="op-t">El mismo: la presión no cambió</span><span class="op-exp">No. La fuerza que abre el tubo por unidad de largo es P·D, y crece con el diámetro.</span></label><label class="op"><input type="radio" name="paso-18-1" data-ok="1"><span class="op-t">El doble</span><span class="op-exp">Correcto. t_min = FS·P·D/(2σy) es proporcional a D. Por eso los motores grandes tienen paredes más gruesas.</span></label><label class="op"><input type="radio" name="paso-18-1" data-ok="0"><span class="op-t">Cuatro veces, porque el área crece con el diámetro al cuadrado</span><span class="op-exp">No. El área sí crece con D², pero aquí lo que importa es la fuerza por unidad de largo, P·D, resistida por las dos paredes de espesor t.</span></label></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> Si la combustión durara 4 veces más (5.6 s en vez de 1.4 s), ¿hasta dónde llegaría el calor dentro del liner?</p><label class="op"><input type="radio" name="paso-18-2" data-ok="0"><span class="op-t">Cuatro veces más hondo, 1.6 mm: atravesaría el liner</span><span class="op-exp">No. La penetración crece con la raíz del tiempo, δ ≈ √(αt), no con el tiempo.</span></label><label class="op"><input type="radio" name="paso-18-2" data-ok="1"><span class="op-t">El doble, unos 0.8 mm: casi todo el liner de 1 mm</span><span class="op-exp">Correcto. √4 = 2. El margen térmico del aluminio se reduce mucho con quemados largos.</span></label><label class="op"><input type="radio" name="paso-18-2" data-ok="0"><span class="op-t">Igual, 0.41 mm: depende solo del material</span><span class="op-exp">No. δ depende del material (α) y también del tiempo.</span></label></div><div class="calc"><p class="calc-t"><b>Prueba tú.</b> la pared del tubo</p><p class="calc-n">Empieza con el acero 304 de 1.24 mm. Luego pon el aluminio caliente (σy = 214 MPa, D_i = 69.84 mm) y busca el espesor más delgado que todavía cumple.</p><div class="calc-g"><div class="ents"><label class="ent"><span>Presión $P_{MEOP}$</span><input type="range" min="1" max="6" step="0.1" value="3.0" data-var="P"><input type="number" min="1" max="6" step="0.1" value="3.0" data-var="P" aria-label="Presión P_{MEOP}"><small>MPa</small></label><label class="ent"><span>Diámetro interior $D_i$</span><input type="range" min="60" max="80" step="0.01" value="73.72" data-var="Di"><input type="number" min="60" max="80" step="0.01" value="73.72" data-var="Di" aria-label="Diámetro interior D_i"><small>mm</small></label><label class="ent"><span>Espesor de pared $t$</span><input type="range" min="0.5" max="5" step="0.01" value="1.24" data-var="t"><input type="number" min="0.5" max="5" step="0.01" value="1.24" data-var="t" aria-label="Espesor de pared t"><small>mm</small></label><label class="ent"><span>Límite elástico $\sigma_y$</span><input type="range" min="100" max="350" step="1" value="205" data-var="sy"><input type="number" min="100" max="350" step="1" value="205" data-var="sy" aria-label="Límite elástico \sigma_y"><small>MPa</small></label></div><div class="ress"><div class="res-c"><span>Esfuerzo $\sigma_h$</span><b data-res="sh" data-expr="P*Di/(2*t)">—</b><small>MPa</small></div><div class="res-c"><span>Factor de seguridad</span><b data-res="FSr" data-expr="sy/sh">—</b><small>—</small></div><div class="res-c"><span>Espesor mínimo con FS 2</span><b data-res="tmin" data-expr="2*P*Di/(2*sy)">—</b><small>mm</small></div><div class="cri" data-cri="FSr &gt;= 2"><i></i>El factor de seguridad es al menos 2</div><div class="cri" data-cri="t/Di &lt; 0.05"><i></i>Vale la fórmula de pared delgada (t/D_i &lt; 0.05)</div></div></div></div><div class="repaso-pie"><button class="entendi" type="button" data-entendi="paso-18"><span class="ico">✓</span> <span class="txt">Lo entendí</span></button><a class="proponer" href="https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/05_carcasa.md">¿Se te ocurre una pregunta mejor? Propónla</a></div></section></article><article class="paso" id="paso-19"><div class="paso-cab"><div class="eyebrow">Paso 19</div><h2>Pernos de las tapas</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuántos pernos hacen falta para que la presión no arranque las tapas?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$, $FS$ (paso 17) y los tubos elegidos (paso 18).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la fuerza sobre cada tapa y el número de pernos radiales.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Fuerza sobre cada tapa</h4>
 <p>La presión empuja la tapa delantera y la tobera hacia afuera con:</p>
 <p>$$F_{tapa} = P_{MEOP}\,\frac{\pi}{4}D_i^2$$</p>
 <div class="tabla"><table>
@@ -660,19 +718,19 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <td>El perno se parte</td>
 </tr>
 <tr>
-<td>Aplastamiento de la pared</td>
+<td><span class="glos" tabindex="0" data-def="Falla en la que el perno empuja el borde del agujero y lo ovala. Manda cuando la pared es delgada.">Aplastamiento</span> de la pared</td>
 <td>$1.4\,\sigma_y\,d\,t$</td>
 <td>El agujero se ovala</td>
 </tr>
 <tr>
-<td>Desgarro hacia el borde</td>
+<td><span class="glos" tabindex="0" data-def="Falla en la que la pared se rasga desde el agujero hasta el extremo del tubo. Depende de la distancia al borde.">Desgarro</span> hacia el borde</td>
 <td>$2\,(e - d/2)\,t \cdot 0.6\,\sigma_u$</td>
 <td>La pared se rasga hasta el extremo del tubo</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li>$A_s$ = 14.2 mm²: área resistente del perno M5.</li>
+<li>$A_s$ = 14.2 mm²: <span class="glos" tabindex="0" data-def="La sección útil de un perno roscado, menor que la del círculo de su diámetro nominal porque la rosca quita material. Para M5 es 14.2 mm².">área resistente</span> del perno M5.</li>
 <li>$\sigma_{u,perno}$ = 700 MPa: perno de acero inoxidable A2-70.</li>
 <li>$d$ = 5 mm: diámetro del perno.</li>
 <li>$e$ = 10 mm: distancia del centro del agujero al borde del tubo.</li>
@@ -683,8 +741,8 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <h4>S19.2 · Factores aproximados</h4>
 <p><strong>Qué se supone.</strong></p>
 <ul>
-<li>Corte = 0.6 × resistencia última.</li>
-<li>Aplastamiento = 1.4 × límite elástico. Para el 6061-T6 coincide con el valor de tablas (~386 MPa).</li>
+<li>Corte = 0.6 × <span class="glos" tabindex="0" data-def="El esfuerzo máximo que soporta el material antes de romperse. Siempre es mayor que el límite elástico. Símbolo σu.">resistencia última</span>.</li>
+<li>Aplastamiento = 1.4 × <span class="glos" tabindex="0" data-def="El esfuerzo a partir del cual el material queda deformado para siempre. Por debajo de él, la pieza vuelve a su forma al quitar la carga. Símbolo σy.">límite elástico</span>. Para el 6061-T6 coincide con el valor de tablas (~386 MPa).</li>
 <li>$e$ = 2 $d$: la regla habitual para la distancia al borde.</li>
 </ul>
 <blockquote>
@@ -738,7 +796,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </tbody>
 </table></div>
 <h4>4. Sección neta del tubo</h4>
-<p>Los agujeros quitan material. Se revisa el esfuerzo axial en la fila de pernos:</p>
+<p>Los agujeros quitan material. Se revisa el <span class="glos" tabindex="0" data-def="El esfuerzo a lo largo del tubo, el que tiende a arrancar las tapas. Es la mitad del circunferencial.">esfuerzo axial</span> en la fila de pernos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -772,7 +830,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <li>Un anillo de refuerzo soldado o pegado en cada extremo del tubo.</li>
 </ul>
 <h4>S19.4 · Por qué 6 en el aluminio</h4>
-<p>El cálculo pide 4, pero se usan 6: así la carga se reparte de forma más pareja y la unión resiste aunque un agujero quede mal hecho.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p><strong>15 pernos M5</strong> por tapa en el tubo de acero y <strong>6 pernos M5</strong> en el de aluminio. En el acero manda el aplastamiento de la pared delgada.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 20 estima la tapa delantera y la tobera.</p></div></div></article><article class="paso" id="paso-20"><div class="paso-cab"><div class="eyebrow">Paso 20</div><h2>Tapa delantera y tobera</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesan la tapa delantera y la tobera?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$ y $FS$ (paso 17), $D_i$ (paso 18) y la garganta de 26.7 mm (modelo de cámara, paso 14).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el espesor mínimo de la tapa y una estimación de las dos masas.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Tapa delantera</h4>
+<p>El cálculo pide 4, pero se usan 6: así la carga se reparte de forma más pareja y la unión resiste aunque un agujero quede mal hecho.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p><strong>15 pernos M5</strong> por tapa en el tubo de acero y <strong>6 pernos M5</strong> en el de aluminio. En el acero manda el aplastamiento de la pared delgada.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 20 estima la tapa delantera y la tobera.</p></div></div><section class="repaso" aria-label="Comprueba lo que entendiste"><div class="repaso-cab"><span class="etq">Comprueba lo que entendiste</span></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> En el tubo de acero de 1.24 mm hacen falta 15 pernos por tapa. ¿Qué cambio reduce más ese número?</p><label class="op"><input type="radio" name="paso-19-0" data-ok="0"><span class="op-t">Pernos de acero más resistente (A4-80 en vez de A2-70)</span><span class="op-exp">No. En el acero el corte del perno no manda: la pared falla antes por aplastamiento, y eso no depende del material del perno.</span></label><label class="op"><input type="radio" name="paso-19-0" data-ok="1"><span class="op-t">Más espesor de pared en la zona de los pernos (un anillo de refuerzo) o un perno de mayor diámetro</span><span class="op-exp">Correcto. La capacidad al aplastamiento es 1.4·σy·d·t: crece con el espesor t y con el diámetro d del perno.</span></label><label class="op"><input type="radio" name="paso-19-0" data-ok="0"><span class="op-t">Acercar los agujeros al borde del tubo para que quepan más</span><span class="op-exp">No. Con menos distancia al borde baja la capacidad al desgarro (e − d/2), y la separación entre pernos no cambia.</span></label></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> Si el motor fuera el doble de largo con el mismo diámetro y la misma presión, ¿qué fuerza soportaría cada tapa?</p><label class="op"><input type="radio" name="paso-19-1" data-ok="0"><span class="op-t">El doble, porque hay el doble de gas empujando</span><span class="op-exp">No. La presión actúa sobre el área de la tapa; el volumen de gas no cambia esa fuerza.</span></label><label class="op"><input type="radio" name="paso-19-1" data-ok="1"><span class="op-t">La misma: F = P·π·D_i²/4 solo depende de la presión y del diámetro</span><span class="op-exp">Correcto. Por eso el número de pernos no cambia con el largo del motor.</span></label><label class="op"><input type="radio" name="paso-19-1" data-ok="0"><span class="op-t">La mitad, porque la presión se reparte en más pared</span><span class="op-exp">No. La pared lateral no sostiene la tapa; la sostienen los pernos.</span></label></div><div class="calc"><p class="calc-t"><b>Prueba tú.</b> los pernos de la tapa</p><p class="calc-n">Empieza con el acero. Cambia a aluminio 3.18 mm (D_i 69.84, σy 276, σu 310) y mira qué modo de falla pasa a mandar.</p><div class="calc-g"><div class="ents"><label class="ent"><span>Presión $P_{MEOP}$</span><input type="range" min="1" max="6" step="0.1" value="3.0" data-var="P"><input type="number" min="1" max="6" step="0.1" value="3.0" data-var="P" aria-label="Presión P_{MEOP}"><small>MPa</small></label><label class="ent"><span>Diámetro interior $D_i$</span><input type="range" min="60" max="80" step="0.01" value="73.72" data-var="Di"><input type="number" min="60" max="80" step="0.01" value="73.72" data-var="Di" aria-label="Diámetro interior D_i"><small>mm</small></label><label class="ent"><span>Espesor de pared $t$</span><input type="range" min="0.5" max="5" step="0.01" value="1.24" data-var="t"><input type="number" min="0.5" max="5" step="0.01" value="1.24" data-var="t" aria-label="Espesor de pared t"><small>mm</small></label><label class="ent"><span>Límite elástico $\sigma_y$</span><input type="range" min="100" max="350" step="1" value="205" data-var="sy"><input type="number" min="100" max="350" step="1" value="205" data-var="sy" aria-label="Límite elástico \sigma_y"><small>MPa</small></label><label class="ent"><span>Resistencia última $\sigma_u$</span><input type="range" min="200" max="700" step="1" value="515" data-var="su"><input type="number" min="200" max="700" step="1" value="515" data-var="su" aria-label="Resistencia última \sigma_u"><small>MPa</small></label></div><div class="ress"><div class="res-c"><span>Fuerza en la tapa</span><b data-res="F" data-expr="P*PI/4*Di*Di/1000">—</b><small>kN</small></div><div class="res-c"><span>Corte de un perno M5</span><b data-res="Cc" data-expr="0.6*700*14.2/1000">—</b><small>kN</small></div><div class="res-c"><span>Aplastamiento de la pared</span><b data-res="Ca" data-expr="1.4*sy*5*t/1000">—</b><small>kN</small></div><div class="res-c"><span>Desgarro hacia el borde</span><b data-res="Cd" data-expr="2*(10-2.5)*t*0.6*su/1000">—</b><small>kN</small></div><div class="res-c"><span>Pernos por tapa con FS 2</span><b data-res="n" data-expr="ceil(2*F/min(Cc, Ca, Cd))">—</b><small>—</small></div><div class="res-c"><span>Separación entre pernos</span><b data-res="s" data-expr="PI*Di/n">—</b><small>mm</small></div><div class="cri" data-cri="s &gt;= 15"><i></i>Caben: la separación es al menos 3 diámetros (15 mm)</div></div></div></div><div class="repaso-pie"><button class="entendi" type="button" data-entendi="paso-19"><span class="ico">✓</span> <span class="txt">Lo entendí</span></button><a class="proponer" href="https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/05_carcasa.md">¿Se te ocurre una pregunta mejor? Propónla</a></div></section></article><article class="paso" id="paso-20"><div class="paso-cab"><div class="eyebrow">Paso 20</div><h2>Tapa delantera y tobera</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesan la tapa delantera y la tobera?</p><p class="viene"><strong>Viene de:</strong> $P_{MEOP}$ y $FS$ (paso 17), $D_i$ (paso 18) y la garganta de 26.7 mm (modelo de cámara, paso 14).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el espesor mínimo de la tapa y una estimación de las dos masas.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Tapa delantera</h4>
 <p>Es un disco de aluminio 6061-T6 que cierra el extremo superior. Como placa circular apoyada en el borde y con presión uniforme, el esfuerzo máximo está en el centro:</p>
 <p>$$\sigma_{max} = \frac{3(3+\nu)}{8}\,\frac{P\,a^2}{t^2} \quad\Longrightarrow\quad t_{min} = \sqrt{\frac{3(3+\nu)\,P_{MEOP}\,a^2}{8\,\sigma_y/FS}}$$</p>
 <ul>
@@ -780,7 +838,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <li>$\nu$ = 0.33: coeficiente de Poisson del aluminio.</li>
 </ul>
 <p>$$t_{min} = \sqrt{\frac{3(3.33)(3.0\times10^6)(0.0349)^2}{8 \times 138\times10^6}} = 5.7\ \text{mm}$$</p>
-<p>La tapa real es más larga, <strong>25 mm</strong>, porque debe alojar las ranuras de los O-rings y los agujeros roscados de los pernos. Aligerada por dentro en un 25 %, pesa <strong>~0.20 kg</strong>.</p>
+<p>La tapa real es más larga, <strong>25 mm</strong>, porque debe alojar las ranuras de los <span class="glos" tabindex="0" data-def="Anillos de goma en ranuras de la tapa y la tobera que sellan los gases para que no escapen entre la tapa y el tubo.">O-rings</span> y los agujeros roscados de los pernos. Aligerada por dentro en un 25 %, pesa <strong>~0.20 kg</strong>.</p>
 <h4>2. Tobera (estimación preliminar)</h4>
 <p>Relación de áreas para expansión óptima a 2.5 MPa con $\gamma$ = 1.135: $\varepsilon$ = 4.64. Diámetro de salida: $26.7\sqrt{4.64}$ = <strong>57.5 mm</strong>.</p>
 <p>Pieza de acero al carbono:</p>
@@ -796,7 +854,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <p><strong>Qué se supone.</strong> Una geometría cónica típica y acero al carbono.</p>
 <p><strong>Qué falta.</strong> El diseño de la tobera: ángulos, material de la garganta (acero o grafito) y si se recorta la divergente.</p>
 <p><strong>Por qué importa.</strong> Es la pieza más pesada después del tubo. Con un inserto de grafito en un cuerpo de aluminio podría pesar la mitad.</p>
-<p><strong>S20.3 · Expansión óptima.</strong> Supone que el gas sale a la presión atmosférica. Da una relación de áreas de referencia; el valor final sale del diseño de la tobera.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tapa delantera de aluminio de <strong>~0.20 kg</strong> (espesor mínimo 5.7 mm) y tobera de acero de <strong>~0.62–0.69 kg</strong> (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 21 suma todas las piezas y calcula la fracción de propelente real.</p></div></div></article><article class="paso" id="paso-21"><div class="paso-cab"><div class="eyebrow">Paso 21</div><h2>Masa del motor y fracción de propelente real</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesa el motor completo, qué $\zeta$ resulta y cierra el presupuesto de 10 kg?</p><p class="viene"><strong>Viene de:</strong> los tubos (paso 18), los pernos (paso 19), la tapa y la tobera (paso 20) y los largos de grano de los ejemplos.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la masa de la estructura, la $\zeta$ real y el margen para cada ejemplo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Piezas que se suman</h4>
+<p><strong>S20.3 · Expansión óptima.</strong> Supone que el gas sale a la presión atmosférica. Da una relación de áreas de referencia; el valor final sale del diseño de la tobera.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tapa delantera de aluminio de <strong>~0.20 kg</strong> (espesor mínimo 5.7 mm) y tobera de acero de <strong>~0.62–0.69 kg</strong> (estimación).</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 21 suma todas las piezas y calcula la fracción de propelente real.</p></div></div><section class="repaso" aria-label="Comprueba lo que entendiste"><div class="repaso-cab"><span class="etq">Comprueba lo que entendiste</span></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> El cálculo pide una tapa de 5.7 mm. ¿Por qué la tapa real tiene 25 mm?</p><label class="op"><input type="radio" name="paso-20-0" data-ok="0"><span class="op-t">Para subir el factor de seguridad a un valor más cómodo</span><span class="op-exp">No. El factor de seguridad ya está en el cálculo de los 5.7 mm.</span></label><label class="op"><input type="radio" name="paso-20-0" data-ok="1"><span class="op-t">Porque tiene que alojar las ranuras de los O-rings y los agujeros roscados de los pernos</span><span class="op-exp">Correcto. Aquí el espesor lo decide la función de la pieza, no la presión. Pasa seguido en diseño mecánico.</span></label><label class="op"><input type="radio" name="paso-20-0" data-ok="0"><span class="op-t">Porque 5.7 mm no existe como medida comercial de placa</span><span class="op-exp">No. La tapa se mecaniza de una barra, y se puede dejar cualquier espesor.</span></label></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> La tapa se calculó como placa apoyada en el borde. En realidad está sujeta por los pernos y el tubo. ¿El cálculo queda del lado seguro?</p><label class="op"><input type="radio" name="paso-20-1" data-ok="1"><span class="op-t">Sí: una placa empotrada tiene un esfuerzo máximo menor que una apoyada, así que suponer apoyada pide más espesor</span><span class="op-exp">Correcto. Empotrada el máximo es ≈ 0.75·P·a²/t²; apoyada es ≈ 1.25·P·a²/t². Cuando no se sabe bien cómo está sujeta, se elige la suposición que da más espesor.</span></label><label class="op"><input type="radio" name="paso-20-1" data-ok="0"><span class="op-t">No: la placa apoyada es el caso más favorable</span><span class="op-exp">No. Apoyada en el borde, la placa puede girar y se flexiona más en el centro; es el caso más desfavorable de los dos.</span></label><label class="op"><input type="radio" name="paso-20-1" data-ok="0"><span class="op-t">Da igual: el tipo de apoyo no cambia el esfuerzo</span><span class="op-exp">No. El apoyo cambia el esfuerzo máximo casi al doble entre un caso y otro.</span></label></div><div class="calc"><p class="calc-t"><b>Prueba tú.</b> el espesor de la tapa</p><p class="calc-n">Mira cómo crece el espesor mínimo con el diámetro y con la presión.</p><div class="calc-g"><div class="ents"><label class="ent"><span>Presión $P_{MEOP}$</span><input type="range" min="1" max="6" step="0.1" value="3.0" data-var="P"><input type="number" min="1" max="6" step="0.1" value="3.0" data-var="P" aria-label="Presión P_{MEOP}"><small>MPa</small></label><label class="ent"><span>Diámetro interior $D_i$</span><input type="range" min="40" max="120" step="0.01" value="69.84" data-var="Di"><input type="number" min="40" max="120" step="0.01" value="69.84" data-var="Di" aria-label="Diámetro interior D_i"><small>mm</small></label><label class="ent"><span>Límite elástico $\sigma_y$</span><input type="range" min="100" max="350" step="1" value="276" data-var="sy"><input type="number" min="100" max="350" step="1" value="276" data-var="sy" aria-label="Límite elástico \sigma_y"><small>MPa</small></label></div><div class="ress"><div class="res-c"><span>Espesor mínimo con FS 2</span><b data-res="tmin" data-expr="sqrt(3*3.33*P*(Di/2)*(Di/2)/(8*sy/2))">—</b><small>mm</small></div><div class="cri" data-cri="tmin &lt;= 25"><i></i>Cabe en la tapa de 25 mm</div></div></div></div><div class="repaso-pie"><button class="entendi" type="button" data-entendi="paso-20"><span class="ico">✓</span> <span class="txt">Lo entendí</span></button><a class="proponer" href="https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/05_carcasa.md">¿Se te ocurre una pregunta mejor? Propónla</a></div></section></article><article class="paso" id="paso-21"><div class="paso-cab"><div class="eyebrow">Paso 21</div><h2>Masa del motor y fracción de propelente real</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesa el motor completo, qué $\zeta$ resulta y cierra el presupuesto de 10 kg?</p><p class="viene"><strong>Viene de:</strong> los tubos (paso 18), los pernos (paso 19), la tapa y la tobera (paso 20) y los largos de grano de los ejemplos.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> la masa de la estructura, la $\zeta$ real y el margen para cada ejemplo.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Piezas que se suman</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -810,7 +868,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <td>$\rho\,\frac{\pi}{4}(D_e^2 - D_i^2)\,L_{tubo}$, con $L_{tubo} = L_{grano} + 2(25) + 10$ mm</td>
 </tr>
 <tr>
-<td>Liner</td>
+<td><span class="glos" tabindex="0" data-def="Tubo de cartón fenólico entre el grano y la carcasa. Aísla la pared del calor de la combustión.">Liner</span></td>
 <td>$\rho_l\,\pi\,\bar D_l\,e_{liner}\,L_{grano}$</td>
 </tr>
 <tr>
@@ -822,7 +880,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 <td>Paso 20</td>
 </tr>
 <tr>
-<td>Pernos, O-rings y otros</td>
+<td>Pernos, <span class="glos" tabindex="0" data-def="Anillos de goma en ranuras de la tapa y la tobera que sellan los gases para que no escapen entre la tapa y el tubo.">O-rings</span> y otros</td>
 <td>4 g por perno + 50 g</td>
 </tr>
 </tbody>
@@ -969,7 +1027,7 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
 </ul>
 <blockquote>
 <p>Los tubos de aluminio más delgados dan más margen, pero con un liner de 2 a 2.5 mm. Es una alternativa si la prueba térmica lo permite.</p>
-</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$\zeta$ real de <strong>0.36</strong> (ejemplo 1), <strong>0.39</strong> (ejemplo 3) y <strong>0.43</strong> (ejemplo 2). Los tres cierran el presupuesto, con márgenes de <strong>+0.10</strong>, <strong>+0.40</strong> y <strong>+0.82 kg</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda el resumen y lo que falta para fabricar.</p></div></div></article><section class="resumen" id="resumen-de-la-carcasa"><h2>Resumen de la carcasa</h2><div class="tabla"><table>
+</blockquote></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$\zeta$ real de <strong>0.36</strong> (ejemplo 1), <strong>0.39</strong> (ejemplo 3) y <strong>0.43</strong> (ejemplo 2). Los tres cierran el presupuesto, con márgenes de <strong>+0.10</strong>, <strong>+0.40</strong> y <strong>+0.82 kg</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>queda el resumen y lo que falta para fabricar.</p></div></div><section class="repaso" aria-label="Comprueba lo que entendiste"><div class="repaso-cab"><span class="etq">Comprueba lo que entendiste</span></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> El tubo de acero de 1.24 mm no se consigue y toca usar el de 1.65 mm. ¿Qué diseño sigue cerrando el presupuesto de masa?</p><label class="op"><input type="radio" name="paso-21-0" data-ok="0"><span class="op-t">Los dos: 0.41 mm más de pared no cambia nada</span><span class="op-exp">No. En el tubo de 637 mm, esa pared extra suma cerca de 0.5 kg de tubo, y el BATES solo tenía 0.10 kg de margen.</span></label><label class="op"><input type="radio" name="paso-21-0" data-ok="1"><span class="op-t">Solo el Finocyl, por 50 g (+0.05 kg); el BATES queda en −0.31 kg</span><span class="op-exp">Correcto. El Finocyl tiene 97 mm menos de propelente y de tubo. Aun así, 50 g es un margen que cualquier estimación puede comerse.</span></label><label class="op"><input type="radio" name="paso-21-0" data-ok="0"><span class="op-t">Ninguno</span><span class="op-exp">No. Revisa la tabla de la fila 4: el Finocyl con 1.65 mm queda en +0.05 kg.</span></label></div><div class="preg"><p class="preg-t"><b>Pregunta.</b> El ejemplo 2 supuso ζ = 0.55 para el aluminio, pero salió 0.43. ¿Qué explica la diferencia?</p><label class="op"><input type="radio" name="paso-21-1" data-ok="0"><span class="op-t">El aluminio es más denso que el acero</span><span class="op-exp">No. Es al revés: 2700 frente a 8000 kg/m³.</span></label><label class="op"><input type="radio" name="paso-21-1" data-ok="1"><span class="op-t">La tobera y la tapa pesan casi lo mismo con cualquier tubo, y en un motor liviano esas piezas fijas pesan mucho en proporción</span><span class="op-exp">Correcto. Solo el tubo se aligera con el aluminio; la tobera de acero (~0.6 kg) no cambia.</span></label><label class="op"><input type="radio" name="paso-21-1" data-ok="0"><span class="op-t">Hay menos propelente en el ejemplo 2</span><span class="op-exp">No. Los tres ejemplos llevan los mismos 1.792 kg de propelente.</span></label></div><div class="calc"><p class="calc-t"><b>Prueba tú.</b> el presupuesto de masa</p><p class="calc-n">Empieza con el ejemplo 1 (3.16 kg de estructura). ¿Cuántos gramos más puede pesar la tobera antes de que deje de cerrar?</p><div class="calc-g"><div class="ents"><label class="ent"><span>Propelente $m_p$</span><input type="range" min="1" max="3" step="0.001" value="1.792" data-var="mp"><input type="number" min="1" max="3" step="0.001" value="1.792" data-var="mp" aria-label="Propelente m_p"><small>kg</small></label><label class="ent"><span>Estructura del motor $m_{estr}$</span><input type="range" min="1" max="5" step="0.01" value="3.16" data-var="me"><input type="number" min="1" max="5" step="0.01" value="3.16" data-var="me" aria-label="Estructura del motor m_{estr}"><small>kg</small></label><label class="ent"><span>Resto del cohete $m_{resto}$</span><input type="range" min="3" max="7" step="0.01" value="4.95" data-var="mr"><input type="number" min="3" max="7" step="0.01" value="4.95" data-var="mr" aria-label="Resto del cohete m_{resto}"><small>kg</small></label></div><div class="ress"><div class="res-c"><span>Fracción de propelente $\zeta$</span><b data-res="z" data-expr="mp/(mp+me)">—</b><small>—</small></div><div class="res-c"><span>Margen</span><b data-res="mg" data-expr="10-mp-me-mr">—</b><small>kg</small></div><div class="cri" data-cri="mg &gt;= 0"><i></i>Cierra el presupuesto de 10 kg</div></div></div></div><div class="repaso-pie"><button class="entendi" type="button" data-entendi="paso-21"><span class="ico">✓</span> <span class="txt">Lo entendí</span></button><a class="proponer" href="https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/05_carcasa.md">¿Se te ocurre una pregunta mejor? Propónla</a></div></section></article><section class="resumen" id="resumen-de-la-carcasa"><h2>Resumen de la carcasa</h2><div class="tabla"><table>
 <thead>
 <tr>
 <th></th>
@@ -1078,6 +1136,76 @@ a[href^="https://colab.research.google.com"]:hover { background: var(--acento); 
     if (bar) bar.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
   }
   addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
+})();
+</script><script>
+(function () {
+  var KEY = 'atlas-progreso', pagina = location.pathname.split('/').pop() || 'index.html';
+  function leer() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function guardar(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  function pintar() {
+    var d = leer()[pagina] || {}, total = 0, hechos = 0;
+    document.querySelectorAll('[data-entendi]').forEach(function (b) {
+      var si = !!d[b.dataset.entendi]; total++; if (si) hechos++;
+      b.classList.toggle('hecho', si); b.querySelector('.txt').textContent = si ? 'Entendido' : 'Lo entendí';
+    });
+    document.querySelectorAll('.indice-lat a[data-paso]').forEach(function (a) { a.classList.toggle('entendido', !!d[a.dataset.paso]); });
+    var c = document.getElementById('cuenta-entendidos'); if (c) c.textContent = total ? hechos + '/' + total : '';
+  }
+  document.querySelectorAll('[data-entendi]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = leer(); t[pagina] = t[pagina] || {}; var id = b.dataset.entendi;
+      if (t[pagina][id]) delete t[pagina][id]; else t[pagina][id] = new Date().toISOString().slice(0, 10);
+      guardar(t); pintar();
+    });
+  });
+  document.querySelectorAll('.preg').forEach(function (p) {
+    p.addEventListener('change', function (e) {
+      p.querySelectorAll('.op').forEach(function (o) { o.classList.remove('elegida', 'bien', 'mal'); });
+      var o = e.target.closest('.op'); o.classList.add('elegida', e.target.dataset.ok === '1' ? 'bien' : 'mal');
+    });
+  });
+  var NOMBRES = Object.getOwnPropertyNames(Math);
+  function evaluar(expr, vars) {
+    var n = NOMBRES.concat(Object.keys(vars)), v = NOMBRES.map(function (k) { return Math[k]; }).concat(Object.values(vars));
+    try { return Function.apply(null, n.concat('return (' + expr + ');')).apply(null, v); } catch (e) { return NaN; }
+  }
+  function fmt(x) { if (!isFinite(x)) return '—'; var a = Math.abs(x); return x.toLocaleString('es-CO', { maximumFractionDigits: a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3 }); }
+  document.querySelectorAll('.calc').forEach(function (c) {
+    function calcular() {
+      var vars = {};
+      c.querySelectorAll('input[type=number]').forEach(function (i) { vars[i.dataset.var] = parseFloat(i.value); });
+      c.querySelectorAll('[data-res]').forEach(function (r) { var x = evaluar(r.dataset.expr, vars); vars[r.dataset.res] = x; r.textContent = fmt(x); });
+      c.querySelectorAll('[data-cri]').forEach(function (r) { var ok = evaluar(r.dataset.cri, vars); r.classList.toggle('si', !!ok); r.classList.toggle('no', !ok); });
+    }
+    c.querySelectorAll('.ent').forEach(function (e) {
+      var r = e.querySelector('input[type=range]'), n = e.querySelector('input[type=number]');
+      r.addEventListener('input', function () { n.value = r.value; calcular(); });
+      n.addEventListener('input', function () { r.value = n.value; calcular(); });
+    });
+    calcular();
+  });
+  var tip = document.createElement('div'); tip.className = 'glos-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  function ver(e) {
+    var g = e.target.closest('.glos'); if (!g) return;
+    tip.innerHTML = ''; var t = document.createElement('b'); t.textContent = g.textContent; tip.appendChild(t); tip.appendChild(document.createTextNode(g.dataset.def));
+    var r = g.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px';
+    tip.style.top = (r.bottom + 8 + h < innerHeight ? r.bottom + 8 : r.top - h - 8) + 'px';
+    tip.classList.add('ver');
+  }
+  function ocultar(e) { if (e.target.closest && e.target.closest('.glos')) tip.classList.remove('ver'); }
+  document.addEventListener('mouseover', ver); document.addEventListener('focusin', ver);
+  document.addEventListener('mouseout', ocultar); document.addEventListener('focusout', ocultar);
+  addEventListener('scroll', function () { tip.classList.remove('ver'); }, { passive: true });
+  // índice lateral: resalta el paso que se está leyendo
+  var enlaces = [].slice.call(document.querySelectorAll('.indice-lat a'));
+  function activo() {
+    var actual = null;
+    enlaces.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s && s.getBoundingClientRect().top < innerHeight * 0.35) actual = a; });
+    enlaces.forEach(function (a) { a.classList.toggle('activo', a === actual); });
+  }
+  if (enlaces.length) { addEventListener('scroll', activo, { passive: true }); activo(); }
+  pintar();
 })();
 </script>
 </body>

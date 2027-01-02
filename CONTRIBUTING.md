@@ -90,6 +90,21 @@ Son las mismas de toda la guía. La revisión las pide siempre:
 
 Un **issue** es una conversación sobre un tema. Se abre en la pestaña *Issues → New issue*.
 
+### Proponer preguntas, términos del glosario o calculadoras
+
+Al final de cada paso de **Carcasa** hay un bloque *Comprueba lo que entendiste*. Su contenido está en `aprendizaje/05_carcasa.md`, en texto simple, y cualquiera lo puede mejorar:
+
+1. En la página, pulsa **"¿Se te ocurre una pregunta mejor? Propónla"**. GitHub abre el archivo para editarlo.
+2. Copia el formato de una pregunta que ya exista.
+3. Guarda con **Propose changes** y abre el pull request.
+
+Una buena pregunta de repaso:
+- no se responde copiando un número del texto: pide **razonar** (qué pasa si cambia algo, por qué se eligió así);
+- tiene opciones incorrectas que son **errores que alguien cometería de verdad**, y cada una explica por qué es un error;
+- usa solo lo que se calculó hasta ese paso.
+
+Para agregar el mismo bloque a otro documento, crea `aprendizaje/<mismo nombre del .md>`. El formato completo está explicado al principio de `scripts/aprendizaje.py`.
+
 ---
 
 ## 7. Para la líder técnica: cómo revisar

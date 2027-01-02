@@ -14,7 +14,8 @@ import re, sys, html, unicodedata
 def slug(t):
     t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
-import markdown
+import markdown, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 src, salida = args[0], args[1]
@@ -93,6 +94,13 @@ def resultado(bloque):
             f'<div class="valor">{md2h(res)}</div></div>'
             f'<div class="sig"><b class="etq">Con este resultado →</b>{md2h(sig)}</div></div>')
 
+# --- aprendizaje: glosario, repaso y calculadoras (aprendizaje/<mismo nombre>.md) ---
+import aprendizaje as apr
+ruta_apr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "aprendizaje", os.path.basename(src))
+APR = apr.leer(ruta_apr) if os.path.exists(ruta_apr) else None
+URL_APR = "https://github.com/ATLASX-ROCKETRY/motor-solido/edit/main/aprendizaje/" + os.path.basename(src)
+con_repaso = set()
+
 out = []
 indice = []   # (id, etiqueta corta, título) para la barra de navegación
 for sec in secciones:
@@ -146,8 +154,15 @@ for sec in secciones:
             filas.append(fila(*celdas))
     num = eyebrow.split()[-1] if m else "P"
     indice.append((ident, eyebrow, h2))
+    cuerpo_h = "".join(filas)
+    repaso = ""
+    if APR:
+        cuerpo_h = apr.marcar_glosario(cuerpo_h, APR["glosario"])
+        repaso = apr.bloque_repaso(ident, APR["pasos"].get(eyebrow, []), md2h, URL_APR)
+        if repaso:
+            con_repaso.add(ident)
     out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>'
-               f'<div class="colcab"><div>{COL_IZQ}</div><div>{COL_DER}</div></div>{"".join(filas)}{resultado(despues)}</article>')
+               f'<div class="colcab"><div>{COL_IZQ}</div><div>{COL_DER}</div></div>{cuerpo_h}{resultado(despues)}{repaso}</article>')
 
 # --- cabecera del documento ---
 cab_lineas = cabecera.strip().splitlines()
@@ -239,8 +254,17 @@ script_nav = """<script>
   addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
 })();
 </script>"""
+indice_lat = ""
+if APR:
+    extra_css += apr.CSS
+    items = "".join(
+        f'<li><a href="#{i}"{f" data-paso={chr(34)}{i}{chr(34)}" if i in con_repaso else ""}><b>{html.escape(e)}</b>'
+        f'{f"<span>{html.escape(t)}</span>" if t else ""}</a></li>' for i, e, t in indice)
+    indice_lat = (f'<nav class="indice-lat" aria-label="Índice del documento"><div class="cab">Índice <b id="cuenta-entendidos"></b></div>'
+                  f'<ol>{items}</ol></nav>\n')
+    script_nav += apr.JS
 if sin_envoltura:
-    barra, pie, script_nav = "", "", ""
+    barra, pie, script_nav, indice_lat = "", "", "", ""
 
 pagina = f"""<!doctype html>
 <html lang="es">
@@ -261,7 +285,7 @@ window.MathJax = {{ tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']
 </head>
 <body>
 {barra}
-<main class="doc" id="contenido" tabindex="-1">
+{indice_lat}<main class="doc" id="contenido" tabindex="-1">
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>{html.escape(titulo_doc)}</h1>

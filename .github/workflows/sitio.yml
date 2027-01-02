@@ -4,7 +4,7 @@ name: Regenerar el sitio
 on:
   push:
     branches: [main]
-    paths: ["ejemplos/**.md", "ejercicios/**", "scripts/**"]
+    paths: ["ejemplos/**.md", "ejercicios/**", "scripts/**", "aprendizaje/**"]
   workflow_dispatch:
 permissions:
   contents: write
