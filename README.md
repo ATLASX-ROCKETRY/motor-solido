@@ -94,6 +94,7 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 - [x] Carcasa: espesor de pared, tapas, ζ real (pasos 17 a 21)
 - [x] Tobera (pasos 22 a 25)
 - [x] Modelo 3D: script de Fusion 360 y archivos STEP (`fusion/`)
+- [x] Video de medidas (`video/medidas_motor.mp4`, 76 s) y su animación interactiva (`video/medidas_motor.html`)
 - [ ] Prueba hidrostática y prueba estática
 
 ## Seguridad

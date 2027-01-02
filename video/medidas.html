@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Medidas del motor · ATLAS X</title>
+<style>
+  html, body { margin: 0; background: #0f1724; }
+  canvas { display: block; margin: 0 auto; }
+  #ctl { color: #cbd5e1; font: 14px system-ui, sans-serif; text-align: center; padding: 8px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="ctl"><input id="bar" type="range" min="0" max="76" step="0.01" value="0" style="width:60%"> <span id="tt"></span></div>
+<script>
+// Medidas exportadas de fusion/motor_atlas/motor_atlas.py (ejemplo 1: acero; ejemplo 2: aluminio)
+const DATOS = __DATOS__;
+const DUR = 76;
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const W = 1280, H = 720;
+const C = {
+  fondo: '#0f1724', panel: '#162134', texto: '#e2e8f0', suave: '#94a3b8', acento: '#f5b942',
+  cota: '#7dd3fc', fus: '#64748b', tubo: '#b8c0cc', liner: '#a0733f', grano: '#f2dba0',
+  tapa: '#8aa0c2', al: '#8aa0c2', graf: '#3a3f47', rojo: '#fb7185', verde: '#86efac'
+};
+const FUENTE = 'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const p = (t, a, b) => ease((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const f = (x, n = 2) => x.toFixed(n).replace('.', ',');
+
+function texto(s, x, y, o = {}) {
+  cx.save();
+  cx.globalAlpha *= (o.a ?? 1);
+  cx.fillStyle = o.c || C.texto;
+  cx.font = `${o.w || 500} ${o.s || 18}px ${FUENTE}`;
+  cx.textAlign = o.al || 'left';
+  cx.textBaseline = o.bl || 'middle';
+  cx.fillText(s, x, y);
+  cx.restore();
+}
+function linea(x1, y1, x2, y2, c, w = 1.5, dash) {
+  cx.save(); cx.strokeStyle = c; cx.lineWidth = w; if (dash) cx.setLineDash(dash);
+  cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); cx.restore();
+}
+function flecha(x, y, ang, c) {
+  cx.save(); cx.fillStyle = c; cx.translate(x, y); cx.rotate(ang);
+  cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-9, -4); cx.lineTo(-9, 4); cx.closePath(); cx.fill(); cx.restore();
+}
+function cotaH(x1, x2, y, s, a = 1, c = C.cota, arriba = true) {
+  if (a <= 0) return;
+  cx.save(); cx.globalAlpha = a;
+  const xm = lerp(x1, x2, 1);
+  linea(x1, y, lerp(x1, x2, a), y, c, 1.5);
+  flecha(x1, y, Math.PI, c); if (a > .98) flecha(x2, y, 0, c);
+  texto(s, (x1 + x2) / 2, y + (arriba ? -13 : 15), { c, s: 16, al: 'center', w: 600 });
+  cx.restore();
+}
+function cotaV(x, y1, y2, s, a = 1, c = C.cota, lado = 'der') {
+  if (a <= 0) return;
+  cx.save(); cx.globalAlpha = a;
+  linea(x, y1, x, y2, c, 1.5);
+  flecha(x, y1, -Math.PI / 2, c); flecha(x, y2, Math.PI / 2, c);
+  texto(s, x + (lado === 'der' ? 10 : -10), (y1 + y2) / 2, { c, s: 16, al: lado === 'der' ? 'left' : 'right', w: 600 });
+  cx.restore();
+}
+function titulo(s, sub, a) {
+  texto(s, 60, 52, { s: 30, w: 700, a });
+  if (sub) texto(sub, 60, 88, { s: 18, c: C.suave, a });
+}
+function poli(pts, tx, c, a = 1) {
+  cx.save(); cx.globalAlpha = a; cx.fillStyle = c; cx.beginPath();
+  pts.forEach(([r, z], i) => { const [X, Y] = tx(r, z); i ? cx.lineTo(X, Y) : cx.moveTo(X, Y); });
+  cx.closePath(); cx.fill(); cx.restore();
+}
+function rect(x, y, w, h, c, a = 1) { cx.save(); cx.globalAlpha = a; cx.fillStyle = c; cx.fillRect(x, y, w, h); cx.restore(); }
+function pie(t) {
+  texto('ATLAS X · Motor KNSB · fuselaje de 100 mm', 60, H - 28, { s: 14, c: C.suave });
+  texto('Medidas en mm · github.com/ATLASX-ROCKETRY/motor-solido', W - 60, H - 28, { s: 14, c: C.suave, al: 'right' });
+}
+
+// ---------------- Escena 0: título (0–4 s) ----------------
+function escenaTitulo(t) {
+  const a = p(t, 0, 1) * (1 - p(t, 3.3, 4));
+  texto('Motor KNSB · ATLAS X', W / 2, 300, { s: 54, w: 800, al: 'center', a });
+  texto('Medidas del diseño para el fuselaje de 100 mm', W / 2, 360, { s: 24, c: C.suave, al: 'center', a });
+  texto('Vista longitudinal · corte transversal · tobera · Finocyl', W / 2, 410, { s: 18, c: C.acento, al: 'center', a });
+}
+
+// ---------------- Escena 1: vista longitudinal (4–21 s) ----------------
+function escenaLongitudinal(t) {
+  const d = DATOS['1'];
+  const A = p(t, 4, 5) * (1 - p(t, 20.3, 21));
+  if (A <= 0) return;
+  cx.save(); cx.globalAlpha = A;
+  titulo('1 · Vista longitudinal (corte)', 'Ejemplo 1: BATES + tubo de acero 304 · tobera de aluminio con inserto de grafito', 1);
+  const s = 1.42, x0 = 80, yc = 380;
+  const tx = (r, z) => [x0 + z * s, yc - r * s];
+  const txm = (r, z) => [x0 + z * s, yc + r * s];
+  const Ltot = d.L_tubo + 2 + d.L_div;
+  // fuselaje
+  const kf = p(t, 5, 6.5);
+  linea(x0 - 20, yc - 50 * s, x0 - 20 + (Ltot * s + 40) * kf, yc - 50 * s, C.fus, 2, [8, 6]);
+  linea(x0 - 20, yc + 50 * s, x0 - 20 + (Ltot * s + 40) * kf, yc + 50 * s, C.fus, 2, [8, 6]);
+  texto('Fuselaje Ø 100', x0 - 10, yc - 50 * s - 16, { s: 15, c: C.fus, a: kf });
+  // tubo
+  const kt = p(t, 6.5, 8);
+  rect(x0, yc - d.De / 2 * s, d.L_tubo * s * kt, (d.De / 2 - d.Ri) * s, C.tubo);
+  rect(x0, yc + d.Ri * s, d.L_tubo * s * kt, (d.De / 2 - d.Ri) * s, C.tubo);
+  // tapa
+  const ka = p(t, 8, 9);
+  rect(x0, yc - d.Ri * s, d.L_tapa * s, 2 * d.Ri * s, C.tapa, ka);
+  rect(x0, yc - 0.7 * d.Ri * s, 12 * s, 1.4 * d.Ri * s, C.fondo, ka);
+  // liner
+  const kl = p(t, 9, 10.5);
+  const rli = d.D / 2 + 0.25;
+  rect(x0 + d.z_cam * s, yc - d.Ri * s, d.L_grano * s * kl, (d.Ri - rli) * s, C.liner);
+  rect(x0 + d.z_cam * s, yc + rli * s, d.L_grano * s * kl, (d.Ri - rli) * s, C.liner);
+  // granos
+  for (let i = 0; i < d.N; i++) {
+    const kg = p(t, 10.5 + i * 0.5, 11.2 + i * 0.5);
+    const z = d.z_cam + i * (d.L0 + d.sep);
+    rect(x0 + z * s, yc - d.D / 2 * s, d.L0 * s, (d.D / 2 - d.d0 / 2) * s, C.grano, kg);
+    rect(x0 + z * s, yc + d.d0 / 2 * s, d.L0 * s, (d.D / 2 - d.d0 / 2) * s, C.grano, kg);
+  }
+  // tobera
+  const kn = p(t, 13.5, 15);
+  poli(d.aluminio, tx, C.al, kn); poli(d.aluminio, txm, C.al, kn);
+  poli(d.grafito, tx, C.graf, kn); poli(d.grafito, txm, C.graf, kn);
+  // leyenda
+  const kley = p(t, 14, 15.5);
+  const ley = [['Tubo de acero', C.tubo], ['Liner', C.liner], ['Granos KNSB', C.grano], ['Tapa / tobera (Al)', C.tapa], ['Grafito', C.graf]];
+  ley.forEach(([n, c], i) => { rect(80 + i * 230, 135, 18, 18, c, kley); texto(n, 106 + i * 230, 144, { s: 16, a: kley }); });
+  // cotas
+  const yTop = yc - 50 * s - 50, yBot = yc + 50 * s + 40;
+  cotaH(x0, x0 + d.L_tubo * s, yTop, `Tubo ${f(d.L_tubo, 0)}`, p(t, 15.5, 16.5));
+  cotaH(x0, x0 + d.L_tapa * s, yBot, `Tapa 25`, p(t, 16.3, 17), C.acento, false);
+  cotaH(x0 + d.z_cam * s, x0 + (d.z_cam + d.L0) * s, yBot, `Segmento ${f(d.L0, 1)}`, p(t, 16.8, 17.5), C.acento, false);
+  cotaH(x0 + d.z_cam * s, x0 + (d.z_cam + d.L_grano) * s, yBot + 46, `5 segmentos + 4 separaciones de 2 = ${f(d.L_grano, 0)}`, p(t, 17.3, 18), C.cota, false);
+  cotaH(x0 + d.L_tubo * s, x0 + Ltot * s, yBot, `${f(Ltot - d.L_tubo, 0)} fuera`, p(t, 17.8, 18.5), C.acento, false);
+  texto(`Largo total del motor ≈ ${f(Ltot, 0)} mm`, W - 60, 620, { s: 20, w: 700, c: C.acento, al: 'right', a: p(t, 18.3, 19) });
+  cx.restore();
+}
+
+// ---------------- Escena 2 y 3: corte transversal (21–47 s) ----------------
+function escenaTransversal(t) {
+  const A = p(t, 21, 22) * (1 - p(t, 46.3, 47));
+  if (A <= 0) return;
+  cx.save(); cx.globalAlpha = A;
+  const kAl = p(t, 39, 41.5);               // transición acero -> aluminio
+  const d1 = DATOS['1'], d2 = DATOS['2'];
+  const Ri = lerp(d1.Ri, d2.Ri, kAl);
+  titulo('2 · Corte transversal: diámetros y diferencias', kAl < .5 ? 'Tubo de acero 304 (ejemplos 1 y 3) · grano BATES' : 'Tubo de aluminio 6061-T6 (ejemplo 2) · grano BATES', 1);
+  const xc = 390, yc = 400, s = 4.6;
+  const circ = (r, c) => { cx.fillStyle = c; cx.beginPath(); cx.arc(xc, yc, r * s, 0, 2 * Math.PI); cx.fill(); };
+  const anillo = (r1, r2, c, k) => { if (k <= 0) return; cx.save(); cx.globalAlpha *= k; circ(r2, c); circ(r1, C.fondo); cx.restore(); };
+  const rg = 67.35 / 2, rl = rg + 0.25, rn = 49.62 / 2;
+  const T0 = 22.5, dt = 2.2;
+  const paso = i => p(t, T0 + i * dt, T0 + i * dt + 1);
+  anillo(48.5, 50, C.fus, paso(0));
+  anillo(Ri, 38.1, C.tubo, paso(2));
+  anillo(rl, Ri, C.liner, paso(4));
+  anillo(rn, rg, C.grano, paso(5));
+  // holgura como línea fina
+  if (paso(5) > 0) { cx.save(); cx.globalAlpha *= paso(5); cx.strokeStyle = C.rojo; cx.lineWidth = 1; cx.beginPath(); cx.arc(xc, yc, rl * s, 0, 2 * Math.PI); cx.stroke(); cx.restore(); }
+  // lista
+  const filas = [
+    ['Fuselaje exterior', 'Ø 100', '', C.fus],
+    ['Fuselaje interior', 'Ø 97', 'pared 1,5 por lado', C.fus],
+    ['Tubo exterior', 'Ø 76,2', 'espacio 10,4 por lado (soporte)', C.tubo],
+    ['Tubo interior', `Ø ${f(2 * Ri)}`, `pared ${f(lerp(d1.t, d2.t, kAl))} por lado`, C.tubo],
+    ['Liner interior', 'Ø 67,85', `liner ${f(lerp(d1.e_liner, d2.e_liner, kAl))} por lado`, C.liner],
+    ['Grano exterior', 'Ø 67,35', 'holgura 0,25 por lado', C.rojo],
+    ['Núcleo', 'Ø 49,62', 'alma 8,86 (lo que se quema)', C.grano],
+  ];
+  const radios = [50, 48.5, 38.1, Ri, rl, rg, rn];
+  filas.forEach(([n, dd, df, c], i) => {
+    const k = paso(i); if (k <= 0) return;
+    const y = 150 + i * 66;
+    const cambia = (i === 3 || i === 4) && kAl > 0 && kAl < 1;
+    rect(720, y - 24, 500, 56, cambia ? '#2a2413' : C.panel, k * 0.9);
+    rect(720, y - 24, 6, 56, c, k);
+    texto(n, 740, y - 6, { s: 17, a: k });
+    texto(dd, 1200, y - 6, { s: 22, w: 700, al: 'right', c: i === 3 && kAl > 0 ? C.acento : C.texto, a: k });
+    if (df) texto(df, 740, y + 17, { s: 15, c: C.suave, a: k });
+    // guía desde el anillo
+    const ang = -0.9 + i * 0.3;
+    const r = radios[i];
+    const xa = xc + r * s * Math.cos(ang), ya = yc + r * s * Math.sin(ang);
+    if (k > .6) { cx.save(); cx.globalAlpha *= (k - .6) / .4 * (i === paso.length ? 1 : 1); linea(xa, ya, 712, y, c, 1, [3, 4]); cx.beginPath(); cx.fillStyle = c; cx.arc(xa, ya, 3.5, 0, 7); cx.fill(); cx.restore(); }
+  });
+  if (kAl > 0) {
+    texto('Con aluminio la pared es más gruesa (3,18) y el liner más fino (1,0): el grano es el mismo.', W / 2, 650, { s: 18, c: C.acento, al: 'center', a: kAl });
+  } else {
+    texto('La holgura más fina es la del grano: 0,25 mm por lado.', W / 2, 650, { s: 18, c: C.rojo, al: 'center', a: p(t, 36, 37) });
+  }
+  cx.restore();
+}
+
+// ---------------- Escena 4: tobera (47–62 s) ----------------
+function escenaTobera(t) {
+  const d = DATOS['1'];
+  const A = p(t, 47, 48) * (1 - p(t, 61.3, 62));
+  if (A <= 0) return;
+  cx.save(); cx.globalAlpha = A;
+  titulo('3 · Tobera (corte ampliado)', 'Cuerpo de aluminio con inserto de grafito · tubo de acero', 1);
+  const s = 5.6, z0 = d.L_tubo - d.L_tapa, x0 = 260, yc = 385;
+  const tx = (r, z) => [x0 + (z - z0) * s, yc - r * s];
+  const txm = (r, z) => [x0 + (z - z0) * s, yc + r * s];
+  // tubo y grano de referencia
+  rect(x0 - 160, yc - 38.1 * s, (160 + d.L_tapa * s), (38.1 - d.Ri) * s, C.tubo);
+  rect(x0 - 160, yc + d.Ri * s, (160 + d.L_tapa * s), (38.1 - d.Ri) * s, C.tubo);
+  const k = p(t, 48, 49.5);
+  poli(d.aluminio, tx, C.al, k); poli(d.aluminio, txm, C.al, k);
+  poli(d.grafito, tx, C.graf, k); poli(d.grafito, txm, C.graf, k);
+  linea(x0 - 160, yc, x0 + (d.L_tapa + 2 + d.L_div) * s + 40, yc, C.suave, 1, [10, 5, 2, 5]);
+  const zt = d.L_tubo, ze = zt + 2 + d.L_div;
+  const X = z => x0 + (z - z0) * s;
+  cotaV(X(z0) - 20, yc - d.R_ent * s, yc + d.R_ent * s, `Entrada Ø ${f(2 * d.R_ent, 1)}`, p(t, 50, 51), C.cota, 'izq');
+  cotaV(X(zt + 1), yc - d.rt * s, yc + d.rt * s, `Garganta Ø ${f(2 * d.rt, 1)}`, p(t, 51.5, 52.5), C.acento);
+  cotaV(X(ze) + 14, yc - d.re * s, yc + d.re * s, `Salida Ø ${f(2 * d.re, 1)}`, p(t, 53, 54), C.cota);
+  const yb = yc + 38.1 * s + 32;
+  cotaH(X(z0), X(zt), yb, 'Tapón 25', p(t, 54.5, 55.2), C.acento, false);
+  cotaH(X(zt + 2), X(ze), yb, `Divergente ${f(d.L_div, 1)}`, p(t, 55.2, 56), C.acento, false);
+  texto('45°', X(zt - d.L_conv / 2) + 8, yc - (d.rt + d.L_conv / 2) * s - 20, { s: 18, w: 700, c: C.acento, a: p(t, 56, 56.6) });
+  texto('15°', X(zt + 2 + d.L_div / 2), yc - (d.rt + d.L_div / 2 * Math.tan(15 * Math.PI / 180)) * s - 28, { s: 18, w: 700, c: C.acento, a: p(t, 56.3, 56.9) });
+  const k2 = p(t, 57, 58);
+  rect(880, 150, 340, 150, C.panel, k2 * .9);
+  texto('Relaciones de área', 900, 175, { s: 17, w: 700, a: k2 });
+  texto('Salida / garganta = (53,4 / 26,7)² = 4,0', 900, 210, { s: 16, a: k2 });
+  texto('Núcleo / garganta = (49,62 / 26,7)² = 3,45', 900, 240, { s: 16, a: k2 });
+  texto('Inserto: Ø 42,7 → 8 de pared', 900, 270, { s: 16, c: C.suave, a: k2 });
+  cx.restore();
+}
+
+// ---------------- Escena 5: Finocyl (62–71 s) ----------------
+function escenaFinocyl(t) {
+  const A = p(t, 62, 63) * (1 - p(t, 70.3, 71));
+  if (A <= 0) return;
+  cx.save(); cx.globalAlpha = A;
+  titulo('4 · Sección del grano Finocyl (ejemplo 3)', '12 aletas de 4 de ancho × 3 de largo sobre un núcleo de Ø 44', 1);
+  const xc = 400, yc = 410, s = 6.2;
+  const k = p(t, 63, 64.5);
+  cx.save(); cx.globalAlpha *= k;
+  cx.fillStyle = C.grano; cx.beginPath(); cx.arc(xc, yc, 67.35 / 2 * s, 0, 7); cx.fill();
+  cx.fillStyle = C.fondo; cx.beginPath(); cx.arc(xc, yc, 22 * s, 0, 7); cx.fill();
+  for (let i = 0; i < 12; i++) {
+    cx.save(); cx.translate(xc, yc); cx.rotate(i * Math.PI / 6);
+    cx.fillRect(21 * s, -2 * s, 4 * s, 4 * s); cx.restore();
+  }
+  cx.restore();
+  // cotas radiales
+  const ka = p(t, 65, 66), kb = p(t, 66, 67), kc = p(t, 67, 68);
+  cotaV(xc - 67.35 / 2 * s - 30, yc - 67.35 / 2 * s, yc + 67.35 / 2 * s, 'Ø 67,35', ka, C.cota, 'izq');
+  linea(xc - 22 * s, yc, xc + 22 * s, yc, C.acento, 1.5); texto('Ø 44', xc, yc - 14, { s: 16, w: 600, c: C.acento, al: 'center', a: kb });
+  cx.save(); cx.globalAlpha *= kb; cx.translate(xc, yc); cx.rotate(-Math.PI / 2);
+  linea(0, 0, 25 * s, 0, C.rojo, 1.5); cx.restore();
+  texto('R 25 (punta de aleta)', xc + 30, yc - 25 * s - 18, { s: 15, w: 600, c: C.rojo, a: kb });
+  const rows = [['Diámetro del grano', 'Ø 67,35'], ['Núcleo cilíndrico', 'Ø 44'], ['Hasta la punta de las aletas', 'Ø 50'],
+                ['Alma en la punta de la aleta', '8,68'], ['Alma en el cilindro', '11,68'], ['Largo del grano', '540']];
+  rows.forEach(([n, v], i) => {
+    const kk = p(t, 65 + i * 0.6, 65.8 + i * 0.6);
+    rect(760, 160 + i * 62 - 24, 460, 50, C.panel, kk * .9);
+    texto(n, 780, 160 + i * 62, { s: 17, a: kk });
+    texto(v, 1200, 160 + i * 62, { s: 21, w: 700, al: 'right', a: kk, c: i === 3 ? C.acento : C.texto });
+  });
+  texto('El alma mínima (8,68) es casi la del BATES (8,86): los dos queman en 1,14 s.', W / 2, 660, { s: 18, c: C.acento, al: 'center', a: kc });
+  cx.restore();
+}
+
+// ---------------- Escena 6: resumen (71–76 s) ----------------
+function escenaResumen(t) {
+  const A = p(t, 71, 72);
+  if (A <= 0) return;
+  cx.save(); cx.globalAlpha = A;
+  titulo('Resumen de diámetros', 'Diferencia por lado entre cada pieza y la siguiente', 1);
+  const rows = [
+    ['Fuselaje', 'Ø 100 / 97', '1,5'], ['Soporte', '97 → 76,2', '10,4'],
+    ['Tubo acero / aluminio', 'Ø 76,2 / 73,72 · 69,84', '1,24 · 3,18'], ['Liner acero / aluminio', '→ Ø 67,85', '2,94 · 1,0'],
+    ['Holgura del grano', '67,85 → 67,35', '0,25'], ['Alma BATES', '67,35 → 49,62', '8,86'],
+    ['Garganta / salida', 'Ø 26,7 / 53,4', 'ε = 4,0'],
+  ];
+  rows.forEach(([a, b, c], i) => {
+    const k = p(t, 71.5 + i * 0.25, 72.2 + i * 0.25);
+    const y = 160 + i * 64;
+    rect(120, y - 26, 1040, 54, C.panel, k * .9);
+    texto(a, 145, y, { s: 19, a: k }); texto(b, 640, y, { s: 19, al: 'center', c: C.suave, a: k });
+    texto(c, 1135, y, { s: 22, w: 700, al: 'right', c: C.acento, a: k });
+  });
+  cx.restore();
+}
+
+function render(t) {
+  cx.fillStyle = C.fondo; cx.fillRect(0, 0, W, H);
+  escenaTitulo(t); escenaLongitudinal(t); escenaTransversal(t); escenaTobera(t); escenaFinocyl(t); escenaResumen(t);
+  if (t > 4) pie(t);
+}
+window.render = render; window.DUR = DUR;
+
+// reproducción en el navegador
+const bar = document.getElementById('bar'), tt = document.getElementById('tt');
+let t0 = performance.now(), manual = false;
+bar.oninput = () => { manual = true; render(+bar.value); tt.textContent = (+bar.value).toFixed(1) + ' s'; };
+function loop(now) {
+  if (!manual && !window.__captura) { const t = ((now - t0) / 1000) % DUR; bar.value = t; tt.textContent = t.toFixed(1) + ' s'; render(t); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
