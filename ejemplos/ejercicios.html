@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejercicios · Atlas X</title>
+<link rel="icon" href="../assets/logo_atlasx.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>try{var t=localStorage.getItem('atlas-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
+html, body { margin: 0; }
+/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Suposición y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+
+/* ---- Navegación (barra fija, índice de pasos, progreso, vecinos) ---- */
+body { padding: 0; }
+.doc { max-width: calc(1180px + 2 * max(16px, env(safe-area-inset-left, 0px))); padding: 32px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+.doc:focus { outline: none; }
+.paso, .resumen, .leyenda { scroll-margin-top: 76px; }
+.saltar { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--acento); color: var(--hoja); border-radius: 6px; }
+.saltar:focus { left: 12px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--hoja) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--linea); }
+.barra-in { max-width: 1180px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.marca { font-family: var(--font-display); font-weight: 700; color: var(--tinta); text-decoration: none; white-space: nowrap; margin-right: auto; display: flex; align-items: center; gap: 6px; }
+.marca .logo { color: var(--acento); }
+.marca-sub { color: var(--tenue); font-weight: 500; }
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; line-height: 1.15; padding: 6px 30px 6px 12px; border: 1px solid var(--linea); border-radius: 8px; background: var(--hoja); min-width: 0; position: relative; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--tenue); border-bottom: 2px solid var(--tenue); transform: translateY(-70%) rotate(45deg); transition: transform .15s; }
+.menu[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.menu summary:hover, .menu[open] summary { border-color: var(--acento); }
+.menu-etq { font-family: var(--font-dato); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.menu-val { font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch; }
+.lista { position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; width: min(360px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow-y: auto; background: var(--hoja); border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 12px 32px rgba(15, 23, 36, .18); }
+.lista a { display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-radius: 6px; color: var(--tinta); text-decoration: none; border-left: 3px solid transparent; }
+.lista a b { font-size: .86rem; font-weight: 600; }
+.lista a span { font-size: .8rem; color: var(--tenue); }
+.lista a:hover { background: var(--papel); }
+.lista a.activo, .lista a[aria-current="page"] { background: var(--acento-suave); border-left-color: var(--acento); }
+.lista a.activo b, .lista a[aria-current="page"] b { color: var(--acento); }
+.tema { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.tema:hover { border-color: var(--acento); color: var(--acento); }
+.progreso { height: 3px; background: transparent; }
+.progreso i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .1s linear; }
+
+.vecinos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.vecino { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); color: var(--tinta); text-decoration: none; transition: border-color .15s, transform .15s; }
+.vecino:hover { border-color: var(--acento); transform: translateY(-2px); }
+.vecino.sig { text-align: right; grid-column: 2; }
+.vecino small { font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); }
+.vecino b { font-family: var(--font-display); font-size: 1.15rem; }
+.vecino span { color: var(--tenue); font-size: .9rem; }
+.pie { text-align: center; color: var(--tenue); font-size: .88rem; padding-top: 8px; }
+.pie a { color: var(--tenue); }
+.pie a:hover { color: var(--acento); }
+
+@media (max-width: 780px) {
+  .marca-sub, #menu-docs .menu-etq { display: none; }
+  #menu-docs .menu-val { max-width: 11ch; }
+  #menu-pasos .menu-val { max-width: 12ch; }
+  .barra-in { gap: 6px; }
+  .menu summary { padding-right: 26px; }
+  .lista { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .vecinos { grid-template-columns: 1fr; }
+  .vecino.sig { grid-column: 1; }
+}
+@media (max-width: 420px) { .marca { font-size: 0; gap: 0; } .marca .logo { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .vecino, .progreso i, .menu summary::after { transition: none; } }
+@media print { .barra, .vecinos, .pie, .saltar { display: none; } }
+
+/* ---- Identidad Atlas X: azul noche, rojo de la trayectoria, amarillo de la franja ---- */
+:root {
+  --papel: #f4f6fb; --hoja: #ffffff; --tinta: #0b1233; --tenue: #4f5878; --linea: #dde2ee;
+  --acento: #1d3f96; --acento-suave: #e9eefa; --marca: #c4221f; --marca-suave: #fbeceb;
+  --nota: #fff8e1; --nota-borde: #e3b505; --nota-tinta: #5f4a00; --ok: #1f7a4a;
+  --logo-n: #060d33; --logo-r: #c4221f;
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+    --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --marca-suave: #2a1220;
+    --nota: #141c3a; --nota-borde: #d4aa00; --nota-tinta: #f1d66a; --ok: #6fcf97; --logo-n: #e8ecf8; --logo-r: #ff5a52;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+  --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --marca-suave: #2a1220;
+  --nota: #141c3a; --nota-borde: #d4aa00; --nota-tinta: #f1d66a; --ok: #6fcf97; --logo-n: #e8ecf8; --logo-r: #ff5a52;
+}
+h1, h2 { font-weight: 800; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; }
+.marca { font-family: var(--font-display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; }
+.marca .x { color: var(--marca); }
+.marca-sub { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: .9rem; }
+.marca svg { width: 30px; height: 30px; flex: none; }
+.logo-n { fill: var(--logo-n); } .logo-r { fill: var(--logo-r); }
+.progreso i { background: var(--marca); }
+.intro .eyebrow, .paso-cab .eyebrow { color: var(--marca); }
+.resultado { border-top-color: var(--marca); }
+@media (max-width: 420px) { .marca { font-size: 0; } .marca svg { width: 28px; height: 28px; } }
+
+/* ---- Tipografía B: Barlow Condensed (títulos) + Barlow (texto) + Barlow Semi Condensed (etiquetas y datos) ---- */
+:root {
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-texto: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+body { font-size: 17px; font-variant-numeric: tabular-nums; }
+h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+h1 { font-size: 2.6rem; } h2 { font-size: 1.95rem; }
+h3, h4, .res h4, .nota h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }
+.eyebrow, .colcab div, .resultado b.etq, .menu-etq, .vecino small, th { letter-spacing: .12em; font-weight: 600; }
+.valor strong { font-size: 1.45rem; }
+.marca { letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
+
+/* Botón para abrir las plantillas de Colab */
+a[href^="https://colab.research.google.com"] { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: var(--logo-n); color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+a[href^="https://colab.research.google.com"]::before { content: "▶"; font-size: .8em; color: #f9ab00; }
+a[href^="https://colab.research.google.com"]:hover { background: var(--acento); }
+:root[data-theme="dark"] a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); } }
+@media (max-width: 780px) { .nota::before { content: "Pistas y comprobación"; } }</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra" role="banner">
+  <div class="barra-in">
+    <a class="marca" href="../index.html" title="Volver a la portada"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="logo-r" d="M5 85c2 7 15 8 31-1C54 74 70 56 83 35l-2.2-1.4C68 53 52 70 34 80 20 88 9 88 5 85z"/><g class="logo-r" transform="translate(86 24) rotate(-52)"><path d="M-9 -3.2h11c4 0 8 1.6 10 3.2-2 1.6-6 3.2-10 3.2h-11z"/><path d="M-9 -3.2l-4 -5h5l5 5z M-9 3.2l-4 5h5l5-5z"/></g><path class="logo-n" d="M7 85C16 58 38 22 55 17c9-3 14 5 17 15l14 54H70L59 41c-2-8-4-11-8-9C38 39 20 66 12 86z"/></svg> Atlas <span class="x">X</span> <span class="marca-sub">· Motor KNSB</span></a>
+    <details class="menu" id="menu-docs">
+      <summary aria-label="Cambiar de documento"><span class="menu-etq">Documento</span> <span class="menu-val">Ejercicios</span></summary>
+      <ol class="lista"><li><a href="mision_comun.html"><b>Misión común</b><span>Pasos 1 a 7</span></a></li><li><a href="ejemplo_1.html"><b>Ejemplo 1</b><span>BATES · acero 304</span></a></li><li><a href="ejemplo_2.html"><b>Ejemplo 2</b><span>BATES · aluminio 6061</span></a></li><li><a href="ejemplo_3.html"><b>Ejemplo 3</b><span>Finocyl · acero 304</span></a></li><li><a href="modelo_camara.html"><b>Modelo de cámara</b><span>Pasos 13 a 16</span></a></li><li><a href="carcasa.html"><b>Carcasa</b><span>Pasos 17 a 21</span></a></li><li><a href="tobera.html"><b>Tobera</b><span>Pasos 22 a 25</span></a></li><li><a href="ejercicios.html" aria-current="page"><b>Ejercicios</b><span>Diseña tu propio motor</span></a></li></ol>
+    </details>
+    <details class="menu" id="menu-pasos">
+      <summary aria-label="Ir a un paso"><span class="menu-etq">Estás en</span> <span class="menu-val" id="paso-actual">Elige tu motor</span></summary>
+      <ol class="lista"><li><a href="#elige-tu-motor" data-paso="elige-tu-motor"><b>Elige tu motor</b></a></li><li><a href="#como-entregar-un-paso" data-paso="como-entregar-un-paso"><b>Cómo entregar un paso</b></a></li><li><a href="#paso-1" data-paso="paso-1"><b>Paso 1</b><span>Requisitos de la misión</span></a></li><li><a href="#paso-2" data-paso="paso-2"><b>Paso 2</b><span>Velocidad al apagarse el motor</span></a></li><li><a href="#paso-3" data-paso="paso-3"><b>Paso 3</b><span>Impulso estimado a mano</span></a></li><li><a href="#paso-4" data-paso="paso-4"><b>Paso 4</b><span>Impulso requerido con vuelo simulado</span></a></li><li><a href="#paso-5" data-paso="paso-5"><b>Paso 5</b><span>Margen de diseño y masa de propelente</span></a></li><li><a href="#paso-6" data-paso="paso-6"><b>Paso 6</b><span>Presupuesto de masa (parte común)</span></a></li><li><a href="#paso-7" data-paso="paso-7"><b>Paso 7</b><span>Volumen de propelente</span></a></li><li><a href="#pasos-8-a-11" data-paso="pasos-8-a-11"><b>Pasos 8 a 11</b><span>Geometría del grano BATES</span></a></li><li><a href="#pasos-f1-a-f3" data-paso="pasos-f1-a-f3"><b>Pasos F1 a F3</b><span>Geometría del grano Finocyl</span></a></li><li><a href="#paso-12" data-paso="paso-12"><b>Paso 12</b><span>Dimensiones del tubo del motor</span></a></li><li><a href="#como-se-revisa" data-paso="como-se-revisa"><b>Cómo se revisa</b></a></li></ol>
+    </details>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.7 15.3a.6.6 0 0 0-.7-.8z"/></svg></button>
+  </div>
+  <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
+</header>
+<main class="doc" id="contenido" tabindex="-1">
+<header class="intro">
+  <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
+  <h1>Ejercicios — Diseña tu propio motor</h1>
+  <p>Esta sección es para <strong>aprender diseñando</strong>. Cada estudiante rehace la cadena de diseño desde el paso 1 con su propio código y luego diseña una variante del motor. No hay casillas para poner un valor y ver el resultado: cada paso se resuelve <strong>escribiendo un cuaderno de Colab</strong>, explicándolo en un documento y entregándolo por pull request. El cuaderno y el documento quedan como <strong>commits a tu nombre</strong> en el repositorio.</p>
+<p>Se empieza desde el paso 1 aunque la misión común ya esté resuelta: si el equipo cambia un requisito (por ejemplo, baja la masa), basta con cambiar <code>ejercicios/mision.json</code> y volver a ejecutar los cuadernos.</p>
+</header>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Qué tienes que hacer</b><span>el objetivo del paso, la teoría que hay que leer, la plantilla de Colab y lo que el cuaderno debe imprimir.</span></div><div class="l-nota"><b>Pistas y comprobación</b><span>por dónde empezar, qué revisa la comprobación automática y preguntas para pensar, que se responden en tu documento con números de tu cuaderno.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#elige-tu-motor">Elige tu motor</a><i>→</i><a href="#como-entregar-un-paso">Cómo entregar un paso</a><i>→</i><a href="#paso-1">Paso 1</a><i>→</i><a href="#paso-2">Paso 2</a><i>→</i><a href="#paso-3">Paso 3</a><i>→</i><a href="#paso-4">Paso 4</a><i>→</i><a href="#paso-5">Paso 5</a><i>→</i><a href="#paso-6">Paso 6</a><i>→</i><a href="#paso-7">Paso 7</a><i>→</i><a href="#pasos-8-a-11">Pasos 8 a 11</a><i>→</i><a href="#pasos-f1-a-f3">Pasos F1 a F3</a><i>→</i><a href="#paso-12">Paso 12</a><i>→</i><a href="#como-se-revisa">Cómo se revisa</a></nav><section class="resumen" id="elige-tu-motor"><h2>Elige tu motor</h2><p>Los pasos 1 a 7 son iguales para todas. Desde el paso 8 cada una diseña <strong>una variante</strong>. Escribe su código en el archivo <code>variante.txt</code> de tu carpeta.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Grano</th>
+<th>Carcasa</th>
+<th>¿Tiene solución en la guía?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1</strong></td>
+<td>BATES</td>
+<td>Aluminio 6061-T6</td>
+<td>Sí: el <a href="ejemplo_2.html">ejemplo 2</a>. Ábrelo <strong>solo al terminar</strong>, para comparar</td>
+</tr>
+<tr>
+<td><strong>E2</strong></td>
+<td>Finocyl</td>
+<td>Aluminio 6061-T6</td>
+<td><strong>No.</strong> Es un diseño nuevo: tu resultado puede entrar a la guía</td>
+</tr>
+<tr>
+<td><strong>E3</strong></td>
+<td>BATES de 4 segmentos</td>
+<td>Acero AISI 304</td>
+<td><strong>No.</strong> El <a href="ejemplo_1.html">ejemplo 1</a> usa 5 segmentos; aquí se estudia qué pasa con 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Después del paso 12, cada variante se verifica con el modelo de cámara, la carcasa y la tobera (pasos 13 a 25), adaptando sus scripts a tu geometría.</p></section><section class="resumen" id="como-entregar-un-paso"><h2>Cómo entregar un paso</h2><ol>
+<li><strong>Abre la plantilla</strong> con el enlace "Abrir en Colab" del paso.</li>
+<li><strong>Guarda tu borrador en Drive:</strong> <em>Archivo → Guardar una copia en Drive</em>, en la carpeta del equipo. Ahí puedes trabajar, probar y equivocarte.</li>
+<li><strong>Escribe el cálculo</strong> en las celdas vacías y explica cada ecuación en las celdas de texto.</li>
+<li><strong>Comprueba</strong> que todo funcione con <em>Entorno de ejecución → Reiniciar y ejecutar todo</em>.</li>
+<li><strong>Entrega en GitHub:</strong> <em>Archivo → Guardar una copia en GitHub</em>, en tu rama <code>ejercicios/tu-usuario</code>, con la ruta <code>ejercicios/entregas/tu-usuario/paso_N.ipynb</code>. Ese es tu commit.</li>
+<li><strong>Documenta:</strong> agrega la sección del paso a tu <code>documento.md</code>, en formato de hoja dividida. Hay un modelo en <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/entregas/_ejemplo/documento.md"><code>ejercicios/entregas/_ejemplo</code></a>.</li>
+<li><strong>Abre el pull request.</strong> La comprobación automática ejecuta tu cuaderno; tu líder técnica lo revisa y lo aprueba.</li>
+</ol>
+<p>La guía completa, con capturas de cada paso, está en <a href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/CONTRIBUTING.md">Cómo aportar</a>.</p></section><article class="paso" id="paso-1"><div class="paso-cab"><div class="eyebrow">Paso 1</div><h2>Requisitos de la misión</h2><div class="aclara"><p><strong>Objetivo:</strong> Traducir los requisitos de LASC a números: el peso del cohete al despegar y el empuje mínimo que exige el reglamento.</p></div><p class="viene"><strong>Viene de:</strong> solo <code>mision.json</code>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_1.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-1">Paso 1 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_1.ipynb">Abrir paso_1.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>W0</code></td>
+<td>N</td>
+<td>peso inicial del cohete</td>
+</tr>
+<tr>
+<td><code>F_reg</code></td>
+<td>N</td>
+<td>empuje mínimo reglamentario</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Escribe la ecuación del peso con la masa máxima y la gravedad de <code>mision.json</code>.</li>
+<li>Con la relación empuje/peso mínima, calcula el empuje mínimo.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>El reglamento fija la relación con el mayor entre el empuje inicial y el medio. Si el empuje medio cumple 5 a 1 pero el inicial no, ¿qué le pasa al cohete en los primeros metros del riel y por qué eso importa para la estabilidad?</li>
+<li>Si el equipo baja la masa a 8 kg, ¿qué resultados de este paso cambian y cuáles no? Pruébalo cambiando el valor en tu copia de la misión, sin tocar <code>mision.json</code>.</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>W0</code>, <code>F_reg</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-2"><div class="paso-cab"><div class="eyebrow">Paso 2</div><h2>Velocidad al apagarse el motor</h2><div class="aclara"><p><strong>Objetivo:</strong> Estimar qué velocidad debe tener el cohete al apagarse el motor para subir hasta el apogeo, sin aire.</p></div><p class="viene"><strong>Viene de:</strong> solo <code>mision.json</code>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_2.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-2">Paso 2 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_2.ipynb">Abrir paso_2.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v_b</code></td>
+<td>m/s</td>
+<td>velocidad al apagado</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Plantea la conservación de la energía entre el apagado y el apogeo.</li>
+<li>Despeja la velocidad y usa el apogeo de <code>mision.json</code>.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>Este valor ignora el aire y supone que el motor se apaga a ras del suelo. Analiza cada simplificación por separado: ¿cada una hace que la velocidad real necesaria sea mayor o menor?</li>
+<li>¿Por qué la masa del cohete no aparece en el resultado? ¿En qué paso empieza a importar?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>v_b</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-3"><div class="paso-cab"><div class="eyebrow">Paso 3</div><h2>Impulso estimado a mano</h2><div class="aclara"><p><strong>Objetivo:</strong> Estimar el impulso total incluyendo la pérdida por gravedad mientras el motor empuja, primero con masa constante y luego con masa media.</p></div><p class="viene"><strong>Viene de:</strong> <code>v_b</code> (paso 2).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_3.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-3">Paso 3 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_3.ipynb">Abrir paso_3.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I_masa_cte</code></td>
+<td>N·s</td>
+<td>impulso con masa constante</td>
+</tr>
+<tr>
+<td><code>t_b</code></td>
+<td>s</td>
+<td>tiempo de quemado con ese impulso</td>
+</tr>
+<tr>
+<td><code>I_masa_media</code></td>
+<td>N·s</td>
+<td>impulso con la masa media durante el quemado</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Escribe el balance de impulso: lo que entrega el motor es lo que gana el cohete más lo que pierde por gravedad.</li>
+<li>Con el empuje medio de <code>mision.json</code>, despeja el impulso y el tiempo de quemado.</li>
+<li>Repite con la masa media (la mitad del propelente ya quemado): necesitas la masa de propelente, que depende del impulso y del impulso específico.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>Calcula el impulso para un empuje medio de 1200 N y de 2400 N. ¿Por qué un motor con más empuje necesita menos impulso? ¿Tiene un límite esa ventaja?</li>
+<li>La masa media da un impulso menor que la masa constante. ¿Cuál de las dos estimaciones está más cerca del vuelo real y qué le falta a las dos?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>I_masa_cte</code>, <code>t_b</code>, <code>I_masa_media</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-4"><div class="paso-cab"><div class="eyebrow">Paso 4</div><h2>Impulso requerido con vuelo simulado</h2><div class="aclara"><p><strong>Objetivo:</strong> Escribir una simulación del vuelo vertical con arrastre y masa variable, y buscar el impulso que lleva el cohete exactamente al apogeo.</p></div><p class="viene"><strong>Viene de:</strong> solo <code>mision.json</code>.</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_4.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-4">Paso 4 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_4.ipynb">Abrir paso_4.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I_req</code></td>
+<td>N·s</td>
+<td>impulso que da 1000 m de apogeo</td>
+</tr>
+<tr>
+<td><code>v_max</code></td>
+<td>m/s</td>
+<td>velocidad máxima del vuelo</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Escribe una función <code>apogeo(I)</code> que integre el vuelo paso a paso en el tiempo (por ejemplo con dt = 1 ms): empuje, peso y arrastre con densidad del aire que baja con la altura.</li>
+<li>Durante el quemado la masa baja al ritmo del gasto de propelente; después queda constante.</li>
+<li>Busca el impulso que da el apogeo objetivo, por ejemplo con el método de bisección entre 1000 y 3000 N·s.</li>
+<li>Grafica la altura y la velocidad en el tiempo para revisar que el vuelo tenga sentido.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>¿Cuánto impulso extra pide el aire frente al paso 3? Repite con Cd = 0.6 y con Cd = 0.4: ¿la relación es lineal?</li>
+<li>Reduce dt a la mitad. Si el resultado cambia más de 1 N·s, ¿qué te dice eso sobre tu integración?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>I_req</code>, <code>v_max</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-5"><div class="paso-cab"><div class="eyebrow">Paso 5</div><h2>Margen de diseño y masa de propelente</h2><div class="aclara"><p><strong>Objetivo:</strong> Agregar el margen de diseño al impulso requerido y calcular la masa de propelente y el tiempo de quemado.</p></div><p class="viene"><strong>Viene de:</strong> <code>I_req</code> (paso 4).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_5.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-5">Paso 5 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_5.ipynb">Abrir paso_5.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I_dis</code></td>
+<td>N·s</td>
+<td>impulso de diseño</td>
+</tr>
+<tr>
+<td><code>m_p</code></td>
+<td>kg</td>
+<td>masa de propelente</td>
+</tr>
+<tr>
+<td><code>t_b</code></td>
+<td>s</td>
+<td>tiempo de quemado de diseño</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Aplica el margen de <code>mision.json</code> al impulso requerido.</li>
+<li>Con el impulso específico y la gravedad estándar, calcula la masa de propelente.</li>
+<li>Con el empuje medio, calcula el tiempo de quemado.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>El margen cubre incertidumbres. Nombra tres que vengan de pasos anteriores y estima, con números, cuál pesa más.</li>
+<li>Si el impulso específico real fuera 95 s en vez de 104 s, ¿cuánto propelente más haría falta? ¿Seguiría cabiendo en 10 kg?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>I_dis</code>, <code>m_p</code>, <code>t_b</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-6"><div class="paso-cab"><div class="eyebrow">Paso 6</div><h2>Presupuesto de masa (parte común)</h2><div class="aclara"><p><strong>Objetivo:</strong> Repartir los 10 kg entre propelente, estructura del motor y resto del cohete, y hallar la fracción de propelente mínima.</p></div><p class="viene"><strong>Viene de:</strong> <code>m_p</code> (paso 5).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_6.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-6">Paso 6 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_6.ipynb">Abrir paso_6.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zeta_min</code></td>
+<td>—</td>
+<td>fracción de propelente mínima</td>
+</tr>
+<tr>
+<td><code>m_estr_max</code></td>
+<td>kg</td>
+<td>masa máxima de la estructura del motor</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Escribe la suma de masas del cohete con la masa del resto de <code>mision.json</code>.</li>
+<li>Despeja la masa máxima de la estructura y la fracción de propelente mínima.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>¿Qué significa físicamente la fracción mínima? Explícalo sin fórmulas.</li>
+<li>Si la carga útil sube 0.5 kg, ¿cuánto sube la fracción mínima? Con los valores típicos de acero y de aluminio de los ejemplos, ¿cuál material deja de servir primero?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>zeta_min</code>, <code>m_estr_max</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-7"><div class="paso-cab"><div class="eyebrow">Paso 7</div><h2>Volumen de propelente</h2><div class="aclara"><p><strong>Objetivo:</strong> Calcular el volumen que ocupa el propelente, que es el dato de partida de la geometría del grano.</p></div><p class="viene"><strong>Viene de:</strong> <code>m_p</code> (paso 5).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_7.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="mision_comun.html#paso-7">Paso 7 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_7.ipynb">Abrir paso_7.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>V_p</code></td>
+<td>cm³</td>
+<td>volumen de propelente</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Calcula la densidad real del grano colado con la densidad teórica y la fracción de <code>mision.json</code>.</li>
+<li>Divide la masa entre la densidad y convierte a cm³.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>La densidad real es el 95 % de la teórica. ¿De dónde viene ese 5 % y cómo lo medirías en el taller con una balanza y un calibrador?</li>
+<li>Si el grano sale al 90 %, ¿qué cambia: el volumen, la masa o las dos? ¿Qué harías para seguir teniendo el mismo impulso?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>V_p</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="pasos-8-a-11"><div class="paso-cab"><div class="eyebrow">Pasos 8 a 11</div><h2>Geometría del grano BATES</h2><div class="aclara"><p><strong>Objetivo:</strong> Dimensionar el grano BATES: alma, diámetros, largo neutro de cada segmento y número de segmentos, para tu variante.</p></div><p class="viene"><strong>Viene de:</strong> <code>V_p</code> (paso 7), <code>t_b</code> (paso 5).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_8_11.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="ejemplo_1.html#pasos-8-a-11">Pasos 8 a 11 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_8_11.ipynb">Abrir paso_8_11.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N</code></td>
+<td>—</td>
+<td>número de segmentos</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>mm</td>
+<td>diámetro exterior del grano</td>
+</tr>
+<tr>
+<td><code>d0</code></td>
+<td>mm</td>
+<td>diámetro inicial del núcleo</td>
+</tr>
+<tr>
+<td><code>L0</code></td>
+<td>mm</td>
+<td>largo de cada segmento</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Con la velocidad de regresión de <code>mision.json</code> y el tiempo de quemado, calcula el alma.</li>
+<li>Relaciona el alma con el diámetro exterior y el del núcleo, y usa la condición de largo neutro.</li>
+<li>Calcula el volumen de un segmento y el número de segmentos. Revisa que el tubo resultante quepa en el fuselaje.</li>
+<li>Variante E3: fija N = 4 y recalcula. Anota qué criterio cambia.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>El alma no depende del material de la carcasa ni del número de segmentos. ¿Por qué? ¿Qué sí depende del número de segmentos?</li>
+<li>Con menos segmentos cada uno es más largo. ¿Qué le pasa al diámetro y al tubo? ¿Sigue sirviendo el tubo comercial de 76.2 mm?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>N</code>, <code>D</code>, <code>d0</code>, <code>L0</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="pasos-f1-a-f3"><div class="paso-cab"><div class="eyebrow">Pasos F1 a F3</div><h2>Geometría del grano Finocyl</h2><div class="aclara"><p><strong>Objetivo:</strong> Diseñar un Finocyl para el tubo de aluminio: elegir núcleo, número y tamaño de aletas, y el largo, con los criterios del ejemplo 3.</p></div><p class="viene"><strong>Viene de:</strong> <code>V_p</code> (paso 7), <code>t_b</code> (paso 5).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_F.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="ejemplo_3.html#paso-f1">Pasos F1 a F3 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_F.ipynb">Abrir paso_F.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D</code></td>
+<td>mm</td>
+<td>diámetro exterior del grano</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>mm</td>
+<td>largo del grano</td>
+</tr>
+<tr>
+<td><code>t95</code></td>
+<td>s</td>
+<td>tiempo en quemar el 95 % del propelente</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>kg/(m²·s)</td>
+<td>flujo másico máximo por el puerto</td>
+</tr>
+<tr>
+<td><code>variacion_Ab</code></td>
+<td>%</td>
+<td>variación del área de quemado entre 0 y 90 %</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>El diámetro del grano lo fija el tubo de aluminio y el espesor de liner que elijas. Justifica el liner.</li>
+<li>Puedes usar <code>traer_script('finocyl_geom.py')</code> y luego <code>import finocyl_geom</code> para calcular el área de quemado, o escribir tu propio método.</li>
+<li>Haz una búsqueda sobre núcleo, aletas y largo. Criterios: 95 % quemado en el tiempo de diseño ± 5 %, G ≤ 1400 kg/(m²·s) y la menor variación de área.</li>
+<li>Grafica el área de quemado contra el espesor quemado para tu elección.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>¿Por qué las aletas hacen el empuje más neutro? ¿Qué pasa con el flujo másico en el puerto si agregas aletas?</li>
+<li>Con aluminio el liner puede ser más fino. ¿Lo aprovechas para un grano más grande o para más margen térmico? Justifica con números.</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>D</code>, <code>L</code>, <code>t95</code>, <code>G</code>, <code>variacion_Ab</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><article class="paso" id="paso-12"><div class="paso-cab"><div class="eyebrow">Paso 12</div><h2>Dimensiones del tubo del motor</h2><div class="aclara"><p><strong>Objetivo:</strong> Calcular el diámetro interior y el largo del tubo con el grano, la holgura y el liner, y elegir un tubo comercial.</p></div><p class="viene"><strong>Viene de:</strong> <code>D</code> (paso 8_11), <code>L0</code> (paso 8_11), <code>N</code> (paso 8_11).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> tu cuaderno <code>paso_12.ipynb</code> y la sección del paso en tu <code>documento.md</code>.</p></div></div><div class="colcab"><div>Qué tienes que hacer</div><div>Pistas y comprobación</div></div><div class="fila"><div class="res"><h4>1. Lee la teoría</h4>
+<p><a href="ejemplo_1.html#paso-12">Paso 12 en la guía</a>: ecuaciones, términos y suposiciones.</p>
+<h4>2. Abre la plantilla</h4>
+<p><strong><a href="https://colab.research.google.com/github/ATLASX-ROCKETRY/motor-solido/blob/main/ejercicios/plantillas/paso_12.ipynb">Abrir paso_12.ipynb en Colab</a></strong></p>
+<h4>3. Tu cuaderno debe imprimir</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Unidad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D_int_tubo</code></td>
+<td>mm</td>
+<td>diámetro interior del tubo</td>
+</tr>
+<tr>
+<td><code>L_tubo</code></td>
+<td>mm</td>
+<td>largo del tubo</td>
+</tr>
+</tbody>
+</table></div></div><div class="nota"><h4>Por dónde empezar</h4>
+<ol>
+<li>Suma al diámetro del grano la holgura por lado y el liner por lado.</li>
+<li>Suma los largos: segmentos, separaciones, tapa y espacio de la tobera.</li>
+<li>Busca un tubo comercial que cumpla y revisa que quepa en el fuselaje.</li>
+</ol>
+<h4>Para pensar</h4>
+<ul>
+<li>¿Qué decide el espesor del liner: la protección térmica o el espacio que queda entre el grano y el tubo comercial? Justifícalo con tus números.</li>
+<li>Si el tubo comercial que encuentras es 1 mm más ancho por dentro de lo que necesitas, ¿qué opciones tienes y cuál eliges?</li>
+</ul></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>tu cuaderno imprime <code>D_int_tubo</code>, <code>L_tubo</code> y la comprobación automática lo compara con la guía.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>entrega el paso por pull request y sigue con el siguiente.</p></div></div></article><section class="resumen" id="como-se-revisa"><h2>Cómo se revisa</h2><p>La comprobación automática (<code>ejercicios/comprobar.py</code>) ejecuta cada cuaderno de principio a fin y compara lo que imprime con la guía:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Qué significa</th>
+<th>¿Bloquea el pull request?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OK</strong></td>
+<td>Coincide con la guía dentro de la tolerancia</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>REVISAR</strong></td>
+<td>No coincide. Puede ser un error o una suposición tuya distinta: explícala en tu documento</td>
+<td>No: lo conversas con la revisora</td>
+</tr>
+<tr>
+<td><strong>FALTA</strong></td>
+<td>El cuaderno no imprime un resultado obligatorio</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>ERROR</strong></td>
+<td>El cuaderno no se pudo ejecutar de arriba abajo</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>SIN REFERENCIA</strong></td>
+<td>No hay valor de la guía: es un diseño nuevo o la misión cambió</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Coincidir con la guía no es la meta: la meta es <strong>entender por qué</strong> sale ese número. Un REVISAR bien explicado vale más que un OK copiado.</p></section>
+<nav class="vecinos" aria-label="Documentos vecinos"><a class="vecino ant" href="tobera.html"><small>← Anterior</small><b>Tobera</b><span>Pasos 22 a 25</span></a><span></span></nav>
+<footer class="pie"><a href="../index.html">Portada de la guía</a> · <a href="https://github.com/ATLASX-ROCKETRY/motor-solido">Repositorio</a> · <a href="#contenido">Volver arriba ↑</a></footer>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, KEY = 'atlas-tema';
+  try { var g = localStorage.getItem(KEY); if (g) raiz.dataset.theme = g; } catch (e) {}
+  var bt = document.getElementById('tema');
+  if (bt) bt.onclick = function () {
+    var oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.theme = oscuro ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, raiz.dataset.theme); } catch (e) {}
+  };
+  var menus = document.querySelectorAll('.barra details');
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target) || e.target.closest('a')) m.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(function (m) { m.open = false; }); });
+  var enl = Array.prototype.slice.call(document.querySelectorAll('[data-paso]'));
+  var secs = enl.map(function (a) { return document.getElementById(a.dataset.paso); });
+  var val = document.getElementById('paso-actual'), bar = document.getElementById('progreso');
+  function marcar() {
+    var y = window.scrollY + 120, k = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) k = i; });
+    enl.forEach(function (a, i) { a.classList.toggle('activo', i === k); });
+    if (val && enl[k]) val.textContent = enl[k].querySelector('b').textContent;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
+  }
+  addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
+})();
+</script>
+</body>
+</html>

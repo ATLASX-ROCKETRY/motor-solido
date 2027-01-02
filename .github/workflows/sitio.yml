@@ -1,0 +1,26 @@
+# Regenera las páginas HTML cuando algo entra a main, para que nadie tenga que
+# ejecutar Python para publicar. Si no cambia nada, no hace commit.
+name: Regenerar el sitio
+on:
+  push:
+    branches: [main]
+    paths: ["ejemplos/**.md", "ejercicios/**", "scripts/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: sitio, cancel-in-progress: false }
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy markdown
+      - run: python3 scripts/construir_sitio.py
+      - name: Guardar las páginas regeneradas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ejemplos ejercicios/plantillas
+          git diff --cached --quiet || { git commit -m "Regenerar páginas del sitio"; git push; }

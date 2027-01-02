@@ -1,0 +1,248 @@
+{
+  "_descripcion": "Valores de referencia de la guía (misión común y ejemplos) para comprobar los cuadernos. Solo valen si mision.json es igual a 'mision_base'. 'tol' es la diferencia relativa aceptada.",
+  "mision_base": {
+    "M0_kg": 10.0,
+    "H_AP_m": 1000.0,
+    "D_COHETE_m": 0.1,
+    "FW_MIN": 5.0,
+    "CD": 0.5,
+    "F_MEDIO_N": 1600.0,
+    "RHO0_kg_m3": 1.225,
+    "H_ESC_m": 8500.0,
+    "MARGEN": 0.2,
+    "ISP_s": 104.0,
+    "RHO_IDEAL_kg_m3": 1841.0,
+    "FRACCION_DENSIDAD": 0.95,
+    "VIEILLE_tramos": [
+      {
+        "P_min_MPa": 0.101,
+        "P_max_MPa": 0.807,
+        "a": 10.708,
+        "n": 0.625
+      },
+      {
+        "P_min_MPa": 0.807,
+        "P_max_MPa": 1.503,
+        "a": 8.763,
+        "n": -0.314
+      },
+      {
+        "P_min_MPa": 1.503,
+        "P_max_MPa": 3.792,
+        "a": 7.852,
+        "n": -0.013
+      },
+      {
+        "P_min_MPa": 3.792,
+        "P_max_MPa": 7.033,
+        "a": 3.907,
+        "n": 0.535
+      },
+      {
+        "P_min_MPa": 7.033,
+        "P_max_MPa": 10.67,
+        "a": 9.653,
+        "n": 0.064
+      }
+    ],
+    "M_RESTO_kg": 4.95,
+    "G_m_s2": 9.81,
+    "G0_m_s2": 9.80665,
+    "D_FUSELAJE_INT_mm": 97.0
+  },
+  "pasos": {
+    "1": {
+      "W0": [
+        98.1,
+        "N",
+        0.01,
+        "00_mision_comun.md#paso-1"
+      ],
+      "F_reg": [
+        490.5,
+        "N",
+        0.01,
+        "00_mision_comun.md#paso-1"
+      ]
+    },
+    "2": {
+      "v_b": [
+        140.0,
+        "m/s",
+        0.01,
+        "00_mision_comun.md#paso-2"
+      ]
+    },
+    "3": {
+      "I_masa_cte": [
+        1491,
+        "N·s",
+        0.01,
+        "00_mision_comun.md#paso-3"
+      ],
+      "t_b": [
+        0.93,
+        "s",
+        0.02,
+        "00_mision_comun.md#paso-3"
+      ],
+      "I_masa_media": [
+        1376,
+        "N·s",
+        0.02,
+        "00_mision_comun.md#paso-3"
+      ]
+    },
+    "4": {
+      "I_req": [
+        1523,
+        "N·s",
+        0.03,
+        "00_mision_comun.md#paso-4"
+      ],
+      "v_max": [
+        154,
+        "m/s",
+        0.03,
+        "00_mision_comun.md#paso-4"
+      ]
+    },
+    "5": {
+      "I_dis": [
+        1828,
+        "N·s",
+        0.01,
+        "00_mision_comun.md#paso-5"
+      ],
+      "m_p": [
+        1.792,
+        "kg",
+        0.01,
+        "00_mision_comun.md#paso-5"
+      ],
+      "t_b": [
+        1.14,
+        "s",
+        0.01,
+        "00_mision_comun.md#paso-5"
+      ]
+    },
+    "6": {
+      "zeta_min": [
+        0.355,
+        "",
+        0.01,
+        "00_mision_comun.md#paso-6"
+      ],
+      "m_estr_max": [
+        3.26,
+        "kg",
+        0.01,
+        "00_mision_comun.md#paso-6"
+      ]
+    },
+    "7": {
+      "V_p": [
+        1025,
+        "cm³",
+        0.01,
+        "00_mision_comun.md#paso-7"
+      ]
+    }
+  },
+  "variantes": {
+    "E1": {
+      "nombre": "BATES + aluminio 6061-T6",
+      "solucion": "ejemplo_2_bates_al6061.md",
+      "pasos": {
+        "8_11": {
+          "N": [
+            5,
+            "",
+            0.0,
+            "ejemplo_2_bates_al6061.md"
+          ],
+          "D": [
+            67.4,
+            "mm",
+            0.01,
+            "ejemplo_2_bates_al6061.md"
+          ],
+          "d0": [
+            49.6,
+            "mm",
+            0.01,
+            "ejemplo_2_bates_al6061.md"
+          ],
+          "L0": [
+            125.8,
+            "mm",
+            0.01,
+            "ejemplo_2_bates_al6061.md"
+          ]
+        },
+        "12": {
+          "D_int_tubo": [
+            69.9,
+            "mm",
+            0.01,
+            "ejemplo_2_bates_al6061.md"
+          ]
+        }
+      }
+    },
+    "E2": {
+      "nombre": "Finocyl + aluminio 6061-T6",
+      "solucion": null,
+      "pasos": {}
+    },
+    "E3": {
+      "nombre": "BATES de 4 segmentos + acero AISI 304",
+      "solucion": null,
+      "pasos": {}
+    }
+  },
+  "obligatorios": {
+    "1": [
+      "W0",
+      "F_reg"
+    ],
+    "2": [
+      "v_b"
+    ],
+    "3": [
+      "I_masa_cte",
+      "t_b"
+    ],
+    "4": [
+      "I_req"
+    ],
+    "5": [
+      "I_dis",
+      "m_p",
+      "t_b"
+    ],
+    "6": [
+      "zeta_min",
+      "m_estr_max"
+    ],
+    "7": [
+      "V_p"
+    ],
+    "8_11": [
+      "N",
+      "D",
+      "d0",
+      "L0"
+    ],
+    "F": [
+      "D",
+      "L",
+      "t95"
+    ],
+    "12": [
+      "D_int_tubo",
+      "L_tubo"
+    ]
+  }
+}

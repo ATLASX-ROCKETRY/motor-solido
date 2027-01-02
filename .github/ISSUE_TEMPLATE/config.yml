@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Cómo aportar
+    url: https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/CONTRIBUTING.md
+    about: Guía paso a paso para entregar ejercicios y aportes.

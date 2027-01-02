@@ -258,3 +258,10 @@ h3, h4, .res h4, .nota h4 { font-family: var(--font-display); font-weight: 700; 
 .eyebrow, .colcab div, .resultado b.etq, .menu-etq, .vecino small, th { letter-spacing: .12em; font-weight: 600; }
 .valor strong { font-size: 1.45rem; }
 .marca { letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
+
+/* Botón para abrir las plantillas de Colab */
+a[href^="https://colab.research.google.com"] { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: var(--logo-n); color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+a[href^="https://colab.research.google.com"]::before { content: "▶"; font-size: .8em; color: #f9ab00; }
+a[href^="https://colab.research.google.com"]:hover { background: var(--acento); }
+:root[data-theme="dark"] a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); } }

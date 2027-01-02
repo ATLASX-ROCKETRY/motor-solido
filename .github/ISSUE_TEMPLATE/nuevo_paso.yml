@@ -1,0 +1,22 @@
+name: Nuevo paso de diseño
+description: Proponer un paso o una etapa nueva del motor
+title: "Nuevo paso: "
+labels: ["diseño"]
+body:
+  - type: input
+    id: tema
+    attributes: { label: Tema, placeholder: "Ranura y compresión de los O-rings de la tapa" }
+    validations: { required: true }
+  - type: textarea
+    id: pregunta
+    attributes: { label: Pregunta que responde, description: "Como en la guía: ¿qué se quiere saber?" }
+    validations: { required: true }
+  - type: textarea
+    id: viene
+    attributes: { label: Viene de, description: "Qué resultados de pasos anteriores necesita." }
+  - type: textarea
+    id: fuentes
+    attributes: { label: Fuentes, description: "Normas, catálogos o libros que vas a usar (por ejemplo, el manual de O-rings de Parker)." }
+  - type: input
+    id: responsable
+    attributes: { label: Quién lo lidera, placeholder: "@tu-usuario" }

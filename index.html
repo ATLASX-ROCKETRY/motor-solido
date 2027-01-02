@@ -60,7 +60,7 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; text
 .etapa { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-top: 1px solid var(--linea); }
 .etapa:first-child { border-top: 0; }
 .num { display: flex; justify-content: center; padding-top: 18px; position: relative; }
-.num span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .9rem; background: var(--logo-n); color: #fff; z-index: 1; }
+.num span { min-width: 30px; height: 30px; padding: 0 4px; border-radius: 15px !important; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .9rem; background: var(--logo-n); color: #fff; z-index: 1; }
 :root[data-theme="dark"] .num span { background: var(--acento-suave); color: var(--tinta); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .num span { background: var(--acento-suave); color: var(--tinta); } }
 .num::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--linea); }
@@ -156,6 +156,32 @@ footer .lema { font-family: var(--font-display); font-weight: 700; letter-spacin
       </div></li>
     </ol>
     <p class="sub" style="margin-top:10px;font-size:.85rem">* Margen frente a los 10 kg con la tobera de grafito y aluminio (paso 25).</p>
+  </section>
+
+  <section aria-labelledby="ej">
+    <h2 id="ej">Ejercicios: diseña tu propio motor</h2>
+    <p class="sub">Para aprender diseñando. Cada estudiante rehace la cadena desde el paso 1 en un cuaderno de Colab, diseña una variante y la entrega por pull request: cada paso queda como commit a su nombre.</p>
+    <ol class="ruta">
+      <li class="etapa"><div class="num"><span>E1</span></div><div class="docs">
+        <a class="fila" href="ejemplos/ejercicios.html#elige-tu-motor"><span class="tit">BATES + aluminio 6061-T6</span>
+          <span class="des">Con solución en la guía (ejemplo 2), para comparar al terminar.</span>
+          <span class="cifra"><b>Guiado</b><small>con solución</small></span></a>
+      </div></li>
+      <li class="etapa"><div class="num"><span>E2</span></div><div class="docs">
+        <a class="fila" href="ejemplos/ejercicios.html#elige-tu-motor"><span class="tit">Finocyl + aluminio 6061-T6</span>
+          <span class="des">Diseño nuevo: el resultado puede entrar a la guía.</span>
+          <span class="cifra"><b>Abierto</b><small>sin solución</small></span></a>
+      </div></li>
+      <li class="etapa"><div class="num"><span>E3</span></div><div class="docs">
+        <a class="fila" href="ejemplos/ejercicios.html#elige-tu-motor"><span class="tit">BATES de 4 segmentos + acero 304</span>
+          <span class="des">¿Qué cambia con un segmento menos? ¿Sigue sirviendo el tubo comercial?</span>
+          <span class="cifra"><b>Abierto</b><small>sin solución</small></span></a>
+      </div></li>
+    </ol>
+    <div class="cta" style="margin-top:14px">
+      <a class="btn pri" href="ejemplos/ejercicios.html">Ver los ejercicios →</a>
+      <a class="btn" href="https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/CONTRIBUTING.md">Cómo aportar</a>
+    </div>
   </section>
 
   <section aria-labelledby="rec">

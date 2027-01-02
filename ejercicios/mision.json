@@ -1,0 +1,51 @@
+{
+  "_descripcion": "Requisitos y supuestos de la misión común. Los cuadernos de los ejercicios leen este archivo; no copies los números a mano. Si el equipo cambia un requisito (por ejemplo la masa), se cambia aquí con un pull request.",
+  "M0_kg": 10.0,
+  "H_AP_m": 1000.0,
+  "D_COHETE_m": 0.1,
+  "FW_MIN": 5.0,
+  "CD": 0.5,
+  "F_MEDIO_N": 1600.0,
+  "RHO0_kg_m3": 1.225,
+  "H_ESC_m": 8500.0,
+  "MARGEN": 0.2,
+  "ISP_s": 104.0,
+  "RHO_IDEAL_kg_m3": 1841.0,
+  "FRACCION_DENSIDAD": 0.95,
+  "VIEILLE_tramos": [
+    {
+      "P_min_MPa": 0.101,
+      "P_max_MPa": 0.807,
+      "a": 10.708,
+      "n": 0.625
+    },
+    {
+      "P_min_MPa": 0.807,
+      "P_max_MPa": 1.503,
+      "a": 8.763,
+      "n": -0.314
+    },
+    {
+      "P_min_MPa": 1.503,
+      "P_max_MPa": 3.792,
+      "a": 7.852,
+      "n": -0.013
+    },
+    {
+      "P_min_MPa": 3.792,
+      "P_max_MPa": 7.033,
+      "a": 3.907,
+      "n": 0.535
+    },
+    {
+      "P_min_MPa": 7.033,
+      "P_max_MPa": 10.67,
+      "a": 9.653,
+      "n": 0.064
+    }
+  ],
+  "M_RESTO_kg": 4.95,
+  "G_m_s2": 9.81,
+  "G0_m_s2": 9.80665,
+  "D_FUSELAJE_INT_mm": 97.0
+}

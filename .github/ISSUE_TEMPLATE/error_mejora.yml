@@ -1,0 +1,11 @@
+name: Error o mejora
+description: Algo de la página o de los scripts que no funciona o se puede mejorar
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: que
+    attributes: { label: Qué pasa, description: "Dónde lo viste y qué esperabas." }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Idea para mejorarlo }

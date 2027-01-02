@@ -1,0 +1,32 @@
+# Comprueba los ejercicios de cada pull request: ejecuta los cuadernos de las
+# carpetas que cambiaron y publica la tabla de resultados en el resumen.
+name: Comprobar ejercicios
+on:
+  pull_request:
+    paths: ["ejercicios/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy matplotlib markdown
+      - name: Carpetas de entrega que cambiaron
+        id: cambios
+        run: |
+          if [ -n "${{ github.base_ref }}" ]; then
+            lista=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- ejercicios/entregas | cut -d/ -f3 | sort -u | tr '\n' ' ')
+          fi
+          echo "lista=${lista}" >> "$GITHUB_OUTPUT"
+      - name: Ejecutar y comparar con la guía
+        run: python3 ejercicios/comprobar.py ${{ steps.cambios.outputs.lista }}
+      - name: Revisar que el documento se convierte a página
+        run: |
+          for d in ejercicios/entregas/*/documento.md; do
+            [ -f "$d" ] && python3 scripts/md_a_html.py "$d" "/tmp/$(basename $(dirname $d)).html"
+          done

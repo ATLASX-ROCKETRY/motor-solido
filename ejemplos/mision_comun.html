@@ -273,6 +273,13 @@ h3, h4, .res h4, .nota h4 { font-family: var(--font-display); font-weight: 700; 
 .eyebrow, .colcab div, .resultado b.etq, .menu-etq, .vecino small, th { letter-spacing: .12em; font-weight: 600; }
 .valor strong { font-size: 1.45rem; }
 .marca { letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
+
+/* Botón para abrir las plantillas de Colab */
+a[href^="https://colab.research.google.com"] { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: var(--logo-n); color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+a[href^="https://colab.research.google.com"]::before { content: "▶"; font-size: .8em; color: #f9ab00; }
+a[href^="https://colab.research.google.com"]:hover { background: var(--acento); }
+:root[data-theme="dark"] a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); } }
 </style>
 </head>
 <body>
@@ -282,7 +289,7 @@ h3, h4, .res h4, .nota h4 { font-family: var(--font-display); font-weight: 700; 
     <a class="marca" href="../index.html" title="Volver a la portada"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="logo-r" d="M5 85c2 7 15 8 31-1C54 74 70 56 83 35l-2.2-1.4C68 53 52 70 34 80 20 88 9 88 5 85z"/><g class="logo-r" transform="translate(86 24) rotate(-52)"><path d="M-9 -3.2h11c4 0 8 1.6 10 3.2-2 1.6-6 3.2-10 3.2h-11z"/><path d="M-9 -3.2l-4 -5h5l5 5z M-9 3.2l-4 5h5l5-5z"/></g><path class="logo-n" d="M7 85C16 58 38 22 55 17c9-3 14 5 17 15l14 54H70L59 41c-2-8-4-11-8-9C38 39 20 66 12 86z"/></svg> Atlas <span class="x">X</span> <span class="marca-sub">· Motor KNSB</span></a>
     <details class="menu" id="menu-docs">
       <summary aria-label="Cambiar de documento"><span class="menu-etq">Documento</span> <span class="menu-val">Misión común</span></summary>
-      <ol class="lista"><li><a href="mision_comun.html" aria-current="page"><b>Misión común</b><span>Pasos 1 a 7</span></a></li><li><a href="ejemplo_1.html"><b>Ejemplo 1</b><span>BATES · acero 304</span></a></li><li><a href="ejemplo_2.html"><b>Ejemplo 2</b><span>BATES · aluminio 6061</span></a></li><li><a href="ejemplo_3.html"><b>Ejemplo 3</b><span>Finocyl · acero 304</span></a></li><li><a href="modelo_camara.html"><b>Modelo de cámara</b><span>Pasos 13 a 16</span></a></li><li><a href="carcasa.html"><b>Carcasa</b><span>Pasos 17 a 21</span></a></li><li><a href="tobera.html"><b>Tobera</b><span>Pasos 22 a 25</span></a></li></ol>
+      <ol class="lista"><li><a href="mision_comun.html" aria-current="page"><b>Misión común</b><span>Pasos 1 a 7</span></a></li><li><a href="ejemplo_1.html"><b>Ejemplo 1</b><span>BATES · acero 304</span></a></li><li><a href="ejemplo_2.html"><b>Ejemplo 2</b><span>BATES · aluminio 6061</span></a></li><li><a href="ejemplo_3.html"><b>Ejemplo 3</b><span>Finocyl · acero 304</span></a></li><li><a href="modelo_camara.html"><b>Modelo de cámara</b><span>Pasos 13 a 16</span></a></li><li><a href="carcasa.html"><b>Carcasa</b><span>Pasos 17 a 21</span></a></li><li><a href="tobera.html"><b>Tobera</b><span>Pasos 22 a 25</span></a></li><li><a href="ejercicios.html"><b>Ejercicios</b><span>Diseña tu propio motor</span></a></li></ol>
     </details>
     <details class="menu" id="menu-pasos">
       <summary aria-label="Ir a un paso"><span class="menu-etq">Estás en</span> <span class="menu-val" id="paso-actual">Paso 1</span></summary>

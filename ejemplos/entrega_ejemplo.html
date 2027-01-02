@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejercicio E1 · Atlas X</title>
+<link rel="icon" href="../assets/logo_atlasx.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>try{var t=localStorage.getItem('atlas-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
+html, body { margin: 0; }
+/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Suposición y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+
+/* ---- Navegación (barra fija, índice de pasos, progreso, vecinos) ---- */
+body { padding: 0; }
+.doc { max-width: calc(1180px + 2 * max(16px, env(safe-area-inset-left, 0px))); padding: 32px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+.doc:focus { outline: none; }
+.paso, .resumen, .leyenda { scroll-margin-top: 76px; }
+.saltar { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--acento); color: var(--hoja); border-radius: 6px; }
+.saltar:focus { left: 12px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--hoja) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--linea); }
+.barra-in { max-width: 1180px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.marca { font-family: var(--font-display); font-weight: 700; color: var(--tinta); text-decoration: none; white-space: nowrap; margin-right: auto; display: flex; align-items: center; gap: 6px; }
+.marca .logo { color: var(--acento); }
+.marca-sub { color: var(--tenue); font-weight: 500; }
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; line-height: 1.15; padding: 6px 30px 6px 12px; border: 1px solid var(--linea); border-radius: 8px; background: var(--hoja); min-width: 0; position: relative; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--tenue); border-bottom: 2px solid var(--tenue); transform: translateY(-70%) rotate(45deg); transition: transform .15s; }
+.menu[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.menu summary:hover, .menu[open] summary { border-color: var(--acento); }
+.menu-etq { font-family: var(--font-dato); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.menu-val { font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch; }
+.lista { position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; width: min(360px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow-y: auto; background: var(--hoja); border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 12px 32px rgba(15, 23, 36, .18); }
+.lista a { display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-radius: 6px; color: var(--tinta); text-decoration: none; border-left: 3px solid transparent; }
+.lista a b { font-size: .86rem; font-weight: 600; }
+.lista a span { font-size: .8rem; color: var(--tenue); }
+.lista a:hover { background: var(--papel); }
+.lista a.activo, .lista a[aria-current="page"] { background: var(--acento-suave); border-left-color: var(--acento); }
+.lista a.activo b, .lista a[aria-current="page"] b { color: var(--acento); }
+.tema { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.tema:hover { border-color: var(--acento); color: var(--acento); }
+.progreso { height: 3px; background: transparent; }
+.progreso i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .1s linear; }
+
+.vecinos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.vecino { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); color: var(--tinta); text-decoration: none; transition: border-color .15s, transform .15s; }
+.vecino:hover { border-color: var(--acento); transform: translateY(-2px); }
+.vecino.sig { text-align: right; grid-column: 2; }
+.vecino small { font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); }
+.vecino b { font-family: var(--font-display); font-size: 1.15rem; }
+.vecino span { color: var(--tenue); font-size: .9rem; }
+.pie { text-align: center; color: var(--tenue); font-size: .88rem; padding-top: 8px; }
+.pie a { color: var(--tenue); }
+.pie a:hover { color: var(--acento); }
+
+@media (max-width: 780px) {
+  .marca-sub, #menu-docs .menu-etq { display: none; }
+  #menu-docs .menu-val { max-width: 11ch; }
+  #menu-pasos .menu-val { max-width: 12ch; }
+  .barra-in { gap: 6px; }
+  .menu summary { padding-right: 26px; }
+  .lista { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .vecinos { grid-template-columns: 1fr; }
+  .vecino.sig { grid-column: 1; }
+}
+@media (max-width: 420px) { .marca { font-size: 0; gap: 0; } .marca .logo { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .vecino, .progreso i, .menu summary::after { transition: none; } }
+@media print { .barra, .vecinos, .pie, .saltar { display: none; } }
+
+/* ---- Identidad Atlas X: azul noche, rojo de la trayectoria, amarillo de la franja ---- */
+:root {
+  --papel: #f4f6fb; --hoja: #ffffff; --tinta: #0b1233; --tenue: #4f5878; --linea: #dde2ee;
+  --acento: #1d3f96; --acento-suave: #e9eefa; --marca: #c4221f; --marca-suave: #fbeceb;
+  --nota: #fff8e1; --nota-borde: #e3b505; --nota-tinta: #5f4a00; --ok: #1f7a4a;
+  --logo-n: #060d33; --logo-r: #c4221f;
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+    --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --marca-suave: #2a1220;
+    --nota: #141c3a; --nota-borde: #d4aa00; --nota-tinta: #f1d66a; --ok: #6fcf97; --logo-n: #e8ecf8; --logo-r: #ff5a52;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+  --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --marca-suave: #2a1220;
+  --nota: #141c3a; --nota-borde: #d4aa00; --nota-tinta: #f1d66a; --ok: #6fcf97; --logo-n: #e8ecf8; --logo-r: #ff5a52;
+}
+h1, h2 { font-weight: 800; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; }
+.marca { font-family: var(--font-display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; }
+.marca .x { color: var(--marca); }
+.marca-sub { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: .9rem; }
+.marca svg { width: 30px; height: 30px; flex: none; }
+.logo-n { fill: var(--logo-n); } .logo-r { fill: var(--logo-r); }
+.progreso i { background: var(--marca); }
+.intro .eyebrow, .paso-cab .eyebrow { color: var(--marca); }
+.resultado { border-top-color: var(--marca); }
+@media (max-width: 420px) { .marca { font-size: 0; } .marca svg { width: 28px; height: 28px; } }
+
+/* ---- Tipografía B: Barlow Condensed (títulos) + Barlow (texto) + Barlow Semi Condensed (etiquetas y datos) ---- */
+:root {
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-texto: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+body { font-size: 17px; font-variant-numeric: tabular-nums; }
+h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+h1 { font-size: 2.6rem; } h2 { font-size: 1.95rem; }
+h3, h4, .res h4, .nota h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }
+.eyebrow, .colcab div, .resultado b.etq, .menu-etq, .vecino small, th { letter-spacing: .12em; font-weight: 600; }
+.valor strong { font-size: 1.45rem; }
+.marca { letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
+
+/* Botón para abrir las plantillas de Colab */
+a[href^="https://colab.research.google.com"] { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: var(--logo-n); color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+a[href^="https://colab.research.google.com"]::before { content: "▶"; font-size: .8em; color: #f9ab00; }
+a[href^="https://colab.research.google.com"]:hover { background: var(--acento); }
+:root[data-theme="dark"] a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a[href^="https://colab.research.google.com"] { background: var(--acento-suave); border: 1px solid var(--acento); } }
+@media (max-width: 780px) { .nota::before { content: "Suposición y análisis"; } }</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra" role="banner">
+  <div class="barra-in">
+    <a class="marca" href="../index.html" title="Volver a la portada"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="logo-r" d="M5 85c2 7 15 8 31-1C54 74 70 56 83 35l-2.2-1.4C68 53 52 70 34 80 20 88 9 88 5 85z"/><g class="logo-r" transform="translate(86 24) rotate(-52)"><path d="M-9 -3.2h11c4 0 8 1.6 10 3.2-2 1.6-6 3.2-10 3.2h-11z"/><path d="M-9 -3.2l-4 -5h5l5 5z M-9 3.2l-4 5h5l5-5z"/></g><path class="logo-n" d="M7 85C16 58 38 22 55 17c9-3 14 5 17 15l14 54H70L59 41c-2-8-4-11-8-9C38 39 20 66 12 86z"/></svg> Atlas <span class="x">X</span> <span class="marca-sub">· Motor KNSB</span></a>
+    <details class="menu" id="menu-docs">
+      <summary aria-label="Cambiar de documento"><span class="menu-etq">Documento</span> <span class="menu-val">Ejercicio E1</span></summary>
+      <ol class="lista"><li><a href="mision_comun.html"><b>Misión común</b><span>Pasos 1 a 7</span></a></li><li><a href="ejemplo_1.html"><b>Ejemplo 1</b><span>BATES · acero 304</span></a></li><li><a href="ejemplo_2.html"><b>Ejemplo 2</b><span>BATES · aluminio 6061</span></a></li><li><a href="ejemplo_3.html"><b>Ejemplo 3</b><span>Finocyl · acero 304</span></a></li><li><a href="modelo_camara.html"><b>Modelo de cámara</b><span>Pasos 13 a 16</span></a></li><li><a href="carcasa.html"><b>Carcasa</b><span>Pasos 17 a 21</span></a></li><li><a href="tobera.html"><b>Tobera</b><span>Pasos 22 a 25</span></a></li><li><a href="ejercicios.html"><b>Ejercicios</b><span>Diseña tu propio motor</span></a></li></ol>
+    </details>
+    <details class="menu" id="menu-pasos">
+      <summary aria-label="Ir a un paso"><span class="menu-etq">Estás en</span> <span class="menu-val" id="paso-actual">Paso 1</span></summary>
+      <ol class="lista"><li><a href="#paso-1" data-paso="paso-1"><b>Paso 1</b><span>Requisitos de la misión</span></a></li></ol>
+    </details>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.7 15.3a.6.6 0 0 0-.7-.8z"/></svg></button>
+  </div>
+  <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
+</header>
+<main class="doc" id="contenido" tabindex="-1">
+<header class="intro">
+  <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
+  <h1>Ejercicio E1 — Ejemplo resuelto del formato de entrega</h1>
+  <p>Esta carpeta muestra <strong>cómo se ve una entrega</strong>. Solo resuelve el paso 1, que es el más corto, para que sirva de modelo. Tu entrega va en <code>ejercicios/entregas/tu-usuario/</code>, con los mismos archivos: <code>variante.txt</code>, un cuaderno <code>paso_N.ipynb</code> por paso y este <code>documento.md</code>.</p>
+</header>
+<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div><div class="l-nota"><b>Suposición y análisis</b><span>qué se supone, por qué se acepta y cuánto cambia el resultado si no se cumple.</span></div></section><nav class="flujo" aria-label="Secuencia"><a href="#paso-1">Paso 1 (requisitos)</a></nav><article class="paso" id="paso-1"><div class="paso-cab"><div class="eyebrow">Paso 1</div><h2>Requisitos de la misión</h2><p class="pregunta"><strong>Pregunta:</strong> ¿cuánto pesa el cohete al despegar y cuánto empuje mínimo exige LASC?</p><p class="viene"><strong>Viene de:</strong> <code>ejercicios/mision.json</code> (masa máxima de 10 kg y relación empuje/peso de 5 a 1).</p><div class="aclara"><p><strong>Qué se obtiene:</strong> el peso inicial y el empuje mínimo reglamentario. Cálculo: <code>paso_1.ipynb</code>.</p></div></div><div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div><div class="fila"><div class="res"><h4>1. Peso inicial</h4>
+<p>$$W_0 = m_0\,g = 10 \times 9.81 = 98.1\ \text{N}$$</p>
+<ul>
+<li>$m_0$: masa máxima al despegue, con motor cargado y carga útil.</li>
+<li>$g$: aceleración de la gravedad, 9.81 m/s².</li>
+</ul>
+<h4>2. Empuje mínimo</h4>
+<p>$$F_{reg} \ge (F/W)_{min}\,W_0 = 5 \times 98.1 = 490.5\ \text{N}$$</p></div><div class="nota"><h4>S1.1 · Masa máxima en el despegue</h4>
+<p><strong>Qué se supone.</strong> El cohete despega con la masa máxima permitida, 10 kg.</p>
+<p><strong>Por qué se acepta.</strong> Es el caso más exigente: con menos masa, el mismo empuje da una relación mayor.</p>
+<p><strong>Para pensar.</strong> Si el empuje medio cumple 5 a 1 pero el inicial no, el cohete acelera poco en los primeros metros del riel y sale más lento, con menos estabilidad aerodinámica. Por eso el reglamento toma el mayor de los dos.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>$W_0$ = <strong>98.1 N</strong> y empuje mínimo de <strong>490.5 N</strong>.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>el paso 2 calcula la velocidad necesaria al apagarse el motor.</p></div></div></article>
+<nav class="vecinos" aria-label="Documentos vecinos"><span></span><span></span></nav>
+<footer class="pie"><a href="../index.html">Portada de la guía</a> · <a href="https://github.com/ATLASX-ROCKETRY/motor-solido">Repositorio</a> · <a href="#contenido">Volver arriba ↑</a></footer>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement, KEY = 'atlas-tema';
+  try { var g = localStorage.getItem(KEY); if (g) raiz.dataset.theme = g; } catch (e) {}
+  var bt = document.getElementById('tema');
+  if (bt) bt.onclick = function () {
+    var oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.theme = oscuro ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, raiz.dataset.theme); } catch (e) {}
+  };
+  var menus = document.querySelectorAll('.barra details');
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target) || e.target.closest('a')) m.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(function (m) { m.open = false; }); });
+  var enl = Array.prototype.slice.call(document.querySelectorAll('[data-paso]'));
+  var secs = enl.map(function (a) { return document.getElementById(a.dataset.paso); });
+  var val = document.getElementById('paso-actual'), bar = document.getElementById('progreso');
+  function marcar() {
+    var y = window.scrollY + 120, k = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) k = i; });
+    enl.forEach(function (a, i) { a.classList.toggle('activo', i === k); });
+    if (val && enl[k]) val.textContent = enl[k].querySelector('b').textContent;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
+  }
+  addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
+})();
+</script>
+</body>
+</html>

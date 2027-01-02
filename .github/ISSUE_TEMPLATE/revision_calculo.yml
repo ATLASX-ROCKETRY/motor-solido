@@ -1,0 +1,22 @@
+name: Revisión de cálculo
+description: Rehíce un cálculo de la guía y encontré algo que revisar
+title: "Revisión: paso "
+labels: ["revisión"]
+body:
+  - type: input
+    id: paso
+    attributes: { label: Documento y paso, placeholder: "Carcasa, paso 18" }
+    validations: { required: true }
+  - type: textarea
+    id: que
+    attributes: { label: Qué encontré, description: "El número de la guía, el tuyo y la diferencia." }
+    validations: { required: true }
+  - type: textarea
+    id: como
+    attributes: { label: Cómo lo calculé, description: "Ecuación, datos y, si lo tienes, el enlace a tu cuaderno." }
+    validations: { required: true }
+  - type: dropdown
+    id: efecto
+    attributes:
+      label: ¿Cambia alguna decisión del diseño?
+      options: ["No lo sé", "No, es un detalle de redacción o redondeo", "Sí, cambia un resultado que usan otros pasos"]

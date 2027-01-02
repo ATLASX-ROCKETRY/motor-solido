@@ -50,7 +50,13 @@ python3 scripts/carcasa.py                  # carcasa (pasos 17 a 21)
 python3 scripts/tobera.py                   # tobera (pasos 22 a 25)
 ```
 
-Para regenerar la página HTML después de editar el `.md` (requiere `pip install markdown`):
+Para regenerar **todo el sitio** de una vez (requiere `pip install markdown`):
+
+```bash
+python3 scripts/construir_sitio.py
+```
+
+No hace falta hacerlo a mano: al entrar un cambio a `main`, la automatización de GitHub (`.github/workflows/sitio.yml`) lo ejecuta. Para regenerar una sola página:
 
 ```bash
 python3 scripts/md_a_html.py ejemplos/00_mision_comun.md ejemplos/mision_comun.html ejemplos/mision_comun_animacion.html
@@ -61,6 +67,10 @@ python3 scripts/md_a_html.py ejemplos/04_modelo_camara.md ejemplos/modelo_camara
 python3 scripts/md_a_html.py ejemplos/05_carcasa.md ejemplos/carcasa.html
 python3 scripts/md_a_html.py ejemplos/06_tobera.md ejemplos/tobera.html
 ```
+
+## Aportar
+
+El equipo aporta con **ejercicios**: cada estudiante rehace la cadena de diseño desde el paso 1 en Google Colab, diseña una variante del motor y la entrega por pull request. La comprobación automática (`ejercicios/comprobar.py`) ejecuta los cuadernos y compara los resultados con la guía. Todo está explicado en [CONTRIBUTING.md](CONTRIBUTING.md) y en la [página de ejercicios](https://atlasx-rocketry.github.io/motor-solido/ejemplos/ejercicios.html).
 
 ## Resumen de resultados
 
@@ -95,6 +105,7 @@ El resto del cohete tiene asignados **4.95 kg**, con la carga útil mínima de L
 - [x] Tobera (pasos 22 a 25)
 - [x] Modelo 3D: script de Fusion 360 y archivos STEP (`fusion/`)
 - [x] Video de medidas (`video/medidas_motor.mp4`, 76 s) y su animación interactiva (`video/medidas_motor.html`)
+- [x] Ejercicios para el equipo: plantillas de Colab, comprobación automática y guía [Cómo aportar](CONTRIBUTING.md)
 - [ ] Prueba hidrostática y prueba estática
 
 ## Seguridad
