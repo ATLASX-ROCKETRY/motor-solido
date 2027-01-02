@@ -7,7 +7,7 @@
 <link rel="icon" href="../assets/logo_atlasx.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <script>
 window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
 </script>
@@ -259,6 +259,20 @@ h1 { font-size: 2.1rem; }
 .intro .eyebrow, .paso-cab .eyebrow { color: var(--marca); }
 .resultado { border-top-color: var(--marca); }
 @media (max-width: 420px) { .marca { font-size: 0; } .marca svg { width: 28px; height: 28px; } }
+
+/* ---- Tipografía B: Barlow Condensed (títulos) + Barlow (texto) + Barlow Semi Condensed (etiquetas y datos) ---- */
+:root {
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-texto: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+body { font-size: 17px; font-variant-numeric: tabular-nums; }
+h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+h1 { font-size: 2.6rem; } h2 { font-size: 1.95rem; }
+h3, h4, .res h4, .nota h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }
+.eyebrow, .colcab div, .resultado b.etq, .menu-etq, .vecino small, th { letter-spacing: .12em; font-weight: 600; }
+.valor strong { font-size: 1.45rem; }
+.marca { letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
 </style>
 </head>
 <body>

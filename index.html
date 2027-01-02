@@ -7,15 +7,15 @@
 <link rel="icon" href="assets/logo_atlasx.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <script>try{var t=localStorage.getItem('atlas-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root {
   --papel: #f4f6fb; --hoja: #ffffff; --tinta: #0b1233; --tenue: #4f5878; --linea: #dde2ee;
   --acento: #1d3f96; --acento-suave: #e9eefa; --marca: #c4221f; --logo-n: #060d33; --logo-r: #c4221f; --ok: #1f7a4a;
-  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
-  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-dato: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-texto: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
@@ -25,7 +25,7 @@
   --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --logo-n: #e8ecf8; --logo-r: #ff5a52; --ok: #6fcf97; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--papel); color: var(--tinta); font: 16px/1.6 var(--font-texto); }
+body { background: var(--papel); color: var(--tinta); font: 17px/1.6 var(--font-texto); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .logo-n { fill: var(--logo-n); } .logo-r { fill: var(--logo-r); }
@@ -42,7 +42,7 @@ main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; display: flex;
 .franja { height: 4px; width: 96px; border-radius: 2px; background: linear-gradient(90deg, #fcd116 0 50%, #003893 50% 75%, #ce1126 75%); }
 .hero { display: flex; flex-direction: column; gap: 16px; }
 .eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--marca); }
-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+h1 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(2.2rem, 5.5vw, 3.4rem); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
 .lead { margin: 0; color: var(--tenue); font-size: 1.1rem; max-width: 62ch; }
 .mision { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .mision li { padding: 6px 12px; border: 1px solid var(--linea); border-radius: 999px; background: var(--hoja); font-size: .9rem; }
@@ -54,7 +54,7 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.pri { background: var(--marca); border-color: var(--marca); } }
 .btn:hover { border-color: var(--acento); }
 
-h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; margin: 0 0 4px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 4px; }
 .sub { margin: 0 0 16px; color: var(--tenue); }
 .ruta { list-style: none; margin: 0; padding: 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--hoja); overflow: hidden; }
 .etapa { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-top: 1px solid var(--linea); }
@@ -69,17 +69,17 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; mar
 .fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 20px 14px 0; text-decoration: none; }
 .fila + .fila { border-top: 1px dashed var(--linea); }
 a.fila:hover .tit { color: var(--acento); }
-.tit { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+.tit { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: .01em; }
 .pasos { font-family: var(--font-dato); font-size: .75rem; color: var(--tenue); margin-left: 8px; font-weight: 400; }
 .des { grid-column: 1; color: var(--tenue); font-size: .92rem; }
 .cifra { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
-.cifra b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.cifra b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
 .cifra small { color: var(--tenue); font-size: .78rem; }
 .cifra b.pos { color: var(--ok, #1f7a4a); }
 .recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .rec { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); text-decoration: none; }
 .rec:hover { border-color: var(--acento); }
-.rec b { font-family: var(--font-display); font-weight: 700; }
+.rec b { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .03em; }
 .rec span { color: var(--tenue); font-size: .9rem; }
 footer { text-align: center; color: var(--tenue); font-size: .88rem; padding: 0 20px 40px; }
 footer .lema { font-family: var(--font-display); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: .72rem; color: var(--marca); display: block; margin-bottom: 4px; }
