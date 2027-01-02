@@ -44,6 +44,7 @@ PAGINAS = {   # documento .md -> página publicada
     "04_modelo_camara.md": "modelo_camara.html",
     "05_carcasa.md": "carcasa.html",
     "06_tobera.md": "tobera.html",
+    "ejercicios.md": "ejercicios.html",
 }
 REPO = "https://github.com/ATLASX-ROCKETRY/motor-solido/blob/main/"
 
@@ -63,6 +64,11 @@ def md2h(t):
     return re.sub(r'href="([^"]+)"', enlace, h)
 
 # --- separar secciones ---
+COL_IZQ, COL_DER = "Resolución", "Suposición y análisis"
+mc = re.search(r"^\*\*Columnas:\*\*\s*(.+?)\s*\|\s*(.+?)\s*$", md, flags=re.M)
+if mc:
+    COL_IZQ, COL_DER = mc.group(1), mc.group(2)
+    md = md[:mc.start()] + md[mc.end():]
 partes = re.split(r"^## ", md, flags=re.M)
 cabecera, secciones = partes[0], partes[1:]
 
@@ -98,8 +104,14 @@ for sec in secciones:
     ident = slug(titulo.split("—")[0])
 
     if titulo.startswith("Cómo leer"):
-        out.append('<section class="leyenda" aria-label="Cómo leer"><div><b>Resolución</b><span>Qué se calcula, con qué ecuación, qué significa cada término y el resultado.</span></div>'
-                   '<div class="l-nota"><b>Suposición y análisis</b><span>Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso.</span></div></section>')
+        d_izq = "Qué se calcula, con qué ecuación, qué significa cada término y el resultado."
+        d_der = "Cada simplificación o dato supuesto, por qué se acepta y cuánto cambia el resultado si no se cumple. Solo usa lo calculado hasta ese paso."
+        if mc:
+            bal = re.findall(r"^- \*\*.+?\*\*[^:]*:\s*(.+)$", cuerpo, flags=re.M)
+            if len(bal) >= 2:
+                d_izq, d_der = restaurar(bal[0]), restaurar(bal[1])
+        out.append(f'<section class="leyenda" aria-label="Cómo leer"><div><b>{COL_IZQ}</b><span>{d_izq}</span></div>'
+                   f'<div class="l-nota"><b>{COL_DER}</b><span>{d_der}</span></div></section>')
         seq = re.search(r"\*\*Secuencia:\*\*(.*)", cuerpo).group(1)
         chips = "".join(f'<a href="#{slug(c.split("(")[0])}">{html.escape(c.strip())}</a><i>→</i>' for c in seq.split("→"))
         out.append(f'<nav class="flujo" aria-label="Secuencia">{chips[:-8]}</nav>')
@@ -135,7 +147,7 @@ for sec in secciones:
     num = eyebrow.split()[-1] if m else "P"
     indice.append((ident, eyebrow, h2))
     out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>'
-               f'<div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div>{"".join(filas)}{resultado(despues)}</article>')
+               f'<div class="colcab"><div>{COL_IZQ}</div><div>{COL_DER}</div></div>{"".join(filas)}{resultado(despues)}</article>')
 
 # --- cabecera del documento ---
 cab_lineas = cabecera.strip().splitlines()
@@ -143,7 +155,7 @@ titulo_doc = cab_lineas[0].lstrip("# ").strip()
 nombre_tab = titulo_doc.split("—")[0].strip() + " · Atlas X"
 intro_md = "\n".join(l for l in cab_lineas[1:] if not l.startswith("Ecuaciones:") and not l.startswith("**Versión web"))
 
-extra_css = ""
+extra_css = "" if not mc else f'@media (max-width: 780px) {{ .nota::before {{ content: "{COL_DER}"; }} }}'
 
 # --- navegación entre documentos (orden de lectura de la guía) ---
 DOCS = [
@@ -154,6 +166,7 @@ DOCS = [
     ("modelo_camara.html", "Modelo de cámara", "Pasos 13 a 16"),
     ("carcasa.html", "Carcasa", "Pasos 17 a 21"),
     ("tobera.html", "Tobera", "Pasos 22 a 25"),
+    ("ejercicios.html", "Ejercicios", "Diseña tu propio motor"),
 ]
 actual = os.path.basename(salida)
 pos = next((i for i, d in enumerate(DOCS) if d[0] == actual), None)
