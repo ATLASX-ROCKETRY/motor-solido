@@ -2,79 +2,177 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas X · Propulsión</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motor sólido KNSB · Atlas X</title>
+<link rel="icon" href="assets/logo_atlasx.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap">
+<script>try{var t=localStorage.getItem('atlas-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root { --bg: #f7f8fa; --hoja: #fff; --tinta: #1b2330; --tenue: #5b6575; --linea: #dde2ea; --acento: #1f4f9a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340; --acento: #8db4f2; color-scheme: dark; } }
+:root {
+  --papel: #f4f6fb; --hoja: #ffffff; --tinta: #0b1233; --tenue: #4f5878; --linea: #dde2ee;
+  --acento: #1d3f96; --acento-suave: #e9eefa; --marca: #c4221f; --logo-n: #060d33; --logo-r: #c4221f; --ok: #1f7a4a;
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-dato: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+    --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --logo-n: #e8ecf8; --logo-r: #ff5a52; --ok: #6fcf97; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+  --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --logo-n: #e8ecf8; --logo-r: #ff5a52; --ok: #6fcf97; color-scheme: dark; }
+* { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--tinta); font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; padding: 48px max(16px, env(safe-area-inset-left, 0px)); }
-main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-h1 { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 2rem; margin: 0; }
-p { margin: 0; color: var(--tenue); }
-.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
-.doc { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; color: var(--tinta); text-decoration: none; }
-a.doc:hover, a.doc:focus-visible { border-color: var(--acento); outline: none; }
-.doc b { font-family: "Space Grotesk", system-ui, sans-serif; color: var(--acento); font-size: 1.1rem; }
-.grupo { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); margin-top: 8px; }
-.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.doc.pend { opacity: .65; border-style: dashed; cursor: default; }
-.estado { align-self: flex-start; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--linea); color: var(--tenue); }
-.estado.listo { border-color: var(--acento); color: var(--acento); }
-.doc span.d { font-size: .92rem; }
+body { background: var(--papel); color: var(--tinta); font: 16px/1.6 var(--font-texto); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.logo-n { fill: var(--logo-n); } .logo-r { fill: var(--logo-r); }
+
+.barra { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--hoja) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+.barra-in { max-width: 960px; margin: 0 auto; padding: 8px 20px; min-height: 56px; display: flex; align-items: center; gap: 12px; }
+.marca { margin-right: auto; display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--font-display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; }
+.marca svg { width: 30px; height: 30px; }
+.x { color: var(--marca); }
+.tema { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.tema:hover { border-color: var(--acento); color: var(--acento); }
+
+main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+.franja { height: 4px; width: 96px; border-radius: 2px; background: linear-gradient(90deg, #fcd116 0 50%, #003893 50% 75%, #ce1126 75%); }
+.hero { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--marca); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.lead { margin: 0; color: var(--tenue); font-size: 1.1rem; max-width: 62ch; }
+.mision { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mision li { padding: 6px 12px; border: 1px solid var(--linea); border-radius: 999px; background: var(--hoja); font-size: .9rem; }
+.mision b { font-family: var(--font-display); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--linea); background: var(--hoja); }
+.btn.pri { background: var(--logo-n); color: #fff; border-color: var(--logo-n); }
+:root[data-theme="dark"] .btn.pri { background: var(--marca); border-color: var(--marca); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.pri { background: var(--marca); border-color: var(--marca); } }
+.btn:hover { border-color: var(--acento); }
+
+h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; margin: 0 0 4px; }
+.sub { margin: 0 0 16px; color: var(--tenue); }
+.ruta { list-style: none; margin: 0; padding: 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--hoja); overflow: hidden; }
+.etapa { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-top: 1px solid var(--linea); }
+.etapa:first-child { border-top: 0; }
+.num { display: flex; justify-content: center; padding-top: 18px; position: relative; }
+.num span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .9rem; background: var(--logo-n); color: #fff; z-index: 1; }
+:root[data-theme="dark"] .num span { background: var(--acento-suave); color: var(--tinta); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .num span { background: var(--acento-suave); color: var(--tinta); } }
+.num::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--linea); }
+.etapa:first-child .num::after { top: 18px; } .etapa:last-child .num::after { bottom: calc(100% - 48px); }
+.docs { display: flex; flex-direction: column; }
+.fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 20px 14px 0; text-decoration: none; }
+.fila + .fila { border-top: 1px dashed var(--linea); }
+a.fila:hover .tit { color: var(--acento); }
+.tit { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+.pasos { font-family: var(--font-dato); font-size: .75rem; color: var(--tenue); margin-left: 8px; font-weight: 400; }
+.des { grid-column: 1; color: var(--tenue); font-size: .92rem; }
+.cifra { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
+.cifra b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.cifra small { color: var(--tenue); font-size: .78rem; }
+.cifra b.pos { color: var(--ok, #1f7a4a); }
+.recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.rec { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); text-decoration: none; }
+.rec:hover { border-color: var(--acento); }
+.rec b { font-family: var(--font-display); font-weight: 700; }
+.rec span { color: var(--tenue); font-size: .9rem; }
+footer { text-align: center; color: var(--tenue); font-size: .88rem; padding: 0 20px 40px; }
+footer .lema { font-family: var(--font-display); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: .72rem; color: var(--marca); display: block; margin-bottom: 4px; }
+@media (max-width: 600px) {
+  .etapa { grid-template-columns: 44px minmax(0, 1fr); }
+  .fila { grid-template-columns: minmax(0, 1fr); padding-right: 16px; }
+  .cifra { grid-column: 1; grid-row: auto; text-align: left; display: flex; gap: 8px; align-items: baseline; }
+  .cifra b { display: inline; font-size: 1rem; }
+}
 </style>
 </head>
 <body>
-<main>
-  <div class="eyebrow">Atlas X · Propulsión</div>
-  <h1>Motor sólido KNSB</h1>
-  <p>Documentación del diseño del motor del cohete Atlas X: misión de 10 kg a 1000 m de apogeo, fuselaje de 100 mm, propelente KNSB.</p>
-  <div class="grupo">Paso común</div>
-  <a class="doc" href="ejemplos/mision_comun.html">
-    <span class="estado listo">Disponible</span>
-    <b>Misión común: pasos 1 a 7</b>
-    <span class="d">Del apogeo al impulso, la masa y el volumen de propelente. Resolución y suposiciones lado a lado, con animación interactiva del vuelo.</span>
-  </a>
-  <div class="grupo">Ejemplos aplicados: pasos 8 a 12</div>
-  <div class="tarjetas">
-    <a class="doc" href="ejemplos/ejemplo_1.html">
-      <span class="estado listo">Disponible · 100 mm</span>
-      <b>Ejemplo 1</b>
-      <span class="d">Grano BATES + carcasa de acero AISI 304. 5 segmentos de 67.4 mm con alma de 8.9 mm; el presupuesto de masa cierra. Con constructor interactivo del grano.</span>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html" aria-label="Atlas X, portada">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path class="logo-r" d="M5 85c2 7 15 8 31-1C54 74 70 56 83 35l-2.2-1.4C68 53 52 70 34 80 20 88 9 88 5 85z"/><g class="logo-r" transform="translate(86 24) rotate(-52)"><path d="M-9 -3.2h11c4 0 8 1.6 10 3.2-2 1.6-6 3.2-10 3.2h-11z"/><path d="M-9 -3.2l-4 -5h5l5 5z M-9 3.2l-4 5h5l5-5z"/></g><path class="logo-n" d="M7 85C16 58 38 22 55 17c9-3 14 5 17 15l14 54H70L59 41c-2-8-4-11-8-9C38 39 20 66 12 86z"/></svg>
+      Atlas <span class="x">X</span>
     </a>
-    <a class="doc" href="ejemplos/ejemplo_2.html">
-      <span class="estado listo">Disponible · 100 mm</span>
-      <b>Ejemplo 2</b>
-      <span class="d">Grano BATES + carcasa de aluminio 6061-T6. Mismo grano del ejemplo 1; es la opción con más margen de masa (+1.19 kg con tobera de grafito).</span>
-    </a>
-    <a class="doc" href="ejemplos/ejemplo_3.html">
-      <span class="estado listo">Disponible · 100 mm</span>
-      <b>Ejemplo 3</b>
-      <span class="d">Grano Finocyl + carcasa de acero AISI 304. 12 aletas sobre un núcleo de 44 mm; 15 % más corto que el BATES.</span>
-    </a>
-    <a class="doc" href="ejemplos/modelo_camara.html">
-      <span class="estado listo">Disponible · 100 mm</span>
-      <b>Modelo de cámara</b>
-      <span class="d">Pasos 13 a 16: presión de equilibrio, garganta de 26.7 mm, presión en el tiempo (máx. 2.50 MPa), empuje y salida del riel a 31 m/s.</span>
-    </a>
-    <a class="doc" href="ejemplos/carcasa.html">
-      <span class="estado listo">Disponible · 100 mm</span>
-      <b>Carcasa</b>
-      <span class="d">Pasos 17 a 21: pared del tubo, pernos de las tapas, tapa y tobera, y la fracción de propelente real. Los tres motores cierran el presupuesto.</span>
-    </a>
-    <a class="doc" href="ejemplos/tobera.html">
-      <span class="estado listo">Disponible · 100 mm</span>
-      <b>Tobera</b>
-      <span class="d">Pasos 22 a 25: expansión 4.0, salida de 53.4 mm, coeficiente de empuje y dos materiales. Con inserto de grafito se ahorran ~0.35 kg.</span>
-    </a>
-    <a class="doc" href="https://github.com/ATLASX-ROCKETRY/motor-solido/tree/main/fusion">
-      <span class="estado listo">Disponible</span>
-      <b>Modelo 3D</b>
-      <span class="d">Script de Fusion 360 que construye el motor de cualquiera de los tres ejemplos, y archivos STEP para abrir directamente.</span>
-    </a>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.7 15.3a.6.6 0 0 0-.7-.8z"/></svg></button>
   </div>
-  <p>Código fuente y documentos en el repositorio <a href="https://github.com/ATLASX-ROCKETRY/motor-solido">ATLASX-ROCKETRY/motor-solido</a>.</p>
+</header>
+<main>
+  <section class="hero">
+    <div class="franja" aria-hidden="true"></div>
+    <div class="eyebrow">Universidad del Cauca · Rumbo a LASC 2027</div>
+    <h1>Motor sólido KNSB</h1>
+    <p class="lead">Guía de diseño del motor, paso a paso. Cada cálculo trae su ecuación, el significado de cada término y, al lado, las suposiciones que hace y cuánto pesan en el resultado.</p>
+    <ul class="mision" aria-label="Requisitos de la misión">
+      <li>Masa al despegue <b>≤ 10 kg</b></li>
+      <li>Apogeo <b>1000 m</b></li>
+      <li>Fuselaje <b>100 mm</b></li>
+      <li>Propelente <b>KNSB</b></li>
+    </ul>
+    <div class="cta">
+      <a class="btn pri" href="ejemplos/mision_comun.html">Empezar por la misión común →</a>
+      <a class="btn" href="video/medidas_motor.html">Ver las medidas del motor</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="ruta">
+    <h2 id="ruta">Ruta del diseño</h2>
+    <p class="sub">Se lee en orden: cada etapa usa solo lo calculado en las anteriores.</p>
+    <ol class="ruta">
+      <li class="etapa"><div class="num"><span>1</span></div><div class="docs">
+        <a class="fila" href="ejemplos/mision_comun.html"><span class="tit">Misión común <span class="pasos">pasos 1–7</span></span>
+          <span class="des">Del apogeo al impulso, la masa y el volumen de propelente.</span>
+          <span class="cifra"><b>1828 N·s</b><small>impulso de diseño</small></span></a>
+      </div></li>
+      <li class="etapa"><div class="num"><span>2</span></div><div class="docs">
+        <a class="fila" href="ejemplos/ejemplo_1.html"><span class="tit">Ejemplo 1 <span class="pasos">pasos 8–12</span></span>
+          <span class="des">Grano BATES de 5 segmentos con tubo de acero AISI 304.</span>
+          <span class="cifra"><b class="pos">+0.50 kg</b><small>margen de masa*</small></span></a>
+        <a class="fila" href="ejemplos/ejemplo_2.html"><span class="tit">Ejemplo 2 <span class="pasos">pasos 8–12</span></span>
+          <span class="des">El mismo grano BATES con tubo de aluminio 6061-T6.</span>
+          <span class="cifra"><b class="pos">+1.19 kg</b><small>margen de masa*</small></span></a>
+        <a class="fila" href="ejemplos/ejemplo_3.html"><span class="tit">Ejemplo 3 <span class="pasos">pasos 8–12</span></span>
+          <span class="des">Grano Finocyl de 12 aletas con tubo de acero AISI 304.</span>
+          <span class="cifra"><b class="pos">+0.80 kg</b><small>margen de masa*</small></span></a>
+      </div></li>
+      <li class="etapa"><div class="num"><span>3</span></div><div class="docs">
+        <a class="fila" href="ejemplos/modelo_camara.html"><span class="tit">Modelo de cámara <span class="pasos">pasos 13–16</span></span>
+          <span class="des">Garganta, presión en el tiempo, empuje y salida del riel.</span>
+          <span class="cifra"><b>2.50 MPa</b><small>presión máxima (simulado)</small></span></a>
+      </div></li>
+      <li class="etapa"><div class="num"><span>4</span></div><div class="docs">
+        <a class="fila" href="ejemplos/carcasa.html"><span class="tit">Carcasa <span class="pasos">pasos 17–21</span></span>
+          <span class="des">Pared del tubo, pernos, tapa delantera y fracción de propelente real.</span>
+          <span class="cifra"><b>MEOP 3.0 MPa</b><small>con factor de seguridad 2</small></span></a>
+      </div></li>
+      <li class="etapa"><div class="num"><span>5</span></div><div class="docs">
+        <a class="fila" href="ejemplos/tobera.html"><span class="tit">Tobera <span class="pasos">pasos 22–25</span></span>
+          <span class="des">Expansión, perfil, coeficiente de empuje y dos opciones de material.</span>
+          <span class="cifra"><b>ε = 4.0</b><small>garganta Ø 26.7 mm</small></span></a>
+      </div></li>
+    </ol>
+    <p class="sub" style="margin-top:10px;font-size:.85rem">* Margen frente a los 10 kg con la tobera de grafito y aluminio (paso 25).</p>
+  </section>
+
+  <section aria-labelledby="rec">
+    <h2 id="rec">Recursos</h2>
+    <div class="recursos">
+      <a class="rec" href="video/medidas_motor.html"><b>Medidas del motor</b><span>Animación a escala: corte longitudinal y transversal, tobera y Finocyl.</span></a>
+      <a class="rec" href="https://github.com/ATLASX-ROCKETRY/motor-solido/tree/main/fusion"><b>Modelo 3D</b><span>Script de Fusion 360 y archivos STEP de los tres ejemplos.</span></a>
+      <a class="rec" href="https://github.com/ATLASX-ROCKETRY/motor-solido"><b>Repositorio</b><span>Documentos, scripts de cálculo y simulaciones.</span></a>
+    </div>
+  </section>
 </main>
+<footer><span class="lema">Ciencia que despega</span>Atlas X · Universidad del Cauca, Popayán</footer>
+<script>
+document.getElementById('tema').onclick = function () {
+  var r = document.documentElement, o = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = o ? 'light' : 'dark'; try { localStorage.setItem('atlas-tema', r.dataset.theme); } catch (e) {}
+};
+</script>
 </body>
 </html>

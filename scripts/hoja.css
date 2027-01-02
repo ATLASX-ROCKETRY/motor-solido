@@ -183,7 +183,7 @@ body { padding: 0; }
 .lista a:hover { background: var(--papel); }
 .lista a.activo, .lista a[aria-current="page"] { background: var(--acento-suave); border-left-color: var(--acento); }
 .lista a.activo b, .lista a[aria-current="page"] b { color: var(--acento); }
-.tema { flex: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.tema { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
 .tema:hover { border-color: var(--acento); color: var(--acento); }
 .progreso { height: 3px; background: transparent; }
 .progreso i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .1s linear; }
@@ -212,3 +212,35 @@ body { padding: 0; }
 @media (max-width: 420px) { .marca { font-size: 0; gap: 0; } .marca .logo { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .vecino, .progreso i, .menu summary::after { transition: none; } }
 @media print { .barra, .vecinos, .pie, .saltar { display: none; } }
+
+/* ---- Identidad Atlas X: azul noche, rojo de la trayectoria, amarillo de la franja ---- */
+:root {
+  --papel: #f4f6fb; --hoja: #ffffff; --tinta: #0b1233; --tenue: #4f5878; --linea: #dde2ee;
+  --acento: #1d3f96; --acento-suave: #e9eefa; --marca: #c4221f; --marca-suave: #fbeceb;
+  --nota: #fff8e1; --nota-borde: #e3b505; --nota-tinta: #5f4a00; --ok: #1f7a4a;
+  --logo-n: #060d33; --logo-r: #c4221f;
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+    --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --marca-suave: #2a1220;
+    --nota: #141c3a; --nota-borde: #d4aa00; --nota-tinta: #f1d66a; --ok: #6fcf97; --logo-n: #e8ecf8; --logo-r: #ff5a52;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #050a1f; --hoja: #0c1431; --tinta: #e8ecf8; --tenue: #9ba6c6; --linea: #1f2b52;
+  --acento: #8fb0ff; --acento-suave: #142451; --marca: #ff5a52; --marca-suave: #2a1220;
+  --nota: #141c3a; --nota-borde: #d4aa00; --nota-tinta: #f1d66a; --ok: #6fcf97; --logo-n: #e8ecf8; --logo-r: #ff5a52;
+}
+h1, h2 { font-weight: 800; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; }
+.marca { font-family: var(--font-display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; }
+.marca .x { color: var(--marca); }
+.marca-sub { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: .9rem; }
+.marca svg { width: 30px; height: 30px; flex: none; }
+.logo-n { fill: var(--logo-n); } .logo-r { fill: var(--logo-r); }
+.progreso i { background: var(--marca); }
+.intro .eyebrow, .paso-cab .eyebrow { color: var(--marca); }
+.resultado { border-top-color: var(--marca); }
+@media (max-width: 420px) { .marca { font-size: 0; } .marca svg { width: 28px; height: 28px; } }

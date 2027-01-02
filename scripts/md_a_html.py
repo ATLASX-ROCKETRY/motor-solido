@@ -166,11 +166,16 @@ def li_paso(ident, etq, tit):
     t = f'<b>{html.escape(etq)}</b>' + (f'<span>{html.escape(restaurar(tit))}</span>' if tit else "")
     return f'<li><a href="#{ident}" data-paso="{ident}">{t}</a></li>'
 
+LOGO = ('<svg viewBox="0 0 100 100" aria-hidden="true">'
+        '<path class="logo-r" d="M5 85c2 7 15 8 31-1C54 74 70 56 83 35l-2.2-1.4C68 53 52 70 34 80 20 88 9 88 5 85z"/>'
+        '<g class="logo-r" transform="translate(86 24) rotate(-52)"><path d="M-9 -3.2h11c4 0 8 1.6 10 3.2-2 1.6-6 3.2-10 3.2h-11z"/>'
+        '<path d="M-9 -3.2l-4 -5h5l5 5z M-9 3.2l-4 5h5l5-5z"/></g>'
+        '<path class="logo-n" d="M7 85C16 58 38 22 55 17c9-3 14 5 17 15l14 54H70L59 41c-2-8-4-11-8-9C38 39 20 66 12 86z"/></svg>')
 nombre_doc = DOCS[pos][1] if pos is not None else titulo_doc.split("—")[0].strip()
 barra = f"""<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" role="banner">
   <div class="barra-in">
-    <a class="marca" href="../index.html" title="Volver a la portada"><span class="logo" aria-hidden="true">◆</span> Atlas X <span class="marca-sub">· Motor KNSB</span></a>
+    <a class="marca" href="../index.html" title="Volver a la portada">{LOGO} Atlas <span class="x">X</span> <span class="marca-sub">· Motor KNSB</span></a>
     <details class="menu" id="menu-docs">
       <summary aria-label="Cambiar de documento"><span class="menu-etq">Documento</span> <span class="menu-val">{html.escape(nombre_doc)}</span></summary>
       <ol class="lista">{"".join(li_doc(i, d) for i, d in enumerate(DOCS))}</ol>
@@ -179,7 +184,7 @@ barra = f"""<a class="saltar" href="#contenido">Saltar al contenido</a>
       <summary aria-label="Ir a un paso"><span class="menu-etq">Estás en</span> <span class="menu-val" id="paso-actual">{html.escape(indice[0][1]) if indice else "Inicio"}</span></summary>
       <ol class="lista">{"".join(li_paso(*x) for x in indice)}</ol>
     </details>
-    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.7 15.3a.6.6 0 0 0-.7-.8z"/></svg></button>
   </div>
   <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
 </header>"""
@@ -230,9 +235,10 @@ pagina = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(nombre_tab)}</title>
+<link rel="icon" href="../assets/logo_atlasx.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
 <script>
 window.MathJax = {{ tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }}, svg: {{ fontCache: 'global' }}, options: {{ enableMenu: false }} }};
 </script>
