@@ -88,6 +88,7 @@ def resultado(bloque):
             f'<div class="sig"><b class="etq">Con este resultado →</b>{md2h(sig)}</div></div>')
 
 out = []
+indice = []   # (id, etiqueta corta, título) para la barra de navegación
 for sec in secciones:
     titulo, _, cuerpo = sec.partition("\n")
     titulo = titulo.strip()
@@ -107,6 +108,7 @@ for sec in secciones:
         out.append(fragmento if fragmento else f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{md2h(cuerpo)}</section>')
         continue
     if titulo.startswith(("Resumen", "Comparación")):
+        indice.append((ident, titulo.split(":")[0].split("—")[0].strip(), ""))
         out.append(f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{envolver_tablas(md2h(cuerpo))}</section>')
         continue
 
@@ -131,6 +133,7 @@ for sec in secciones:
         if len(celdas) == 2:
             filas.append(fila(*celdas))
     num = eyebrow.split()[-1] if m else "P"
+    indice.append((ident, eyebrow, h2))
     out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>'
                f'<div class="colcab"><div>Resolución</div><div>Suposición y análisis</div></div>{"".join(filas)}{resultado(despues)}</article>')
 
@@ -141,6 +144,85 @@ nombre_tab = titulo_doc.split("—")[0].strip() + " · Atlas X"
 intro_md = "\n".join(l for l in cab_lineas[1:] if not l.startswith("Ecuaciones:") and not l.startswith("**Versión web"))
 
 extra_css = ""
+
+# --- navegación entre documentos (orden de lectura de la guía) ---
+DOCS = [
+    ("mision_comun.html", "Misión común", "Pasos 1 a 7"),
+    ("ejemplo_1.html", "Ejemplo 1", "BATES · acero 304"),
+    ("ejemplo_2.html", "Ejemplo 2", "BATES · aluminio 6061"),
+    ("ejemplo_3.html", "Ejemplo 3", "Finocyl · acero 304"),
+    ("modelo_camara.html", "Modelo de cámara", "Pasos 13 a 16"),
+    ("carcasa.html", "Carcasa", "Pasos 17 a 21"),
+    ("tobera.html", "Tobera", "Pasos 22 a 25"),
+]
+actual = os.path.basename(salida)
+pos = next((i for i, d in enumerate(DOCS) if d[0] == actual), None)
+
+def li_doc(i, d):
+    cur = ' aria-current="page"' if i == pos else ""
+    return f'<li><a href="{d[0]}"{cur}><b>{html.escape(d[1])}</b><span>{html.escape(d[2])}</span></a></li>'
+
+def li_paso(ident, etq, tit):
+    t = f'<b>{html.escape(etq)}</b>' + (f'<span>{html.escape(restaurar(tit))}</span>' if tit else "")
+    return f'<li><a href="#{ident}" data-paso="{ident}">{t}</a></li>'
+
+nombre_doc = DOCS[pos][1] if pos is not None else titulo_doc.split("—")[0].strip()
+barra = f"""<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra" role="banner">
+  <div class="barra-in">
+    <a class="marca" href="../index.html" title="Volver a la portada"><span class="logo" aria-hidden="true">◆</span> Atlas X <span class="marca-sub">· Motor KNSB</span></a>
+    <details class="menu" id="menu-docs">
+      <summary aria-label="Cambiar de documento"><span class="menu-etq">Documento</span> <span class="menu-val">{html.escape(nombre_doc)}</span></summary>
+      <ol class="lista">{"".join(li_doc(i, d) for i, d in enumerate(DOCS))}</ol>
+    </details>
+    <details class="menu" id="menu-pasos">
+      <summary aria-label="Ir a un paso"><span class="menu-etq">Estás en</span> <span class="menu-val" id="paso-actual">{html.escape(indice[0][1]) if indice else "Inicio"}</span></summary>
+      <ol class="lista">{"".join(li_paso(*x) for x in indice)}</ol>
+    </details>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+  </div>
+  <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
+</header>"""
+
+def tarjeta_vecina(i, rol):
+    if i is None or i < 0 or i >= len(DOCS):
+        return '<span></span>'
+    d = DOCS[i]
+    return f'<a class="vecino {rol}" href="{d[0]}"><small>{"← Anterior" if rol == "ant" else "Siguiente →"}</small><b>{html.escape(d[1])}</b><span>{html.escape(d[2])}</span></a>'
+
+pie = f"""<nav class="vecinos" aria-label="Documentos vecinos">{tarjeta_vecina(None if pos is None else pos - 1, "ant")}{tarjeta_vecina(None if pos is None else pos + 1, "sig")}</nav>
+<footer class="pie"><a href="../index.html">Portada de la guía</a> · <a href="https://github.com/ATLASX-ROCKETRY/motor-solido">Repositorio</a> · <a href="#contenido">Volver arriba ↑</a></footer>"""
+
+script_nav = """<script>
+(function () {
+  var raiz = document.documentElement, KEY = 'atlas-tema';
+  try { var g = localStorage.getItem(KEY); if (g) raiz.dataset.theme = g; } catch (e) {}
+  var bt = document.getElementById('tema');
+  if (bt) bt.onclick = function () {
+    var oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.theme = oscuro ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, raiz.dataset.theme); } catch (e) {}
+  };
+  var menus = document.querySelectorAll('.barra details');
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target) || e.target.closest('a')) m.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(function (m) { m.open = false; }); });
+  var enl = Array.prototype.slice.call(document.querySelectorAll('[data-paso]'));
+  var secs = enl.map(function (a) { return document.getElementById(a.dataset.paso); });
+  var val = document.getElementById('paso-actual'), bar = document.getElementById('progreso');
+  function marcar() {
+    var y = window.scrollY + 120, k = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) k = i; });
+    enl.forEach(function (a, i) { a.classList.toggle('activo', i === k); });
+    if (val && enl[k]) val.textContent = enl[k].querySelector('b').textContent;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
+  }
+  addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
+})();
+</script>"""
+if sin_envoltura:
+    barra, pie, script_nav = "", "", ""
 
 pagina = f"""<!doctype html>
 <html lang="es">
@@ -155,17 +237,21 @@ pagina = f"""<!doctype html>
 window.MathJax = {{ tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }}, svg: {{ fontCache: 'global' }}, options: {{ enableMenu: false }} }};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>try{{var t=localStorage.getItem('atlas-tema');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{estilo}{extra_css}</style>
 </head>
 <body>
-<main class="doc">
+{barra}
+<main class="doc" id="contenido" tabindex="-1">
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>{html.escape(titulo_doc)}</h1>
   {md2h(intro_md)}
 </header>
 {"".join(out)}
+{pie}
 </main>
+{script_nav}
 </body>
 </html>
 """

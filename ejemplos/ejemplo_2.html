@@ -11,6 +11,7 @@
 window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>try{var t=localStorage.getItem('atlas-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py) */
 html, body { margin: 0; }
 /* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
@@ -166,10 +167,85 @@ td strong { color: var(--acento); }
 .nota blockquote strong, .res blockquote strong { color: var(--tinta); }
 .paso-cab .aclara { color: var(--tinta); }
 .paso-cab .aclara p { margin: 0; }
+
+/* ---- Navegación (barra fija, índice de pasos, progreso, vecinos) ---- */
+body { padding: 0; }
+.doc { max-width: calc(1180px + 2 * max(16px, env(safe-area-inset-left, 0px))); padding: 32px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+.doc:focus { outline: none; }
+.paso, .resumen, .leyenda { scroll-margin-top: 76px; }
+.saltar { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--acento); color: var(--hoja); border-radius: 6px; }
+.saltar:focus { left: 12px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--hoja) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--linea); }
+.barra-in { max-width: 1180px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.marca { font-family: var(--font-display); font-weight: 700; color: var(--tinta); text-decoration: none; white-space: nowrap; margin-right: auto; display: flex; align-items: center; gap: 6px; }
+.marca .logo { color: var(--acento); }
+.marca-sub { color: var(--tenue); font-weight: 500; }
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; line-height: 1.15; padding: 6px 30px 6px 12px; border: 1px solid var(--linea); border-radius: 8px; background: var(--hoja); min-width: 0; position: relative; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--tenue); border-bottom: 2px solid var(--tenue); transform: translateY(-70%) rotate(45deg); transition: transform .15s; }
+.menu[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.menu summary:hover, .menu[open] summary { border-color: var(--acento); }
+.menu-etq { font-family: var(--font-dato); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.menu-val { font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch; }
+.lista { position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; width: min(360px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow-y: auto; background: var(--hoja); border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 12px 32px rgba(15, 23, 36, .18); }
+.lista a { display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-radius: 6px; color: var(--tinta); text-decoration: none; border-left: 3px solid transparent; }
+.lista a b { font-size: .86rem; font-weight: 600; }
+.lista a span { font-size: .8rem; color: var(--tenue); }
+.lista a:hover { background: var(--papel); }
+.lista a.activo, .lista a[aria-current="page"] { background: var(--acento-suave); border-left-color: var(--acento); }
+.lista a.activo b, .lista a[aria-current="page"] b { color: var(--acento); }
+.tema { flex: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.tema:hover { border-color: var(--acento); color: var(--acento); }
+.progreso { height: 3px; background: transparent; }
+.progreso i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .1s linear; }
+
+.vecinos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.vecino { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); color: var(--tinta); text-decoration: none; transition: border-color .15s, transform .15s; }
+.vecino:hover { border-color: var(--acento); transform: translateY(-2px); }
+.vecino.sig { text-align: right; grid-column: 2; }
+.vecino small { font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); }
+.vecino b { font-family: var(--font-display); font-size: 1.15rem; }
+.vecino span { color: var(--tenue); font-size: .9rem; }
+.pie { text-align: center; color: var(--tenue); font-size: .88rem; padding-top: 8px; }
+.pie a { color: var(--tenue); }
+.pie a:hover { color: var(--acento); }
+
+@media (max-width: 780px) {
+  .marca-sub, #menu-docs .menu-etq { display: none; }
+  #menu-docs .menu-val { max-width: 11ch; }
+  #menu-pasos .menu-val { max-width: 12ch; }
+  .barra-in { gap: 6px; }
+  .menu summary { padding-right: 26px; }
+  .lista { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .vecinos { grid-template-columns: 1fr; }
+  .vecino.sig { grid-column: 1; }
+}
+@media (max-width: 420px) { .marca { font-size: 0; gap: 0; } .marca .logo { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .vecino, .progreso i, .menu summary::after { transition: none; } }
+@media print { .barra, .vecinos, .pie, .saltar { display: none; } }
 </style>
 </head>
 <body>
-<main class="doc">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra" role="banner">
+  <div class="barra-in">
+    <a class="marca" href="../index.html" title="Volver a la portada"><span class="logo" aria-hidden="true">◆</span> Atlas X <span class="marca-sub">· Motor KNSB</span></a>
+    <details class="menu" id="menu-docs">
+      <summary aria-label="Cambiar de documento"><span class="menu-etq">Documento</span> <span class="menu-val">Ejemplo 2</span></summary>
+      <ol class="lista"><li><a href="mision_comun.html"><b>Misión común</b><span>Pasos 1 a 7</span></a></li><li><a href="ejemplo_1.html"><b>Ejemplo 1</b><span>BATES · acero 304</span></a></li><li><a href="ejemplo_2.html" aria-current="page"><b>Ejemplo 2</b><span>BATES · aluminio 6061</span></a></li><li><a href="ejemplo_3.html"><b>Ejemplo 3</b><span>Finocyl · acero 304</span></a></li><li><a href="modelo_camara.html"><b>Modelo de cámara</b><span>Pasos 13 a 16</span></a></li><li><a href="carcasa.html"><b>Carcasa</b><span>Pasos 17 a 21</span></a></li><li><a href="tobera.html"><b>Tobera</b><span>Pasos 22 a 25</span></a></li></ol>
+    </details>
+    <details class="menu" id="menu-pasos">
+      <summary aria-label="Ir a un paso"><span class="menu-etq">Estás en</span> <span class="menu-val" id="paso-actual">Datos de entrada</span></summary>
+      <ol class="lista"><li><a href="#datos-de-entrada" data-paso="datos-de-entrada"><b>Datos de entrada</b><span>De la misión común y del material</span></a></li><li><a href="#paso-6" data-paso="paso-6"><b>Paso 6</b><span>Presupuesto de masa con carcasa de aluminio</span></a></li><li><a href="#pasos-8-a-11" data-paso="pasos-8-a-11"><b>Pasos 8 a 11</b><span>Geometría del grano</span></a></li><li><a href="#paso-12" data-paso="paso-12"><b>Paso 12</b><span>Dimensiones del tubo del motor</span></a></li><li><a href="#comparacion-con-el-ejemplo-1" data-paso="comparacion-con-el-ejemplo-1"><b>Comparación con el ejemplo 1</b></a></li><li><a href="#resumen-de-la-verificacion-camara-carcasa-y-tobera" data-paso="resumen-de-la-verificacion-camara-carcasa-y-tobera"><b>Resumen de la verificación</b></a></li></ol>
+    </details>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+  </div>
+  <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
+</header>
+<main class="doc" id="contenido" tabindex="-1">
 <header class="intro">
   <div class="eyebrow">Atlas X · Propulsión · Motor sólido KNSB</div>
   <h1>Ejemplo 2 — Grano BATES y carcasa de aluminio 6061-T6</h1>
@@ -1213,6 +1289,36 @@ td strong { color: var(--acento); }
 })();
 </script>
 
+<nav class="vecinos" aria-label="Documentos vecinos"><a class="vecino ant" href="ejemplo_1.html"><small>← Anterior</small><b>Ejemplo 1</b><span>BATES · acero 304</span></a><a class="vecino sig" href="ejemplo_3.html"><small>Siguiente →</small><b>Ejemplo 3</b><span>Finocyl · acero 304</span></a></nav>
+<footer class="pie"><a href="../index.html">Portada de la guía</a> · <a href="https://github.com/ATLASX-ROCKETRY/motor-solido">Repositorio</a> · <a href="#contenido">Volver arriba ↑</a></footer>
 </main>
+<script>
+(function () {
+  var raiz = document.documentElement, KEY = 'atlas-tema';
+  try { var g = localStorage.getItem(KEY); if (g) raiz.dataset.theme = g; } catch (e) {}
+  var bt = document.getElementById('tema');
+  if (bt) bt.onclick = function () {
+    var oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.theme = oscuro ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, raiz.dataset.theme); } catch (e) {}
+  };
+  var menus = document.querySelectorAll('.barra details');
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target) || e.target.closest('a')) m.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(function (m) { m.open = false; }); });
+  var enl = Array.prototype.slice.call(document.querySelectorAll('[data-paso]'));
+  var secs = enl.map(function (a) { return document.getElementById(a.dataset.paso); });
+  var val = document.getElementById('paso-actual'), bar = document.getElementById('progreso');
+  function marcar() {
+    var y = window.scrollY + 120, k = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) k = i; });
+    enl.forEach(function (a, i) { a.classList.toggle('activo', i === k); });
+    if (val && enl[k]) val.textContent = enl[k].querySelector('b').textContent;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
+  }
+  addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
+})();
+</script>
 </body>
 </html>
